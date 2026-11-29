@@ -1,5 +1,12 @@
 # Decision log (newest first)
 
+## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
+
+Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
+Hand classification: of 7 A1 flags, 6 are tool false positives (vertical flag at CEA -- Summary!B15; transposed layout in NGO_Costs_review!E59:E63, whose frozen materiality numbers are artefacts of a meaningless replacement). One is a genuine reference inconsistency: NGO_Costs_review!E64 = G48*F50 where E59:E63 use the same column for rows 48 and 50 (expected G48*G50). Controlled change E64 := G48*G50, LibreOffice recalc: headline unchanged (12.1415017420744), because F50 and G50 both equal $C$50. So: latent inconsistency, zero impact on the headline. Not called an error.
+Lessons for the tool: (1) A1 needs both-axis consistency exemption (slice 2 and 3 false positives); (2) the materiality replacement must use the pattern translated from the true same-axis neighbours, not the other axis; (3) frozen c1 counts would then be 0 here. These are not applied to slices 1-3 (frozen).
+Only possible message to GiveWell (author's call): one-line note on E64 (harmless, optional) plus the earlier TB question about the missing sheet / #REF! cells. Value of all three slices: low (null results, pipeline built and validated at 12/12 planted defects on two sheets, 10/10 on one).
+
 ## 2026-11-29 (gw-kmc-audit1: KMC Ansh BOTEC audit finished, null result, tier B, unreviewed, nothing published)
 
 Slice 2 of the GiveWell mechanical audit (same channel: research@givewell.org / EA Forum thread; spec frozen before run, commit b667dd0). Headline Simple CEA!B21 = 12.51 (chain 213 cells). Results: A1 material 0 (15 flags, all non-material, all rel change 0), A3 0, A4 0 (rule now exempts 'factor/adjustment' labels, disclosed in spec), drift 6.7e-12, planted defects 10 of 10 planned (only 2 eligible A4 cells; spec c5=12 therefore verifies as discrepancy by design of the sheet, not by the checks). `verify`: c1-c4 reproduced, c5 discrepancy (shortfall).

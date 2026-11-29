@@ -1,0 +1,294 @@
+{
+  "headline": {
+    "cell": "CEA -- Summary!B166",
+    "cached": 12.14150174,
+    "direct_recalc": 12.141501744856,
+    "roundtrip_recalc": 12.1415017420744
+  },
+  "chain_size": 237,
+  "unresolved_refs": 0,
+  "formulas_with_indirect_or_offset": 0,
+  "a1_flags": [
+    {
+      "sheet": "CEA -- Summary",
+      "cell": "B15",
+      "direction": "vertical",
+      "formula": "=B13-B14",
+      "pattern_formula": "=B14*B7",
+      "h_after": 14.5870030342695,
+      "rel_change": 0.20141670644584378,
+      "material": true
+    },
+    {
+      "sheet": "NGO_Costs_review",
+      "cell": "E59",
+      "direction": "horizontal",
+      "formula": "=B48*B50",
+      "pattern_formula": "=D59",
+      "h_after": 12.1415017420744,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "NGO_Costs_review",
+      "cell": "E60",
+      "direction": "horizontal",
+      "formula": "=C48*C50",
+      "pattern_formula": "=D60",
+      "h_after": 11.2052423646338,
+      "rel_change": 0.0771123208092245,
+      "material": true
+    },
+    {
+      "sheet": "NGO_Costs_review",
+      "cell": "E61",
+      "direction": "horizontal",
+      "formula": "=D48*D50",
+      "pattern_formula": "=D61",
+      "h_after": 12.1415017420744,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "NGO_Costs_review",
+      "cell": "E62",
+      "direction": "horizontal",
+      "formula": "=E48*E50",
+      "pattern_formula": "=D62",
+      "h_after": 11.640045314324,
+      "rel_change": 0.04130102176839327,
+      "material": true
+    },
+    {
+      "sheet": "NGO_Costs_review",
+      "cell": "E63",
+      "direction": "horizontal",
+      "formula": "=F48*F50",
+      "pattern_formula": "=D63",
+      "h_after": 12.1415017420744,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "NGO_Costs_review",
+      "cell": "E64",
+      "direction": "horizontal",
+      "formula": "=G48*F50",
+      "pattern_formula": "=D64",
+      "h_after": 11.3547923234323,
+      "rel_change": 0.06479506698219109,
+      "material": true
+    }
+  ],
+  "a3_hits": [],
+  "a4_hits": [],
+  "planted": {
+    "caught": 12,
+    "planned": 12,
+    "detail": [
+      {
+        "class": "A1",
+        "sheet": "CEA -- Summary",
+        "cell": "B37",
+        "caught": true
+      },
+      {
+        "class": "A1",
+        "sheet": "NGO_Costs_review",
+        "cell": "D61",
+        "caught": true
+      },
+      {
+        "class": "A1",
+        "sheet": "NGO_Costs_review",
+        "cell": "L62",
+        "caught": true
+      },
+      {
+        "class": "A1",
+        "sheet": "NGO_Costs_review",
+        "cell": "D60",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "CEA -- Summary",
+        "cell": "B120",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "CEA -- Summary",
+        "cell": "B10",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "NGO_Costs_review",
+        "cell": "K59",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "NGO_Costs_review",
+        "cell": "E47",
+        "caught": true
+      },
+      {
+        "class": "A4",
+        "sheet": "CEA -- Summary",
+        "cell": "B130",
+        "caught": true
+      },
+      {
+        "class": "A4",
+        "sheet": "Full Cost Breakdown",
+        "cell": "B12",
+        "caught": true
+      },
+      {
+        "class": "A4",
+        "sheet": "NGO_Costs_review",
+        "cell": "E40",
+        "caught": true
+      },
+      {
+        "class": "A4",
+        "sheet": "NGO_Costs_review",
+        "cell": "B41",
+        "caught": true
+      }
+    ]
+  },
+  "descriptive_not_findings": {
+    "a2_constants_in_formulas_in_chain": [
+      {
+        "sheet": "CEA -- Long",
+        "cell": "B13",
+        "constant": "1000"
+      },
+      {
+        "sheet": "CEA -- Summary",
+        "cell": "B13",
+        "constant": "1000"
+      },
+      {
+        "sheet": "CEA -- Summary",
+        "cell": "B166",
+        "constant": "0.00335"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "D40",
+        "constant": "1387949"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "F40",
+        "constant": "3064842"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "G40",
+        "constant": "904504"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "F41",
+        "constant": "444687"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "G41",
+        "constant": "231969"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "F44",
+        "constant": "1200000"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "F44",
+        "constant": "2"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "G44",
+        "constant": "94992"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "G44",
+        "constant": "2"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "B47",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "C47",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "D47",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "E47",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "F47",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "G47",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "B48",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "C48",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "D48",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "E48",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "F48",
+        "constant": "12"
+      },
+      {
+        "sheet": "NGO_Costs_review",
+        "cell": "G48",
+        "constant": "12"
+      },
+      {
+        "sheet": "Urban Rural Mortality adjustmen",
+        "cell": "B6",
+        "constant": "0.13154015"
+      }
+    ],
+    "error_valued_cells_in_whole_workbook": 0,
+    "sensitivity_ranking": "not done (would need one LibreOffice run per input)"
+  }
+}
