@@ -34,6 +34,7 @@ PCT_LABELS = re.compile(r"cost|coverage|probability|proportion|share", re.I)
 COST_LABELS = re.compile(r"cost|price", re.I)
 DYNAMIC = re.compile(r"\b(INDIRECT|OFFSET)\s*\(", re.I)
 MATERIAL = 0.01
+ERR_CODES = {"#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL!"}
 LO_PROFILE = "file:///tmp/lo_profile_audit"
 EXEMPT_FACTOR = False  # set by --exempt-factor: labels with factor/adjustment are not range-checked as percents
 FACTOR_LABELS = re.compile(r"factor|adjustment|multiplier", re.I)
@@ -362,7 +363,7 @@ def main(run_dir: Path, fname: str):
 
     consts = a2_constants(wf, chain)
     err_cells = sum(1 for ws in wv.worksheets for c in ws._cells.values()
-                    if isinstance(c.value, str) and c.value.startswith("#"))
+                    if c.value in ERR_CODES)
 
     results = {
         "c1_a1_material": material,
