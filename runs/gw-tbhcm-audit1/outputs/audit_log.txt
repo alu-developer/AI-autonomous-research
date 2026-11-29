@@ -1,0 +1,17 @@
+chain size 423; unresolved refs 0; formulas with INDIRECT/OFFSET 0
+H cached 7.573237391; direct 7.573237391; roundtrip 7.5732373911311; drift 1.731e-11
+A1 flags 0; A3 hits 0; A4 hits 3
+planted A1 Full CEA!B167: caught=True
+planted A1 Full CEA!B168: caught=True
+planted A1 Full CEA!C253: caught=True
+planted A1 Full CEA!D253: caught=True
+planted A3 Counterfactual TPT coverage!C8: caught=True
+planted A3 Full CEA!D191: caught=True
+planted A3 Full CEA!D146: caught=True
+planted A3 Full CEA!B69: caught=True
+planted A4 Full CEA!C51: caught=True
+planted A4 Full CEA!C171: caught=True
+planted A4 Full CEA!C229: caught=True
+planted A4 Full CEA!D230: caught=True
+planted defects caught 12 of 12 planned
+done

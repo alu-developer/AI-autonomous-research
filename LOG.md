@@ -1,5 +1,13 @@
 # Decision log (newest first)
 
+## 2026-11-29 (gw-tbhcm-audit1: first run finished, tier B, unreviewed, nothing published)
+
+Frozen spec, code committed before the run (221e6f2). Results on the public GiveWell TB household-contact CEA (headline Simple CEA!C28 = 7.573): A1 pattern breaks 0 material (0 flagged), A3 cached errors in chain 0, A4 range hits 3, recalc drift 1.7e-11, planted defects caught 12/12. `verify`: 4 reproduced, 1 discrepancy (c3).
+Classification of the 3 A4 hits by hand: all are "Adjustment factor ..." multipliers displayed in percent format (Additional benefits!B8 = 2.0, Full CEA!C167/D167 = 1.06) = intentional design, rule false positive, NOT an error. So the mechanical audit found no defect in the headline chain.
+Side observation (not preregistered, not a finding): 6 cached #REF! cells in Full CEA C178:D180 refer to a sheet 'Notifications by district' missing from the export; outside the headline chain; cause unconfirmed.
+Limits: mechanical checks only, inputs not checked against sources, GiveWell may have reviewed internally. Correction: an earlier log note said 12 error cells (miscount of text labels); real count is 6.
+Consequence: null result, nothing to send to GiveWell as an error report. Only possible message (author's call): the #REF! side note as a question. Sensitivity ranking not done.
+
 ## 2026-11-29 (next study chosen from an outside request: mechanical audit of GiveWell CEAs; spec frozen, nothing run)
 - Author asked for a next topic that definitely fits somewhere: a concrete request from someone, not "post it on a forum". Found Cohen (GiveWell), "Research I'd like to see", 2024-12-17, item 1 ("find errors in our published material on newer programs"; chlorination, malnutrition, syphilis, KMC, TB contact management, PLA) and GiveWell's Jan 2026 write-up on AI red teaming, which invites critiques and outside AI red teaming. Author's go-ahead (chat, 2026-11-29): start if it passes currency, "did others do it", and the criteria list; GitHub use allowed. Budget 0 EUR.
 - Checks: GiveWell itself AI-red-teamed six areas (chlorination, CMAM, syphilis, malaria vaccines, SMC, ITNs) in 2025; chlorination was also audited by hand in 2022 (Change Our Mind contest). KMC, TB household contact management and PLA do not appear among them, so they stay open as far as the published pages show (they may have reviewed internally; unchecked). Their spreadsheets download as real xlsx with formulas (tested), so a script-first audit is possible; GiveWell names multi-sheet spreadsheets as the weak point of AI red teaming.
