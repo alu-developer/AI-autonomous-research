@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "description": "c1_a1_material: number of MATERIAL formula-pattern breaks (rule A1, see notes) among cells that the headline H depends on. Expected 0 (no break). A break is material if replacing the flagged cell's formula by the neighbours' shared pattern moves H by >= 1% (relative) after LibreOffice recalculation. 'discrepancy' here means 'flag needing root-cause labelling', NOT 'error'.",
+      "id": "c1_a1_material",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c2_a3_error_cells_in_chain: number of cells with a cached error value (value starting with '#') that H depends on (rule A3). Expected 0.",
+      "id": "c2_a3_error_cells_in_chain",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c3_a4_range_violations: number of constant input cells that H depends on and that violate the range rule A4 (see notes). Expected 0. Each hit is classified by hand afterwards; the count itself is not a finding of error.",
+      "id": "c3_a4_range_violations",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c4_recalc_drift: relative difference |H_recalc - H_cached| / |H_cached| after recalculating the UNMODIFIED workbook in LibreOffice (V0). Expected 0. If this exceeds the tolerance, the recalculation engine is not trusted for c1 and the run records a failure (kill rule K1).",
+      "id": "c4_recalc_drift",
+      "published": 0,
+      "tolerance_abs": 0.001
+    },
+    {
+      "description": "c5_planted_caught: number of the 12 planted defects (4 of class A1, 4 of A3, 4 of A4; each planted alone in a scratch copy; chosen by seed 20261129 among eligible cells in the chain) that the checks flag at the planted cell. Expected 12 (all caught). Detection is counted at the flag stage, before the materiality test. This validates the verifier, not the sheet.",
+      "id": "c5_planted_caught",
+      "published": 12,
+      "tolerance_abs": 0
+    }
+  ],
+  "created": "2026-11-29T19:05:29Z",
+  "id": "gw-pla-audit1",
+  "pinned": {
+    "data_sha256": {
+      "pla.xlsx (export of sheet 1Gxbzy6OM6B7eBgFFh8wtQaIV37l1Iij7J2vsHpy2bL4 at 2026-11-29T19:03:06Z)": "ea6303902449a0b87019be80a6790b308d84ee37685d9716ca4789df8bdafa57"
+    },
+    "software": {
+      "libreoffice": "24.2.7.2 420(Build:2)",
+      "openpyxl": "3.1.5",
+      "python": "3.13.18",
+      "random_seed": 20261129
+    }
+  },
+  "target": {
+    "doi": "",
+    "package_url": "https://docs.google.com/spreadsheets/d/1Gxbzy6OM6B7eBgFFh8wtQaIV37l1Iij7J2vsHpy2bL4",
+    "paper": "GiveWell, Participatory Learning and Action (PLA) with women's groups, intervention page published November 2022, https://www.givewell.org/node/3817",
+    "selection": "slice 3, the last candidate of the selection rule in spec gw-tbhcm-audit1 (KMC, TB HCM, PLA); grant size not found, so order by remaining candidate"
+  },
+  "notes": "STUDY: slice 3 (PLA) of the mechanical audit of GiveWell's published cost-effectiveness spreadsheets; slices 1 (gw-tbhcm-audit1) and 2 (gw-kmc-audit1) are finished, both null results. Context, sources and reporting channel as in spec gw-tbhcm-audit1: Cohen, 'Research I'd like to see' (EA Forum 2024-12-17, https://forum.effectivealtruism.org/posts/2TcdiAFSTuS6jBvNL); GiveWell AI red-teaming write-up https://www.givewell.org/node/4447 and EA Forum thread https://forum.effectivealtruism.org/posts/7tXSRGJJ3FxhXjmfL inviting critiques; contact research@givewell.org.\n\nAUTHOR AUTHORIZATION: chat 2026-11-29 (Europe/Berlin 20:02): 'yes, if the others also have places, where you could write to, then sure'. Same GiveWell channel. Budget 0 EUR, time limit 3 hours, not reviewed by the author, nothing approved.\n\nDECISION SENTENCE: If the audit finds a material mechanical issue in the PLA CEA, GiveWell's research team would re-check and fix or document it; otherwise nothing changes (one-sided, modest p_flip). CURRENTNESS CAVEAT: the page is from November 2022; GiveWell may have updated or retired this model since (a web search on 2026-11-29 found no newer PLA page and no statement that it was superseded, nor an audit of it). The pinned file is what is audited.\n\nCHANGES vs spec gw-kmc-audit1: none except the target and headline. A1 vertical-flag false positive seen in slice 2 is NOT corrected here (frozen code, committed before running, same as slice 2): such flags will be classified by hand. Rule A4 uses the same 'factor/adjustment/multiplier' exemption as slice 2 (--exempt-factor).\n\nTARGET FILE: sheet 1Gxbzy6OM6B7eBgFFh8wtQaIV37l1Iij7J2vsHpy2bL4 exported as xlsx via /export?format=xlsx on 2026-11-29T19:03:06Z; sha256 pinned. Second sheet linked from the page (1ubd3-ZmUGNbmquyiSzxRa31E-oP49YmAK4veS1_GFdA, validity adjustments) is not audited.\n\nHEADLINE H = 'CEA -- Summary'!B166 (row label 'Cost-effectiveness in multiples of cash transfers, after all adjustments'; first country column = Chad; cached 12.14150174; formula =B164/0.00335). Rule for choosing H (not by promise): the last row of sheet 'CEA -- Summary' whose label says cost-effectiveness 'after all adjustments', first country column. Other country columns and the sheet 'CEA -- Long' are not separate headlines in this slice (limitation: the chain covers one country column plus shared rows).\n\nWHAT I SAW BEFORE FREEZING (disclosure): sheet names and formula counts (CEA -- Summary 1224, CEA -- Long 1224, Full Cost Breakdown 170, Mechanisms 20, Urban Rural Mortality adjustmen 22, NGO_Costs_review 164), the first 39 rows of 'CEA -- Summary' columns A-D (labels, formulas, values), and the rows whose label contains 'cost-effectiveness' (56, 86, 108, 166, 167). No error cells looked at.\n\nRULES A1, A3, A4, dependency chain, descriptive items, planted-defect procedure (12 defects, seed 20261129; shortfall for a class is logged and c5 cannot reach 12; slice 2 had such a shortfall), resolution and claim ceilings, verification target, kill criteria and pre-mortem: exactly as in spec gw-tbhcm-audit1 and gw-kmc-audit1 (materiality 1%, drift tolerance 0.001 relative; 'flag', not 'error'; A4 label rule with the exemption above). Sensitivity ranking not done. Inputs not checked against sources. Nothing published; GiveWell is told first, sending is the author's call.\n\nOUTCOME LOG (after the run): result, classification of each flag, cost, level reached."
+}
