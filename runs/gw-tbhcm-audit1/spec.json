@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "description": "c1_a1_material: number of MATERIAL formula-pattern breaks (rule A1, see notes) among cells that the headline H depends on. Expected 0 (no break). A break is material if replacing the flagged cell's formula by the neighbours' shared pattern moves H by >= 1% (relative) after LibreOffice recalculation. 'discrepancy' here means 'flag needing root-cause labelling', NOT 'error'.",
+      "id": "c1_a1_material",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c2_a3_error_cells_in_chain: number of cells with a cached error value (value starting with '#') that H depends on (rule A3). Expected 0.",
+      "id": "c2_a3_error_cells_in_chain",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c3_a4_range_violations: number of constant input cells that H depends on and that violate the range rule A4 (see notes). Expected 0. Each hit is classified by hand afterwards; the count itself is not a finding of error.",
+      "id": "c3_a4_range_violations",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c4_recalc_drift: relative difference |H_recalc - H_cached| / |H_cached| after recalculating the UNMODIFIED workbook in LibreOffice (V0). Expected 0. If this exceeds the tolerance, the recalculation engine is not trusted for c1 and the run records a failure (kill rule K1).",
+      "id": "c4_recalc_drift",
+      "published": 0,
+      "tolerance_abs": 0.001
+    },
+    {
+      "description": "c5_planted_caught: number of the 12 planted defects (4 of class A1, 4 of A3, 4 of A4; each planted alone in a scratch copy; chosen by seed 20261129 among eligible cells in the chain) that the checks flag at the planted cell. Expected 12 (all caught). Detection is counted at the flag stage, before the materiality test. This validates the verifier, not the sheet.",
+      "id": "c5_planted_caught",
+      "published": 12,
+      "tolerance_abs": 0
+    }
+  ],
+  "created": "2026-11-29T18:55:01Z",
+  "id": "gw-tbhcm-audit1",
+  "notes": "STUDY: slice 1 of a mechanical audit of GiveWell's published cost-effectiveness spreadsheets for newer programs (Cohen, GiveWell, 'Research I'd like to see', 2024-12-17: 'Can you find errors in our published material on newer programs?'; GiveWell 2026-01 AI red-teaming write-up invites critiques and outside AI red teaming of published intervention reports and grant pages). Source URLs: https://forum.effectivealtruism.org/posts/2TcdiAFSTuS6jBvNL ; https://www.givewell.org/node/4447 ; https://forum.effectivealtruism.org/posts/7tXSRGJJ3FxhXjmfL.\n\nAUTHOR AUTHORIZATION: chat 2026-11-29 (Europe/Berlin 19:47-19:52): 'look whether it is current, whether others already did it, and if it fits the criteria list ... if it passes everything, you can start doing'; 'you can go into github'. Budget for this run: 0 EUR (no paid API calls). Time limit 3 hours of work. The author has not reviewed this spec; nothing is approved.\n\nDECISION SENTENCE (research-question-criteria.md section 3): If the audit finds a material mechanical issue in the TB household contact management CEA, GiveWell's research team (contact research@givewell.org; the EA Forum thread invites critiques) would re-check and fix or document the cell; if it finds none, nothing changes (ONE-SIDED branch: value rests on the probability of a material finding; modest p_flip expected; GiveWell's own 2026 write-up reports about 30% of AI critiques as relevant, about 85% earlier). Measurability flag: this question ranks well partly because it is checkable; label it 'pipeline-building plus modest impact', not high impact.\n\nSELECTION RULE (not by agent preference): Candidate programs = those named in Cohen's item 1 (chlorination, malnutrition, syphilis screen and treat, Kangaroo Mother Care, TB contact management, PLA) that are NOT among GiveWell's six AI-red-teamed areas (chlorination, CMAM, syphilis, malaria vaccines, SMC, ITNs; givewell.org/node/4447) -> KMC, TB household contact management, PLA. Slice 1 = the one with the largest GiveWell grant I found: TB household contact management, CHAI grant USD 15.1 million (June 2024; givewell.org/node/4093) vs Ansh KMC USD 1.98 million (Dec 2024). PLA grant size not found. Caveat: GiveWell may have reviewed these internally or with multi-agent tools since; not checked beyond published pages.\n\nTARGET FILE: GiveWell page https://www.givewell.org/node/4085 (published September 2024), spreadsheet id 1rxsXvePnzCqNUUy9nEQx9af8Iuq6XKBbDgJvwXnCB3k, exported as xlsx via /export?format=xlsx on 2026-11-29T18:54:24Z. The sheet is live and may change; the exact file is pinned by sha256 and kept in the run folder.\n\nHEADLINE H = 'Simple CEA'!C28 ('Final cost-effectiveness (multiples of cash)'; cached 7.573237391; formula =C18/C20*(1+C27)).\n\nWHAT I SAW BEFORE FREEZING (disclosure): workbook has 12 sheets, 2125 non-empty cells, 633 formulas; 6 cells with cached error values exist in 'Full CEA' (count only; not inspected); 'Simple CEA'!C18 is =C16*C17/C5/0.00335 (a constant inside a formula). I looked at nothing else. These observations did not shape the rules below beyond choosing H.\n\nDEPENDENCY CHAIN P = all cells H depends on, traced through formula references (single cells, ranges, cross-sheet) with openpyxl's formula tokenizer; ranges expanded within the used range.\n\nRULE A1 (formula pattern break): within P, for every horizontal or vertical run of at least 3 adjacent formula cells in one sheet, convert each formula to relative (R1C1-style) form; a cell is flagged if its relative form differs from both of its neighbours while the two neighbours agree with each other. Materiality (V3 controlled change): replace the flagged cell's formula by the neighbours' shared pattern translated to that cell, recalculate in LibreOffice, compare H. Material if |dH|/|H| >= 0.01.\n\nRULE A3 (error values): cached value of a cell in P begins with '#'.\n\nRULE A4 (range violations, constants in P only): (i) a constant numeric cell with a percent number format whose absolute value exceeds 1.0 or that is negative while its row label (nearest non-empty text cell to the left in the same row, case-insensitive) contains cost, coverage, probability, proportion, share; (ii) a constant numeric cell whose row label contains cost or price and that is negative.\n\nDESCRIPTIVE ONLY (not claims; not findings): list of constants embedded inside formulas in P (rule A2); +/-10% sensitivity of H to each constant input in P (ranking of the top 10); count of all error-valued cells in the workbook.\n\nPLANTED-DEFECT VALIDATION (c5): seeded Python random (seed 20261129) picks cells from the lists the rules make eligible: A1 = a formula cell inside a run of >= 3 similar formulas in P, defect = shift one reference by one row/column; A3 = a formula cell in P, defect = replace by =1/0; A4 = a constant percent cell in P, defect = set to 1.5, or a cost constant, defect = negate. Each defect goes into its own scratch copy; checks must flag that cell. If fewer than 4 eligible cells exist for a class, log a failure and register the shortfall as a deviation (c5 then cannot reach 12).\n\nRESOLUTION AND CLAIM CEILINGS (blueprint): a flag is classified by hand into: intentional design / documented by GiveWell / candidate inconsistency / our tool error / unknown. Wording ceiling: 'cell X in sheet Y breaks the surrounding formula pattern; replacing it by the pattern changes the headline by Z%'. The word 'error' or 'wrong' is not used unless GiveWell confirms (V5) or a second independent check agrees. Nothing is published before GiveWell is told first (blueprint review policy item 2; sending is the author's call). Input values are NOT checked against their cited sources in this slice (that would be tier C and second-hand); not done, stated here.\n\nVERIFICATION TARGET: V0 (unmodified recalculation, c4), V2 (frozen assertions A1/A3/A4), V3 (controlled change for every A1 flag), planted-defect catch rate (c5). Not done: V1 two extractors (no published-number extraction here), V4 second pipeline, V5 external. Status of any result: tier C at best, labelled 'AI-run mechanical audit, no human expert review'.\n\nKILL CRITERIA: K1 recalculation drift c4 above tolerance -> stop c1, record failure; K2 download or recalculation fails twice -> stop; K3 3 hours of work reached -> stop and report what exists; K4 spend above 0 EUR -> stop.\n\nPRE-MORTEM: most likely failure = many flags that are intentional design (rows deliberately differing by country or by scenario) -> false positives. Mitigation: only material flags are counted; every flag is classified; claims use 'flag', not 'error'. Second most likely: LibreOffice recalculation differs from Google Sheets for some functions -> c4.\n\nOUTCOME LOG (after the run): did anyone reply, did GiveWell change anything, cost, level reached.",
+  "pinned": {
+    "data_sha256": {
+      "tb_hcm.xlsx (export of sheet 1rxsXvePnzCqNUUy9nEQx9af8Iuq6XKBbDgJvwXnCB3k at 2026-11-29T18:54:24Z)": "498749c3289185c4d132092c9819adf1c1f5393eecccfb8e213dba66497ed51c"
+    },
+    "software": {
+      "libreoffice": "24.2.7.2 420(Build:2)",
+      "openpyxl": "3.1.5",
+      "python": "3.13.18",
+      "random_seed": 20261129
+    }
+  },
+  "target": {
+    "doi": "",
+    "package_url": "https://docs.google.com/spreadsheets/d/1rxsXvePnzCqNUUy9nEQx9af8Iuq6XKBbDgJvwXnCB3k",
+    "paper": "GiveWell, Community-Based Tuberculosis Household Contact Management intervention report and cost-effectiveness analysis (published September 2024), https://www.givewell.org/node/4085",
+    "selection": "rule in notes: programs in Cohen's item 1 not AI-red-teamed by GiveWell, largest grant first"
+  }
+}
