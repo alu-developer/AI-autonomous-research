@@ -1,7 +1,7 @@
 """Mechanical audit of a spreadsheet model: implements rules A1, A3, A4 and the planted-defect check
 of run gw-tbhcm-audit1 (rules are frozen in runs/gw-tbhcm-audit1/spec.json; this file only implements them).
 
-Usage: python3 -I evals/xlsx_audit.py runs/<id> <xlsx-file-name-in-inputs>
+Usage: python3 -I evals/xlsx_audit.py runs/<id> <xlsx-file-name-in-inputs> [Sheet!Cell headline] [--exempt-factor]
 
 Writes runs/<id>/outputs/results.json (only the preregistered claim ids) and outputs/audit_report.json
 (details). It never reads the author's budget file and never approves anything.
@@ -35,6 +35,8 @@ COST_LABELS = re.compile(r"cost|price", re.I)
 DYNAMIC = re.compile(r"\b(INDIRECT|OFFSET)\s*\(", re.I)
 MATERIAL = 0.01
 LO_PROFILE = "file:///tmp/lo_profile_audit"
+EXEMPT_FACTOR = False  # set by --exempt-factor: labels with factor/adjustment are not range-checked as percents
+FACTOR_LABELS = re.compile(r"factor|adjustment|multiplier", re.I)
 
 
 def is_formula(v):
@@ -90,7 +92,8 @@ def refs_of(wb, sheet, formula):
     return out, unresolved, bool(DYNAMIC.search(formula))
 
 
-def build_chain(wb, headline=HEADLINE):
+def build_chain(wb, headline=None):
+    headline = headline or HEADLINE
     """All non-empty cells the headline depends on, as {(sheet,row,col)}. Also counts caveats."""
     hs, hc = headline
     start = (hs, wb[hs][hc].row, wb[hs][hc].column)
@@ -167,6 +170,8 @@ def rule_a4(wb, chain):
         label = row_label(wb[sh], r, c)
         pct = "%" in (cell.number_format or "")
         why = None
+        if pct and EXEMPT_FACTOR and FACTOR_LABELS.search(label):
+            pct = False
         if pct and (abs(cell.value) > 1.0 or (cell.value < 0 and PCT_LABELS.search(label))):
             why = "percent-formatted value outside range"
         elif COST_LABELS.search(label) and cell.value < 0:
@@ -245,7 +250,7 @@ def planted_check(src: Path, work: Path, seed: int, log):
                         break
         elif is_num(cell.value):
             label = row_label(wb[sh], r, c)
-            if "%" in (cell.number_format or "") and abs(cell.value) <= 1.0:
+            if "%" in (cell.number_format or "") and abs(cell.value) <= 1.0 and not (EXEMPT_FACTOR and FACTOR_LABELS.search(label)):
                 elig_pct.append(key)
             if COST_LABELS.search(label) and cell.value > 0:
                 elig_cost.append(key)
@@ -368,7 +373,7 @@ def main(run_dir: Path, fname: str):
     }
     (run_dir / "outputs" / "results.json").write_text(json.dumps(results, indent=2))
     report = {
-        "headline": {"cell": "Simple CEA!C28", "cached": h_cached, "direct_recalc": h_direct, "roundtrip_recalc": h_round},
+        "headline": {"cell": f"{HEADLINE[0]}!{HEADLINE[1]}", "cached": h_cached, "direct_recalc": h_direct, "roundtrip_recalc": h_round},
         "chain_size": len(chain), "unresolved_refs": unresolved, "formulas_with_indirect_or_offset": dynamic,
         "a1_flags": a1_detail if a1_detail else flags, "a3_hits": a3, "a4_hits": a4,
         "planted": {"caught": caught, "planned": planned, "detail": pdetail},
@@ -383,4 +388,10 @@ def main(run_dir: Path, fname: str):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), sys.argv[2])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--exempt-factor" in sys.argv:
+        EXEMPT_FACTOR = True
+    if len(args) > 2:  # optional headline 'Sheet!Cell'
+        sh, ce = args[2].rsplit("!", 1)
+        HEADLINE = (sh, ce)
+    main(Path(args[0]), args[1])
