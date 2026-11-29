@@ -1,5 +1,10 @@
 # Decision log (newest first)
 
+## 2026-11-29 (gw-kmc-audit1: KMC Ansh BOTEC audit finished, null result, tier B, unreviewed, nothing published)
+
+Slice 2 of the GiveWell mechanical audit (same channel: research@givewell.org / EA Forum thread; spec frozen before run, commit b667dd0). Headline Simple CEA!B21 = 12.51 (chain 213 cells). Results: A1 material 0 (15 flags, all non-material, all rel change 0), A3 0, A4 0 (rule now exempts 'factor/adjustment' labels, disclosed in spec), drift 6.7e-12, planted defects 10 of 10 planned (only 2 eligible A4 cells; spec c5=12 therefore verifies as discrepancy by design of the sheet, not by the checks). `verify`: c1-c4 reproduced, c5 discrepancy (shortfall).
+Classification of the 15 A1 flags: tool false positives (vertical flags in Budget row 11, whose formulas are consistent horizontally). Fix for future runs: do not flag a cell that matches its same-direction neighbours in the other axis. Nothing to report to GiveWell. PLA next (headline cell needs a recorded rule; sheet is from Nov 2022, check currentness first).
+
 ## 2026-11-29 (gw-tbhcm-audit1: first run finished, tier B, unreviewed, nothing published)
 
 Frozen spec, code committed before the run (221e6f2). Results on the public GiveWell TB household-contact CEA (headline Simple CEA!C28 = 7.573): A1 pattern breaks 0 material (0 flagged), A3 cached errors in chain 0, A4 range hits 3, recalc drift 1.7e-11, planted defects caught 12/12. `verify`: 4 reproduced, 1 discrepancy (c3).

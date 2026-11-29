@@ -1,0 +1,30 @@
+chain size 213; unresolved refs 0; formulas with INDIRECT/OFFSET 0
+H cached 12.51001861; direct 12.51001861; roundtrip 12.5100186099167; drift 6.659e-12
+A1 flags 15; A3 hits 0; A4 hits 0
+A1 Budget ->!L11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!M11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!N11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!O11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!P11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!Q11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!R11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!S11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!T11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!U11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!V11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!W11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!X11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!Y11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+A1 Budget ->!Z11: H 12.5100186099167 -> 12.5100186099167 (rel change 0.0000)
+planted A1 Budget ->!J7: caught=True
+planted A1 Budget ->!P12: caught=True
+planted A1 Budget ->!S10: caught=True
+planted A1 Budget ->!X8: caught=True
+planted A3 Budget ->!M7: caught=True
+planted A3 Budget ->!O11: caught=True
+planted A3 Budget ->!H10: caught=True
+planted A3 Budget ->!R8: caught=True
+planted A4 Supplementary_calcs!B4: caught=True
+planted A4 Supplementary_calcs!B5: caught=True
+planted defects caught 10 of 10 planned
+done

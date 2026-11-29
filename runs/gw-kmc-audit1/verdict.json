@@ -1,0 +1,49 @@
+{
+  "all_reproduced": false,
+  "claims": [
+    {
+      "difference": 0,
+      "id": "c1_a1_material",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 0,
+      "id": "c2_a3_error_cells_in_chain",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 0,
+      "id": "c3_a4_range_violations",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 6.6585593408638385e-12,
+      "id": "c4_recalc_drift",
+      "published": 0,
+      "reproduced": 6.6585593408638385e-12,
+      "status": "reproduced"
+    },
+    {
+      "difference": -2,
+      "id": "c5_planted_caught",
+      "published": 12,
+      "reproduced": 10,
+      "status": "discrepancy"
+    }
+  ],
+  "counts": {
+    "discrepancy": 1,
+    "reproduced": 4
+  },
+  "results_sha256": "8147c0d4161cbfbb7d7f69d69fb4c85c66c48b816291d50f088acf14ce6965e7",
+  "run": "gw-kmc-audit1",
+  "spec_sha256": "3bb9a1d07aa01bdde0718b132dfd20d3a57bbe3d6c5a5fca20dfe832bfaa4a19",
+  "unregistered_results": [],
+  "verified_at": "2026-11-29T19:04:57Z"
+}
