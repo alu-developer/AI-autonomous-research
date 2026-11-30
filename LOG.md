@@ -1,5 +1,23 @@
 # Decision log (newest first)
 
+## 2026-11-30 (search for concrete public information requests: nothing passed all gates yet; no run started)
+
+Author asked (chat 2026-11-30): look widely at threads/forums/blogs where people ask for information; check each against the criteria list (G1-G5); if it fails, keep searching; if it passes, do it by the procedure. Also: PR #2 (three GiveWell audit slices) merged into main at the author's request.
+Searched (WebSearch/WebFetch only, 2026-11-30): EA Forum (Q&A, quick takes, bounties, RFPs), GiveWell 2026 agenda, Alex Cohen's 'Research I'd like to see' (12 items), Open Phil/Coefficient Giving RFPs and 2024 social-science list (27 items), Unjournal pivotal questions, Founders Pledge 2026 questions, Rethink Priorities agendas, I4R replication games, AIM/CE. NOT covered: Reddit, Stack Exchange, Hacker News, Metaculus, PubPeer, mailing lists.
+Result per candidate (gate that fails first):
+- Cohen #4a-d, #6, #8 (IHME vs UN IGME/WPP/CA CODE/MMEIG): G5 fails (GiveWell Guidance on Burden Mar 2025, CA CODE Nigeria grant Aug 2025, 'Progress on issues' red-teaming report); G2 doubtful (IHME GBD downloads need an account).
+- Cohen #5, #7, #9 (non-IHME cases, malaria share, Nigerian states): same as above; Chad malaria case marked handled in the post.
+- Cohen #10-12 (indirect deaths, cause-specific vs all-cause, non-specific vaccine effects): GiveWell reports fixing indirect-death assumptions; #11-12 are literature meta-analyses, G3 fails (judgment-heavy, tier D).
+- Cohen #2 (LMIC VSL vs GiveWell moral weights) and #3 (morbidity vs consumption): G1 ok, G3 weak (values-laden, second-hand numbers = tier C), G5 not settled (IDinsight study; GiveWell 2025 moral-weights page). Unchecked whether superseded.
+- Open Phil 2024 list (no update marked, dated Feb 2024): #11 (GBD errors between editions) needs GBD access; #25 (growth-diagnostic similarity) has a weak decision link; #10 (fractional dosing trials) is a systematic review (tier C). Page says no active grantmaking on these.
+- Founders Pledge 2026 questions: need microdata or policy judgement, G2/G3 fail.
+- Unjournal pivotal questions: organisations name questions; experts evaluate papers; not an open request for desk analysis.
+- EA Forum Q 2026-07-03 'Has global health been rigorously compared with other cause areas?': partly answered; G1 fails (individual asker), G3 fails (judgment).
+- EA Forum Q 'Does GiveWell still plan to model uncertainty': answered by GiveWell staff in 2024 (they said the 25/75 range had not been added yet).
+- Coefficient Giving RFPs (AI and GHW, lead poisoning, drug repurposing): funding calls for organisations, deadlines passed (Aug 2026) or need clinical/field work.
+Conclusion: no candidate passes G1-G5 with a concrete, current, still-open request. Nothing frozen, nothing run, 0 EUR spent. The search was limited to the search engine and public pages; absence is not proof.
+Next options (author's call): widen to venues not covered; or run a slice-first check of Cohen #2 (needs G5 check first).
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
