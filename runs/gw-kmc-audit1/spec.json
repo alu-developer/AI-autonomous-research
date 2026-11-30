@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "description": "c1_a1_material: number of MATERIAL formula-pattern breaks (rule A1, see notes) among cells that the headline H depends on. Expected 0 (no break). A break is material if replacing the flagged cell's formula by the neighbours' shared pattern moves H by >= 1% (relative) after LibreOffice recalculation. 'discrepancy' here means 'flag needing root-cause labelling', NOT 'error'.",
+      "id": "c1_a1_material",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c2_a3_error_cells_in_chain: number of cells with a cached error value (value starting with '#') that H depends on (rule A3). Expected 0.",
+      "id": "c2_a3_error_cells_in_chain",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c3_a4_range_violations: number of constant input cells that H depends on and that violate the range rule A4 (see notes). Expected 0. Each hit is classified by hand afterwards; the count itself is not a finding of error.",
+      "id": "c3_a4_range_violations",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "description": "c4_recalc_drift: relative difference |H_recalc - H_cached| / |H_cached| after recalculating the UNMODIFIED workbook in LibreOffice (V0). Expected 0. If this exceeds the tolerance, the recalculation engine is not trusted for c1 and the run records a failure (kill rule K1).",
+      "id": "c4_recalc_drift",
+      "published": 0,
+      "tolerance_abs": 0.001
+    },
+    {
+      "description": "c5_planted_caught: number of the 12 planted defects (4 of class A1, 4 of A3, 4 of A4; each planted alone in a scratch copy; chosen by seed 20261129 among eligible cells in the chain) that the checks flag at the planted cell. Expected 12 (all caught). Detection is counted at the flag stage, before the materiality test. This validates the verifier, not the sheet.",
+      "id": "c5_planted_caught",
+      "published": 12,
+      "tolerance_abs": 0
+    }
+  ],
+  "created": "2026-11-29T19:03:38Z",
+  "id": "gw-kmc-audit1",
+  "pinned": {
+    "data_sha256": {
+      "kmc.xlsx (export of sheet 1QcyzAN88TVMfKNQ4Bd1gTV_WOOSaYTzINYH1bm-7mfo at 2026-11-29T19:03:06Z)": "c906ba45be13365df6e602c7bc18031eeb5dfbfadf0952ab1c40bfbe1d1fafb1"
+    },
+    "software": {
+      "libreoffice": "24.2.7.2 420(Build:2)",
+      "openpyxl": "3.1.5",
+      "python": "3.13.18",
+      "random_seed": 20261129
+    }
+  },
+  "target": {
+    "doi": "",
+    "package_url": "https://docs.google.com/spreadsheets/d/1QcyzAN88TVMfKNQ4Bd1gTV_WOOSaYTzINYH1bm-7mfo",
+    "paper": "GiveWell, Ansh - Kangaroo Care Scaling Grant, Rajasthan, India (December 2024; published March 2025), https://www.givewell.org/node/4202",
+    "selection": "slice 2 of the selection rule recorded in spec gw-tbhcm-audit1 (candidates KMC, TB HCM, PLA; largest grant first): KMC Ansh USD 1.98M next; PLA after"
+  },
+  "notes": "STUDY: slice 2 (KMC) of the mechanical audit of GiveWell's published cost-effectiveness spreadsheets for newer programs; slice 1 (TB household contact management, run gw-tbhcm-audit1) is finished: null result (A1=0, A3=0, 3 A4 hits that were all intentional 'adjustment factor' multipliers shown as percent, 12/12 planted defects caught). Context, sources and the reporting channel are the same as in that spec: Cohen, 'Research I'd like to see' (EA Forum 2024-12-17, https://forum.effectivealtruism.org/posts/2TcdiAFSTuS6jBvNL: 'Can you find errors in our published material on newer programs?'); GiveWell AI red-teaming write-up (https://www.givewell.org/node/4447, Jan 2026) and EA Forum thread https://forum.effectivealtruism.org/posts/7tXSRGJJ3FxhXjmfL inviting critiques; contact research@givewell.org.\n\nAUTHOR AUTHORIZATION: chat 2026-11-29 (Europe/Berlin 20:02): 'yes, if the others also have places, where you could write to, then sure' (repeat for KMC and PLA). The place to write is the same GiveWell channel as slice 1 (stated above). Budget 0 EUR. Time limit 3 hours. Not reviewed by the author; nothing approved.\n\nDECISION SENTENCE: If the audit finds a material mechanical issue in the Ansh KMC BOTEC, GiveWell's research team would re-check and fix or document it; if none, nothing changes (one-sided, modest p_flip; 'pipeline-building plus modest impact'). Caveats: the KMC workbook is a small BOTEC (few formulas) so little can be found mechanically; GiveWell may have updated it since March 2025 (the live sheet could differ; this file is pinned by hash).\n\nCHANGE vs spec gw-tbhcm-audit1 (learned from its run, disclosed): rule A4 (i) now skips cells whose row label contains 'factor', 'adjustment' or 'multiplier' (they are multipliers shown in percent format; this caused all 3 false positives in slice 1). Code option --exempt-factor. Everything else identical. Code: evals/xlsx_audit.py, generalized only by a headline argument and this option; slice-1 code commit 221e6f2.\n\nTARGET FILE: https://www.givewell.org/node/4202 ; sheet id 1QcyzAN88TVMfKNQ4Bd1gTV_WOOSaYTzINYH1bm-7mfo exported as xlsx via /export?format=xlsx on 2026-11-29T19:03:06Z; sha256 pinned.\n\nHEADLINE H = 'Simple CEA'!B21 ('Final cost-effectiveness (after all adjustments)'; cached 12.51001861; formula =B15*B20; GiveWell's page: 'around 13 times as cost-effective').\n\nWHAT I SAW BEFORE FREEZING (disclosure): sheet names and formula counts per sheet (Simple CEA 17, CEA 122, VOI 44, Supplementary_calcs 6, 'Budget ->' 196, '2 Year Budget' 0), and the formulas and cached values of 'Simple CEA' B3, B11, B13, B19, B21. Nothing else was inspected; no error cells were looked at.\n\nRULES A1, A3, A4 (with the change above), dependency chain P, descriptive items (A2 list, count of error-valued cells with real error codes only), planted-defect procedure (12 defects, seed 20261129; if fewer than 4 eligible cells exist for a class the shortfall is logged and c5 cannot reach 12 - registered here as a possibility, not hidden), resolution and claim ceilings, verification target, kill criteria K1-K4 and pre-mortem: exactly as in spec gw-tbhcm-audit1 (same text, same thresholds: materiality 1%, drift tolerance 0.001 relative). The sensitivity ranking is not done (as in slice 1). A text label that starts with '#' is not an error value.\n\nNOT DONE / LIMITS: mechanical checks only; inputs are not checked against their cited sources; numbers not preregistered are not findings. Nothing is published; GiveWell is told first and sending is the author's call. Wording ceiling as before ('flag', not 'error').\n\nOUTCOME LOG (after the run): result, classification of each flag, cost, level reached."
+}

@@ -1,0 +1,272 @@
+{
+  "headline": {
+    "cell": "Simple CEA!B21",
+    "cached": 12.51001861,
+    "direct_recalc": 12.51001861,
+    "roundtrip_recalc": 12.5100186099167
+  },
+  "chain_size": 213,
+  "unresolved_refs": 0,
+  "formulas_with_indirect_or_offset": 0,
+  "a1_flags": [
+    {
+      "sheet": "Budget ->",
+      "cell": "L11",
+      "direction": "vertical",
+      "formula": "=IF(L9>0, L5/L10, \"Not supported\")",
+      "pattern_formula": "=K11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "M11",
+      "direction": "vertical",
+      "formula": "=IF(M9>0, M5/M10, \"Not supported\")",
+      "pattern_formula": "=L11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "N11",
+      "direction": "vertical",
+      "formula": "=IF(N9>0, N5/N10, \"Not supported\")",
+      "pattern_formula": "=M11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "O11",
+      "direction": "vertical",
+      "formula": "=IF(O9>0, O5/O10, \"Not supported\")",
+      "pattern_formula": "=N11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "P11",
+      "direction": "vertical",
+      "formula": "=IF(P9>0, P5/P10, \"Not supported\")",
+      "pattern_formula": "=O11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "Q11",
+      "direction": "vertical",
+      "formula": "=IF(Q9>0, Q5/Q10, \"Not supported\")",
+      "pattern_formula": "=P11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "R11",
+      "direction": "vertical",
+      "formula": "=IF(R9>0, R5/R10, \"Not supported\")",
+      "pattern_formula": "=Q11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "S11",
+      "direction": "vertical",
+      "formula": "=IF(S9>0, S5/S10, \"Not supported\")",
+      "pattern_formula": "=R11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "T11",
+      "direction": "vertical",
+      "formula": "=IF(T9>0, T5/T10, \"Not supported\")",
+      "pattern_formula": "=S11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "U11",
+      "direction": "vertical",
+      "formula": "=IF(U9>0, U5/U10, \"Not supported\")",
+      "pattern_formula": "=T11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "V11",
+      "direction": "vertical",
+      "formula": "=IF(V9>0, V5/V10, \"Not supported\")",
+      "pattern_formula": "=U11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "W11",
+      "direction": "vertical",
+      "formula": "=IF(W9>0, W5/W10, \"Not supported\")",
+      "pattern_formula": "=V11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "X11",
+      "direction": "vertical",
+      "formula": "=IF(X9>0, X5/X10, \"Not supported\")",
+      "pattern_formula": "=W11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "Y11",
+      "direction": "vertical",
+      "formula": "=IF(Y9>0, Y5/Y10, \"Not supported\")",
+      "pattern_formula": "=X11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    },
+    {
+      "sheet": "Budget ->",
+      "cell": "Z11",
+      "direction": "vertical",
+      "formula": "=IF(Z9>0, Z5/Z10, \"Not supported\")",
+      "pattern_formula": "=Y11",
+      "h_after": 12.5100186099167,
+      "rel_change": 0.0,
+      "material": false
+    }
+  ],
+  "a3_hits": [],
+  "a4_hits": [],
+  "planted": {
+    "caught": 10,
+    "planned": 10,
+    "detail": [
+      {
+        "class": "A1",
+        "sheet": "Budget ->",
+        "cell": "J7",
+        "caught": true
+      },
+      {
+        "class": "A1",
+        "sheet": "Budget ->",
+        "cell": "P12",
+        "caught": true
+      },
+      {
+        "class": "A1",
+        "sheet": "Budget ->",
+        "cell": "S10",
+        "caught": true
+      },
+      {
+        "class": "A1",
+        "sheet": "Budget ->",
+        "cell": "X8",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "Budget ->",
+        "cell": "M7",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "Budget ->",
+        "cell": "O11",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "Budget ->",
+        "cell": "H10",
+        "caught": true
+      },
+      {
+        "class": "A3",
+        "sheet": "Budget ->",
+        "cell": "R8",
+        "caught": true
+      },
+      {
+        "class": "A4",
+        "sheet": "Supplementary_calcs",
+        "cell": "B4",
+        "caught": true
+      },
+      {
+        "class": "A4",
+        "sheet": "Supplementary_calcs",
+        "cell": "B5",
+        "caught": true
+      }
+    ]
+  },
+  "descriptive_not_findings": {
+    "a2_constants_in_formulas_in_chain": [
+      {
+        "sheet": "CEA",
+        "cell": "B12",
+        "constant": "104"
+      },
+      {
+        "sheet": "CEA",
+        "cell": "B12",
+        "constant": "1644"
+      },
+      {
+        "sheet": "Simple CEA",
+        "cell": "B15",
+        "constant": "0.00335"
+      },
+      {
+        "sheet": "Supplementary_calcs",
+        "cell": "B3",
+        "constant": "28"
+      },
+      {
+        "sheet": "Supplementary_calcs",
+        "cell": "B3",
+        "constant": "365.25"
+      },
+      {
+        "sheet": "Supplementary_calcs",
+        "cell": "B3",
+        "constant": "100"
+      },
+      {
+        "sheet": "Supplementary_calcs",
+        "cell": "B7",
+        "constant": "1000"
+      }
+    ],
+    "error_valued_cells_in_whole_workbook": 0,
+    "sensitivity_ranking": "not done (would need one LibreOffice run per input)"
+  }
+}

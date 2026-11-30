@@ -1,0 +1,49 @@
+{
+  "all_reproduced": false,
+  "claims": [
+    {
+      "difference": 4,
+      "id": "c1_a1_material",
+      "published": 0,
+      "reproduced": 4,
+      "status": "discrepancy"
+    },
+    {
+      "difference": 0,
+      "id": "c2_a3_error_cells_in_chain",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 0,
+      "id": "c3_a4_range_violations",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 3.9995052922636846e-10,
+      "id": "c4_recalc_drift",
+      "published": 0,
+      "reproduced": 3.9995052922636846e-10,
+      "status": "reproduced"
+    },
+    {
+      "difference": 0,
+      "id": "c5_planted_caught",
+      "published": 12,
+      "reproduced": 12,
+      "status": "reproduced"
+    }
+  ],
+  "counts": {
+    "discrepancy": 1,
+    "reproduced": 4
+  },
+  "results_sha256": "521f0ea5cdbcab266e1f6a6f6572c6ef50786362b44b987ffdbc2db9c344e70f",
+  "run": "gw-pla-audit1",
+  "spec_sha256": "9e0739cce3b2477f1aa9d49ec50ca5b610fbb752a7682002d20b7fc3e12519c4",
+  "unregistered_results": [],
+  "verified_at": "2026-11-29T19:06:36Z"
+}

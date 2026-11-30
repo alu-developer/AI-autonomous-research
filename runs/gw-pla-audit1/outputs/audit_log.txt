@@ -1,0 +1,24 @@
+chain size 237; unresolved refs 0; formulas with INDIRECT/OFFSET 0
+H cached 12.14150174; direct 12.141501744856; roundtrip 12.1415017420744; drift 4.000e-10
+A1 flags 7; A3 hits 0; A4 hits 0
+A1 CEA -- Summary!B15: H 12.1415017420744 -> 14.5870030342695 (rel change 0.2014)
+A1 NGO_Costs_review!E59: H 12.1415017420744 -> 12.1415017420744 (rel change 0.0000)
+A1 NGO_Costs_review!E60: H 12.1415017420744 -> 11.2052423646338 (rel change 0.0771)
+A1 NGO_Costs_review!E61: H 12.1415017420744 -> 12.1415017420744 (rel change 0.0000)
+A1 NGO_Costs_review!E62: H 12.1415017420744 -> 11.640045314324 (rel change 0.0413)
+A1 NGO_Costs_review!E63: H 12.1415017420744 -> 12.1415017420744 (rel change 0.0000)
+A1 NGO_Costs_review!E64: H 12.1415017420744 -> 11.3547923234323 (rel change 0.0648)
+planted A1 CEA -- Summary!B37: caught=True
+planted A1 NGO_Costs_review!D61: caught=True
+planted A1 NGO_Costs_review!L62: caught=True
+planted A1 NGO_Costs_review!D60: caught=True
+planted A3 CEA -- Summary!B120: caught=True
+planted A3 CEA -- Summary!B10: caught=True
+planted A3 NGO_Costs_review!K59: caught=True
+planted A3 NGO_Costs_review!E47: caught=True
+planted A4 CEA -- Summary!B130: caught=True
+planted A4 Full Cost Breakdown!B12: caught=True
+planted A4 NGO_Costs_review!E40: caught=True
+planted A4 NGO_Costs_review!B41: caught=True
+planted defects caught 12 of 12 planned
+done
