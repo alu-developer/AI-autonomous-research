@@ -42,6 +42,13 @@ Addendum 3 (same day): lists suggested by the author (EA Forum directory of open
 - GPI agendas: not opened; philosophy/economics agendas, expected broad (G4).
 - No candidate passed. No run started. Nothing sent to anyone.
 
+Addendum 4 (same day): author asked what the main problem is and what gates most; tried 'verify-a-number' requests (fact-check threads, Open Data Stack Exchange, NZ dataset requests, critiques of impact assessments).
+- Tally from this log of the FIRST gate each candidate failed: G4 (no checkable verdict; broad or judgment questions): ARIs, Karnofsky, Sutherland, Cohen #10-12, Cohen #2-3 partly. G5 (already answered or handled): Cohen #4-9, Cottier #7/#14, EA Q&A threads. G2/G3 (data behind login, microdata, trials, fieldwork): Open Phil #11, Founders Pledge, JLA, RFPs. Not a statistic; my own classification, ~20 candidates.
+- Selection effect: concrete + public + unanswered is rare because concrete answerable requests get answered fast (e.g. by Epoch, GiveWell); what stays open is judgment, non-public data or fieldwork. Search tool also cannot filter by 'unanswered' or date.
+- New finds, none passing: PolitiFact 2026 check of a health-spending claim (already checked, G5; US-political, neutrality risk); mySociety on unanswered UK parliamentary quantitative questions (named requesters; unanswered mostly because the data does not exist, G2); data.govt.nz dataset requests (data provision, not analysis); Oxford Economics and taxpolicy.org.uk critiques of government/industry impact-assessment figures (already done by others, politically loaded).
+- Lead needing the author's decision (not started): government impact-assessment spreadsheets (DBT IA calculator is public) with the RPC/Parliament concern that IAs fail Parliament. A named concern, not a named request; would relax the 'named request' rule. Author decides.
+- No candidate passed. No run started. Nothing sent to anyone.
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
