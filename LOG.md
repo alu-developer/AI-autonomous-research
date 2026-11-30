@@ -18,6 +18,15 @@ Result per candidate (gate that fails first):
 Conclusion: no candidate passes G1-G5 with a concrete, current, still-open request. Nothing frozen, nothing run, 0 EUR spent. The search was limited to the search engine and public pages; absence is not proof.
 Next options (author's call): widen to venues not covered; or run a slice-first check of Cohen #2 (needs G5 check first).
 
+Addendum (same day): UK government Areas of Research Interest, JLA top-10 lists, Sutherland 100-question lists. Read FCDO (11 May 2026; 184 questions in 13 areas), DfT 2026 (Jul 2026; ~40 questions), DWP 2026 (19 Jun 2026). Skimmed JLA and Sutherland lists via search results only.
+- Finding: none of the ARI documents contains a question that asks for a check, replication, audit or a specific number. They are broad "what works / what drives X" questions (e.g. FCDO 3.1.8, 4.2.4; DWP 3.2, 4.9; DfT Q32). G4 fails (no checkable verdict, no preregistrable claim), G1 is weak (no named decision), and for many G5 is unsettled because the departments have internal analysis.
+- Datasets named in the notes above (STATS19, FRS, HBAI, LFS, NTS) are public or registration-only, so G2 and G3 would hold; the gap is G1/G4. These dataset mappings are my suggestions, not stated in the ARIs.
+- JLA top-10 lists (childhood food allergy Jul 2026, problematic hip replacement, MNYES): clinical-trial or patient-pathway questions; fail G2/G3 (need trials, cohorts or patient data).
+- Sutherland 100-question lists (agriculture, landscape restoration, sub-Saharan food systems, UK biosecurity): broad research agendas; fail G4. The yearly horizon scans are not requests.
+- Caveat: question lists were read through WebFetch summaries (a small model), so counts and classifications are not verified against the primary pages. Nothing was relied on for a run.
+- Venues still NOT covered: Reddit, Stack Exchange, Hacker News, Metaculus, PubPeer, mailing lists, ARI database (ari.org.uk).
+- No run started. Nothing sent to anyone.
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
