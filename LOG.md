@@ -27,6 +27,14 @@ Addendum (same day): UK government Areas of Research Interest, JLA top-10 lists,
 - Venues still NOT covered: Reddit, Stack Exchange, Hacker News, Metaculus, PubPeer, mailing lists, ARI database (ari.org.uk).
 - No run started. Nothing sent to anyone.
 
+Addendum 2 (same day, second search round, WebSearch/WebFetch only): ARI database, cost-effectiveness-model QC requests, Metaculus/Manifold, PubPeer/Retraction Watch.
+- ari.org.uk: home page shows only 4 recent OSR questions on public engagement in statistics; none asks for validation or audit. The About page offers a bulk download of all ARIs; NOT yet downloaded or keyword-searched (shell cannot reach the site, would need a manual file).
+- CEA-model QC: ISPOR Europe 2026 (Nov) has several posters on LLM/agent QC of Excel cost-effectiveness models, so method work exists (G5 for any generic 'audit tool' study). One poster reports an LLM misses valid-looking formulas that return believable numbers (checkable only against an external source): same limit as our A1-A4 rules.
+- GiveWell's reply to the 2022 critical review: each flagged issue is 'not an error' or deprioritized because it would not change grantmaking. Implication: an audit finding only gets used if it changes a grant decision (G1).
+- Metaculus/Manifold: forecasting questions, not information requests; no candidate.
+- PubPeer/Retraction Watch: individuals' misconduct or data-integrity findings about named papers; harm/disclosure risk (G5 of the harm gate) high and no open request. A Lancet study already covers silent edits of >100 US health datasets (already answered).
+- No candidate passed. No run started. Nothing sent to anyone.
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
