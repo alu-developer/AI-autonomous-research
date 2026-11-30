@@ -35,6 +35,13 @@ Addendum 2 (same day, second search round, WebSearch/WebFetch only): ARI databas
 - PubPeer/Retraction Watch: individuals' misconduct or data-integrity findings about named papers; harm/disclosure risk (G5 of the harm gate) high and no open request. A Lancet study already covers silent edits of >100 US health datasets (already answered).
 - No candidate passed. No run started. Nothing sent to anyone.
 
+Addendum 3 (same day): lists suggested by the author (EA Forum directory of open research questions, Karnofsky 2022 list, GPI agendas). Read via forum-bots mirror and WebFetch summaries (small-model summaries; classifications 'concrete'/'broad' and 'desk-checkable' are the summarizer's or my judgment, not the sources').
+- Directory (first published Apr 2020, last updated Dec 2022): mostly broad agendas; ~15 entries marked concrete, nearly all 2019-2022 (nuclear risk ideas, AI diffusion, forecasting ideas, AI Impacts projects, COVID evidence, biosecurity). Currency (G5) is doubtful for all of them.
+- Karnofsky Feb 2022: 11 questions (alignment difficulty, takeoff speed, ranking outcomes); all judgment questions, none checkable from public data. G4 fails.
+- Cottier (Rethink Priorities, Dec 2022) AI diffusion, 24 questions: only #7 (time-to-open-source dataset), #14 (compute vs algorithmic efficiency trends), #13 (data-availability estimates), #8 are desk-checkable. Epoch AI has since published open-vs-closed lag work (4 months on its capability index, May 2026) and consumer-hardware lag, so #7/#16-style questions are already answered (G5). Also dual-use/diffusion topic would need the harm gate.
+- GPI agendas: not opened; philosophy/economics agendas, expected broad (G4).
+- No candidate passed. No run started. Nothing sent to anyone.
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
