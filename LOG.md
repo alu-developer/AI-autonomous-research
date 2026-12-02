@@ -51,6 +51,13 @@ Addendum 4 (same day): author asked what the main problem is and what gates most
 
 Author decision (chat 2026-12-02): accepted the gate review (G4, G2/G3, G5 kept) and said 'you can relax the rule' (the named-request rule). Recorded as: a named body with a stated concern may replace a named request. The extra safeguards (published checkable object, claims frozen before running, neutral selection rule applied equally, harm/disclosure gate, contact decided by the author) were MY proposal; the author did not object but did not confirm them one by one, so they stay in force as my working practice. Criteria doc in the Project not edited. Next step proposed, not started: feasibility count of 2026 UK impact assessments with a published spreadsheet.
 
+Feasibility check 2026-12-02 (PARTIAL, no count made): author said to go ahead with the impact-assessment lead. The WebFetch of legislation.gov.uk/ukia/2026 hit an unanswered approval request, so no per-item check was done; WebSearch only.
+- legislation.gov.uk lists 49 English-language UK impact assessments for 2026 (all stages: consultation, final, enactment, post-implementation), so the pool is small before any spreadsheet filter.
+- The one 2026 IA page seen earlier (ukia/2026/73) says the IA is only available as PDF. gov.uk IA pages seen (Immigration and Asylum Bill, End of Life Bill) list a single IA document each; no attached workbook seen.
+- The public spreadsheet is the DBT IA calculator (a template updated 21 May 2026), not filled-in departmental workbooks. A different published spreadsheet exists for Spending Review 2025 distributional analysis (not an IA).
+- Reading: spreadsheet audit of IAs looks weak (documents, not workbooks); likely fewer than ~10 auditable objects. NOT confirmed. No spec drafted, nothing frozen, nothing sent.
+- Open: retry the listing and 5-10 individual pages once the author is available; or switch the object to published government spreadsheets (e.g. SR25 distributional tables), which needs its own G5 check.
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
