@@ -82,7 +82,7 @@ def analytic_p(mu, sigma, delta):
 
 
 # ---------------- ground truth by brute force (histogram of d) ----------------
-BIN_LO, BIN_HI, NBIN = -80.0, 40.0, 24000   # width 0.005
+BIN_LO, BIN_HI, NBIN = -400.0, 400.0, 40000   # width 0.02; range widened after the 2026-12-02 clipping bug (see deviations.md)
 
 def ground_truth_hist(model, n_log2=27, chunks=8, batch=1 << 19, seed=0):
     rng = np.random.default_rng([MASTER_SEED, seed, 99])
@@ -95,6 +95,7 @@ def ground_truth_hist(model, n_log2=27, chunks=8, batch=1 << 19, seed=0):
             X = rng.standard_normal((b, DIM)).astype(np.float32)
             dd = model.d(X.astype(np.float64)) if isinstance(model, LinearGaussModel) else model.d(X)
             idx = np.clip(((dd - BIN_LO) / (BIN_HI - BIN_LO) * NBIN).astype(np.int64), 0, NBIN - 1)
+            if dd.max() >= BIN_HI: raise ValueError(f'd above histogram range: {dd.max()}')   # guard added after the clipping bug
             hist[c] += np.bincount(idx, minlength=NBIN); done += b
     return hist, per_chunk
 

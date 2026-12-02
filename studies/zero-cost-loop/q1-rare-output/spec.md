@@ -45,3 +45,6 @@ Verdict probabilities: H1 supported 0.65; H2 "GLD clearly better" 0.35; H3 suppo
 - Random (untrained) networks on Gaussian inputs with large output gain are an artificial stand-in for language models; any ranking may not transfer.
 - One baseline family of estimators, hand-built by me; Wu and Hilton's QLD and Metropolis-Hastings sampler are not reimplemented, so this is not a replication of their ranking, only of its first and last member.
 - Targets are drawn from a probability range I chose; the "rare" cut at 1e-4 is mine.
+
+## Amendment 1 (2026-12-02, before any valid main data existed)
+The first main run was stopped after 12 target records because of my ground-truth bug (histogram range too narrow; details in `deviations.md`); its output is kept only in `../scratch-invalid/` and is not used. Changes: histogram range [-400, 400], bin width 0.02, a guard that raises if d reaches the top of the range, a test that fails on the old range. The design pilot was re-run with the fixed code: the naive-sampling difficulty at p = 1e-5 is unchanged (family D gain 30: 1.08; family L gain 8: 1.17 median log10 error; other gains tried: D 1, 3, 10; L 3, 15), so the gains 30 and 8 stay. Everything else in this spec, including the forecasts, is unchanged.

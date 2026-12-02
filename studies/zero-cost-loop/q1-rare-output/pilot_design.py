@@ -1,7 +1,7 @@
 """Design pilot (seeds 1000+, NOT part of the main run): choose the logit gain so that the target probability is tail-driven."""
 import numpy as np, harness as h
-for fam in ("D",):
-    for gain in (15.0, 30.0, 60.0):
+for fam, gains in (("D",(1.0,3.0,10.0,30.0)),("L",(3.0,8.0,15.0))):
+    for gain in gains:
         m = h.MLPModel(fam, 1000); m.W3 = m.W3 / h.GAIN[fam] * gain; 
         hist, pc = h.ground_truth_hist(m, n_log2=22, chunks=8, seed=1000)
         centers = h.BIN_LO + (np.arange(h.NBIN)+0.5)*(h.BIN_HI-h.BIN_LO)/h.NBIN
