@@ -1,6 +1,7 @@
 import sys, pathlib, numpy as np
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "studies/zero-cost-loop/q2-attribution-ground-truth"))
-import harness as h
+import importlib.util
+_spec = importlib.util.spec_from_file_location("q2_harness", pathlib.Path(__file__).resolve().parent.parent / "studies/zero-cost-loop/q2-attribution-ground-truth/harness.py")
+h = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(h)
 
 def _known_net(bit):
     W1 = np.zeros((h.HID, h.N_BITS)); W1[0, bit] = 1.0; w2 = np.zeros(h.HID); w2[0] = 2.0

@@ -1,6 +1,7 @@
 import sys, pathlib, numpy as np
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "studies/zero-cost-loop/q1-rare-output"))
-import harness as h
+import importlib.util
+_spec = importlib.util.spec_from_file_location("q1_harness", pathlib.Path(__file__).resolve().parent.parent / "studies/zero-cost-loop/q1-rare-output/harness.py")
+h = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(h)
 
 MU, SIG = -14.0, 4.0
 
