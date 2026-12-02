@@ -1,0 +1,3 @@
+# Q1 deviations and my own errors (dated, appended as they happen)
+- 2026-12-02 (before main run): first design used fixed target levels, which made the constant baseline trivially perfect (all models share the same p); changed to per-model log-uniform targets. First design also used He-init logits, where naive sampling was easy for p as low as 1e-5 (relative error 1%); added the output gain found in the pilot. The pilot printed naive errors only; no estimator other than naive was compared before the spec froze.
+- 2026-12-02: analytic Gaussian reference with 400 Gauss-Hermite nodes overflowed (nan weights) and made all three tests fail; replaced by direct grid integration. Found by the tests, not by hand.
