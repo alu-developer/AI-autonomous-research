@@ -49,6 +49,8 @@ Addendum 4 (same day): author asked what the main problem is and what gates most
 - Lead needing the author's decision (not started): government impact-assessment spreadsheets (DBT IA calculator is public) with the RPC/Parliament concern that IAs fail Parliament. A named concern, not a named request; would relax the 'named request' rule. Author decides.
 - No candidate passed. No run started. Nothing sent to anyone.
 
+Author decision (chat 2026-12-02): accepted the gate review (G4, G2/G3, G5 kept) and said 'you can relax the rule' (the named-request rule). Recorded as: a named body with a stated concern may replace a named request. The extra safeguards (published checkable object, claims frozen before running, neutral selection rule applied equally, harm/disclosure gate, contact decided by the author) were MY proposal; the author did not object but did not confirm them one by one, so they stay in force as my working practice. Criteria doc in the Project not edited. Next step proposed, not started: feasibility count of 2026 UK impact assessments with a published spreadsheet.
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
