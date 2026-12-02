@@ -1,5 +1,9 @@
 # Decision log (newest first)
 
+## 2026-12-02 (meta-study open-questions-ai-fit: 12 of 97 questions pass, all AI-safety experiments)
+
+Author approved (chat 2026-12-02) a two-front meta-study: a capability map by research task type (current models only) and a seeded sample of published open questions, with a stop rule (<5 good candidates = drop the direction). Spec frozen before data (commit 9f17a63). Result: 97 items from 9 sources; 12 pass all filters, all from the Anthropic and Open Phil AI-safety agendas (task type T6: black-box API or tiny-model experiments); 0 from GiveWell, Open Phil social science, Founders Pledge, Unjournal, FCDO, Erdős. Stop rule not triggered, but fragile: 0 if T6 is rated partial or if a named decision (REQ 2) is required. Single AI rater, tier C, not human-reviewed. 0 EUR. Files: studies/open-questions-ai-fit/ (report.md first). Nothing posted or sent. (Note: the search-requests-2026-11-30 branch has separate 2026-12-02 entries not yet on main.)
+
 ## 2026-11-29 (gw-pla-audit1: PLA CEA audit finished, tier B, unreviewed, nothing published)
 
 Slice 3 (spec frozen before run, commit on branch gw-pla-audit1; page dated Nov 2022, no newer PLA page or audit found in a web search). Headline 'CEA -- Summary'!B166 = 12.14 (Chad column; chain 237 cells). Frozen results: c1=4, c2=0, c3=0, drift 4e-10, planted 12/12. `verify`: c2-c5 reproduced, c1 discrepancy.
