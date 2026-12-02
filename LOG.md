@@ -1,5 +1,15 @@
 # Decision log (newest first)
 
+## 2026-12-02 (run sr25-del-audit1: mechanical audit of the SR25 unrounded DEL workbook; null result)
+
+Author (chat 2026-12-02): option 1 (UK impact assessments with spreadsheets), if that fails option 2 (published government spreadsheets), if that fails option 3 (drop); 'yes' to downloading the file. Option 1 failed (PDF only, see 'Feasibility check' below). Option 2 object = the only xlsx on the Spending Review 2025 supporting documents page (SR25_Department_DEL_tables.xlsx, 60,731 bytes, sha256 79509ff7...db0a0). Spec frozen and committed BEFORE any check ran (commit 31d4ee2); script committed before running (1b0c765, new evals/del_workbook_audit.py + tests/test_del_workbook_audit.py, suite 20 passed).
+- Result: c1 pattern flags 0, c2 cached errors 0, c4 year-reference mismatches 0 (162 growth formulas; checks: data/adjustment/deflator years agree, exponent = year difference, column header text), c5 12 of 12 planted defects caught, c3 recalc drift 4. verify: 4 reproduced, 1 discrepancy.
+- Hand classification of c3: the 4 cells are TDEL M5, N5, O5, S5, dynamic-array formulas with XLOOKUP, which LibreOffice 24.2.7.2 cannot evaluate (#NAME?). Engine limit, not a workbook defect. c3 as frozen is weakly informative (LibreOffice keeps cached values on load); this is a flaw in my spec, not hidden.
+- Exploratory (not preregistered, not findings): forced full recalculation reproduces all 116 RDELex and 53 CDEL formula cells; TDEL (XLOOKUP) not recalculable in LibreOffice, so its 54 growth formulas were recomputed in Python from cached inputs: worst relative difference 5.8e-15.
+- Outcome: no mechanical inconsistency found in this workbook. Not checked: constants vs published tables or department sources, deflator values, TDEL vs RDEL+CDEL (depreciation absent), the published SR25 PDF. Decision value was modest (G1 weak) and the null was the expected result. Nothing sent to anyone; the page lists no content contact (accessibility email only). Nothing approved.
+- Spec weaknesses to fix in any future audit of this kind: (i) c3 should force recalculation (round trip) and handle XLOOKUP; (ii) count array formulas in the pre-freeze disclosure; (iii) the 'named body with stated concern' rule was stretched (no concern stated here); author should confirm whether such slices are in scope.
+- Selection chain: impact-assessment lead (PDF only: ukia/2026/42 and /73, Immigration and Asylum Bill IA, Steel Industry Bill IA; list page shows 167 IAs, no xlsx/ods/csv) -> option 2 -> this run. Option 3 not triggered.
+
 ## 2026-11-30 (search for concrete public information requests: nothing passed all gates yet; no run started)
 
 Author asked (chat 2026-11-30): look widely at threads/forums/blogs where people ask for information; check each against the criteria list (G1-G5); if it fails, keep searching; if it passes, do it by the procedure. Also: PR #2 (three GiveWell audit slices) merged into main at the author's request.
