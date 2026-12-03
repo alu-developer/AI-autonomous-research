@@ -23,6 +23,7 @@ Distilled from research up to November 2026 (see `sources.md`).
 | Overstates success | Independent critic reads raw outputs, not summaries |
 | Lacks tacit domain expertise | Human review of baselines and validity checks |
 | Weak experimental design (single seed, infeasible compute) | Design checklist: seeds, baselines, compute budget |
+| Design that cannot discriminate its hypotheses (ceiling/floor, unchecked premise); seen in our zero-cost loop 2026-12-02 | Mandatory blind design review by a fresh instance before the main run (`design-review.md`) |
 | Benchmark cherry-picking, leakage, metric misuse, post-hoc selection | Preregister benchmark and metrics; report all runs; trace logs |
 
 ## Blueprint
