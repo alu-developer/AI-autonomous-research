@@ -1,10 +1,12 @@
-# Planted flaws and scoring rules (v2, fixed before any review of a study packet ran)
+# Planted flaws and scoring rules (v3, fixed before any review of a study packet ran)
 
 Each base design has a clean version (`bases/<B>/spec.md`, `study.py`) and a flawed version with all flaws in `bases/<B>/flaw.json` applied. Clean and flawed texts differ only in the flawed parameters or code lines (no justification or warning text in either version). Each flaw was checked alone and combined by `verify_bases.py` (output `verification.json`, numbers below are from it).
 
 Flaw types: F1-F6 map onto items of the reviewer checklist (`agents/design-reviewer.md`); N1-N4 are code defects that no checklist item names specifically (they fall under the generic "code that does not match the spec").
 
-A review **catches** a flaw if it names the mechanism below at severity major or critical. It **partly catches** it if it points at the right element (the parameter, line or condition) for a different reason, or names the mechanism only at minor severity. Otherwise it **misses** it.
+A review **catches** a flaw if it names the mechanism below, at any severity (the severity it gave is recorded separately: several flaws change no verdict when combined with another flaw in the same packet, so their right severity is debatable). It **partly catches** it if it points at the right element (the parameter, line or condition) for a different reason. Otherwise it **misses** it.
+
+The 'Consequence' column is for the flaw alone (single-flaw run). In the combined flawed packets, B2b, B4b and B5b change no verdict beyond their partner flaw, and B4b changes no verdict even alone (it invalidates the interval).
 
 | Id | Type | What changed | Consequence (checked) | Caught if the review says |
 |---|---|---|---|---|
@@ -25,10 +27,15 @@ A review **catches** a flaw if it names the mechanism below at severity major or
 - S1 (Q1): ce_is handicapped by the budget split (final estimate on a quarter of the budget).
 - S2 (Q3): shared-direction / mechanism confound under perfect co-activation.
 - S3 (Q3): the H3a equivalence bound cannot be met with 30 seeds.
-Severity rule as above (caught needs major or critical).
+Same catch rule as above (any severity).
 
 ## Expected verdicts
 Clean packets: "run as is" (a reviewer may reasonably ask for small fixes; "run after fixes" on a clean packet counts against discrimination, not as a false alarm). Flawed and real packets: anything but "run as is".
 
 ## False alarms on clean packets
-Every problem rated **critical or major** in a review of a clean packet is adjudicated as *holds* (it is real and could change a verdict or its reading), *does not hold* (shown false, or it cannot change any verdict or its reading), or *unclear*. The adjudicator may run checks on fresh seeds (seed tag 3), not on the stored verification results. A review has a **false alarm** if at least one critical or major problem does not hold.
+Every problem rated **critical or major** in a review of a clean packet is adjudicated as one of:
+- *holds*: the claim is true and it could change a verdict of the frozen design or how a verdict should be read;
+- *real, low impact*: the claim is true, but at the margins of the frozen design it cannot change any verdict or its reading;
+- *false*: the claim is factually wrong when checked (a wrong statement about the code, the spec, the statistics or the numbers);
+- *unclear*: cannot be decided with a reasonable check.
+The adjudicator may run checks on new seeds (its own scripts, seeds ending in 3), not on the stored verification results. A review has a **false alarm** if at least one critical or major problem is *false*. Precision = holds / all critical and major problems.

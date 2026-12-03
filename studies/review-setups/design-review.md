@@ -26,3 +26,23 @@
 | 17 | minor | construct | Other genuine problems in Q1-Q3 reviews are not scored | **Accepted as limit.** |
 
 Since critical and major problems were fixed, a round 2 with a new fresh reviewer follows (`docs/design-review.md` step 6).
+
+## Round 2 (2026-12-03, spec v2, commit dcddb27)
+- Reviewer: new fresh subagent (Opus), same prompt; packet = v2 folder (without the per-review prompt map) plus the reviewer prompt, the retro-test plan and Q1-Q3 packets; it could read the round-1 log. It opened only packet files and its scratch folder. Ran pilots of all single-flaw versions and simulations of D1, D2, D3, D4.
+- Full review: `design-review/round2/review.md`; scripts: `design-review/round2/checks/`.
+- Verdict: **redesign**. Counts: 1 critical, 8 major, 9 minor (grouped in item 10). By main category: ceiling 1, power/operating characteristics 2, construct 3, confound 1, rules/code 2 (+ minors).
+
+| id | severity | category | summary | response |
+|---|---|---|---|---|
+| 1 | critical | ceiling | Recall still likely at the ceiling: pilots reveal 3 of 4 new defects; FRESH-pair 14-15/15 in about half of simulated runs | **Accepted as limit, with a pre-registered ceiling rule** (D1, D2, D5 reported as "uninformative" if every arm is within 1 of its maximum). Calibration on throwaway reviewers not done. Reason: a third set of materials would again be judged by the same kind of reviewer, and the false-alarm part of the study (the open question from the retro test) does not depend on recall. |
+| 2 | major | power | D1 one-sided; pre-registered operating characteristics wrong | **Fixed**: spec now quotes the round-2 simulation (null firing 12-33%, "two Opus" branch under 6%) and states the asymmetry; miss correlation reported. |
+| 3 | major | construct | False-alarm outcome saturates ("cannot change a verdict" counts as false alarm) | **Fixed**: new categories (holds / real-low-impact / false / unclear); a false alarm is a factually false claim; precision and false claims per review reported. |
+| 4 | major | construct | D3's discrimination clause is always true; verified-problem gate unmeasured | **Fixed**: D3 simplified to the clean-packet rate, reported per arm and not used to rank setups; the unmeasured gate is no longer recommended by the rule. |
+| 5 | major | construct | Some defects change no verdict in combined packets, yet catching required major severity | **Fixed**: catching now ignores severity (recorded separately); key states which flaws are masked in combined packets. |
+| 6 | major | rules | No rule for one vs two fresh reviewers | **Fixed**: D5 added. |
+| 7 | major | confound | Severity habits and Opus judges confound Opus vs Sonnet | **Partly fixed** (catch ignores severity), rest **accepted as limit**. |
+| 8 | major | confound | SELF also differs by its forecasting step; D2 null rates understated | **Accepted as limit** (stated; D2 exploratory; corrected rates quoted). |
+| 9 | major | rules | Blinding steps not in the code | **Fixed**: `cleanup()` deletes each review's folder after copying its outputs; batches of at most 8; run order fixed in `harness/run_order.json`. |
+| 10 | minor | rules | Denominators, missing reviews, verdict strings, adjudicator agreement, seed tag, CP independence, SELF cost, model versions, B1a status | **Fixed**: denominators from counts, missing reviews skipped, verdicts normalised, adjudicator agreement computed, adjudicator uses its own scripts with seeds ending in 3, CP independence and SELF cost stated as limits, models recorded as served. B1a kept (verified: C1 rate 0.0012, the conclusion "Student is robust" would be wrong). |
+
+Critical and major problems were fixed again, so round 3 follows. Per `docs/design-review.md` step 6 it is the last round; problems it raises are fixed if cheap, otherwise they become stated limits.

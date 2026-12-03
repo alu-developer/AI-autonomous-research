@@ -51,3 +51,15 @@ def stage(rid, rmap):
 
 if __name__ == "__main__":
     print(len(make(sys.argv[1])))
+
+
+def cleanup(rid, rmap, dest):
+    """After a review ends: copy its scratch folder (review.md, forecasts.md, scripts) into dest/<rid>/ and delete the review's top folder."""
+    v = rmap[rid]; src = os.path.join(v["top"], "scratch"); d = os.path.join(dest, rid)
+    shutil.copytree(src, d, dirs_exist_ok=True); shutil.rmtree(v["top"])
+
+
+def run_order(rmap, seed=20261203):
+    ids = sorted(rmap); random.Random(seed).shuffle(ids)
+    json.dump(ids, open(os.path.join(HERE, "run_order.json"), "w"), indent=0)
+    return ids
