@@ -1,6 +1,9 @@
 # Q2 results (machine-computed from `results/q2.jsonl` by the frozen `analysis.py`; not human-reviewed)
 
 > **Erratum (2026-12-03, from the retroactive blind design review, `../design-review-test/results.md`; machine-produced, not human-reviewed).** (1) MAJ and XOR3 are odd functions, so `gxi_signed` is zero by symmetry there; its AUROC on MAJ and XOR3 ranks rounding residue (scores at most 5e-4, against up to 8 for `gxi_abs` on main model seed 0). Point 1 below ("fails worst on majority, not on XOR") is a numerical artefact, not a finding. Only the ceiling result stands. (2) The intervals are 95%, not 97.5%, and H3 used 1,000 bootstrap resamples, not 10,000. Numbers were not recomputed.
+>
+> **Amendment 2 (2026-12-03):** recomputed with N3 and N4 fixed; see `amendment-2/results.md`. The re-run reproduced this run exactly; with the exact value 0.5 on the odd functions all three verdicts follow from a symmetry proof plus the ceiling and are not findings. This file is kept unchanged as the record of the first run.
+
 
 
 160 models (40 per type), none excluded (all reached 100% training accuracy). Intervals: 97.5% bootstrap over models.

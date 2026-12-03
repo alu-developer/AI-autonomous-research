@@ -1,0 +1,578 @@
+{
+ "n_models": {
+  "AND": 40,
+  "MAJ": 40,
+  "XOR3": 40,
+  "MIX": 40
+ },
+ "n_excluded": {
+  "AND": 0,
+  "MAJ": 0,
+  "XOR3": 0,
+  "MIX": 0
+ },
+ "same_exclusions_as_original": true,
+ "reproduces_original_auroc": {
+  "gxi_abs": 160,
+  "gxi_signed": 160,
+  "ig_abs": 160,
+  "ablate0": 160,
+  "permute": 160,
+  "of": 160
+ },
+ "max_gxi_signed_over_max_gxi_abs": {
+  "AND": 0.4770441910219673,
+  "MAJ": 0.00032630560507769285,
+  "XOR3": 0.0010969315740104277,
+  "MIX": 0.44551158802538315
+ },
+ "max_oddness": {
+  "AND": 42.87021400261362,
+  "MAJ": 0.024007961558382362,
+  "XOR3": 0.010401558010038059,
+  "MIX": 29.12497969486082
+ },
+ "odd_type_models_failing_precondition": [],
+ "primary": {
+  "97.5": {
+   "mean_auroc": {
+    "AND|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|gxi_signed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_signed": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "MAJ|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_signed": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "XOR3|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_signed": [
+     0.9885416666666668,
+     0.9802083333333332,
+     0.9958333333333333
+    ],
+    "MIX|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|permute": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "H1": "supported",
+   "H2": "not supported",
+   "H3_spread_diff": [
+    -0.24427083333333338,
+    -0.24791666666666667,
+    -0.24010416666666662
+   ],
+   "H3": "not supported",
+   "top_k_exact": {
+    "AND|gxi_abs": 1.0,
+    "AND|gxi_signed": 1.0,
+    "AND|ig_abs": 1.0,
+    "AND|ablate0": 1.0,
+    "AND|permute": 1.0,
+    "MAJ|gxi_abs": 1.0,
+    "MAJ|gxi_signed": "undefined (all bits tie by proof)",
+    "MAJ|ig_abs": 1.0,
+    "MAJ|ablate0": 1.0,
+    "MAJ|permute": 1.0,
+    "XOR3|gxi_abs": 1.0,
+    "XOR3|gxi_signed": "undefined (all bits tie by proof)",
+    "XOR3|ig_abs": 1.0,
+    "XOR3|ablate0": 1.0,
+    "XOR3|permute": 1.0,
+    "MIX|gxi_abs": 1.0,
+    "MIX|gxi_signed": 0.775,
+    "MIX|ig_abs": 1.0,
+    "MIX|ablate0": 1.0,
+    "MIX|permute": 1.0
+   },
+   "verdict_status": "H1-H3 are determined by the symmetry proof plus the ceiling of the other four methods; not empirical findings"
+  },
+  "95": {
+   "mean_auroc": {
+    "AND|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|gxi_signed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_signed": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "MAJ|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_signed": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "XOR3|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_signed": [
+     0.9885416666666668,
+     0.98125,
+     0.9947916666666667
+    ],
+    "MIX|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|permute": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "H1": "supported",
+   "H2": "not supported",
+   "H3_spread_diff": [
+    -0.24427083333333338,
+    -0.24739583333333337,
+    -0.24062499999999998
+   ],
+   "H3": "not supported",
+   "top_k_exact": {
+    "AND|gxi_abs": 1.0,
+    "AND|gxi_signed": 1.0,
+    "AND|ig_abs": 1.0,
+    "AND|ablate0": 1.0,
+    "AND|permute": 1.0,
+    "MAJ|gxi_abs": 1.0,
+    "MAJ|gxi_signed": "undefined (all bits tie by proof)",
+    "MAJ|ig_abs": 1.0,
+    "MAJ|ablate0": 1.0,
+    "MAJ|permute": 1.0,
+    "XOR3|gxi_abs": 1.0,
+    "XOR3|gxi_signed": "undefined (all bits tie by proof)",
+    "XOR3|ig_abs": 1.0,
+    "XOR3|ablate0": 1.0,
+    "XOR3|permute": 1.0,
+    "MIX|gxi_abs": 1.0,
+    "MIX|gxi_signed": 0.775,
+    "MIX|ig_abs": 1.0,
+    "MIX|ablate0": 1.0,
+    "MIX|permute": 1.0
+   },
+   "verdict_status": "H1-H3 are determined by the symmetry proof plus the ceiling of the other four methods; not empirical findings"
+  }
+ },
+ "sensitivity_uncorrected": {
+  "97.5": {
+   "mean_auroc": {
+    "AND|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|gxi_signed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_signed": [
+     0.7333333333333333,
+     0.6440476190476191,
+     0.819047619047619
+    ],
+    "MAJ|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_signed": [
+     0.8238095238095238,
+     0.7428571428571429,
+     0.8892857142857142
+    ],
+    "XOR3|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_signed": [
+     0.9885416666666668,
+     0.9802083333333332,
+     0.9958333333333333
+    ],
+    "MIX|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|permute": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "H1": "not supported",
+   "H2": "not supported",
+   "H3_spread_diff": [
+    -0.17284226190476198,
+    -0.2697925967261905,
+    -0.08020833333333344
+   ],
+   "H3": "not supported",
+   "top_k_exact": {
+    "AND|gxi_abs": 1.0,
+    "AND|gxi_signed": 1.0,
+    "AND|ig_abs": 1.0,
+    "AND|ablate0": 1.0,
+    "AND|permute": 1.0,
+    "MAJ|gxi_abs": 1.0,
+    "MAJ|gxi_signed": 0.275,
+    "MAJ|ig_abs": 1.0,
+    "MAJ|ablate0": 1.0,
+    "MAJ|permute": 1.0,
+    "XOR3|gxi_abs": 1.0,
+    "XOR3|gxi_signed": 0.325,
+    "XOR3|ig_abs": 1.0,
+    "XOR3|ablate0": 1.0,
+    "XOR3|permute": 1.0,
+    "MIX|gxi_abs": 1.0,
+    "MIX|gxi_signed": 0.775,
+    "MIX|ig_abs": 1.0,
+    "MIX|ablate0": 1.0,
+    "MIX|permute": 1.0
+   }
+  },
+  "95": {
+   "mean_auroc": {
+    "AND|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|gxi_signed": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "AND|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|gxi_signed": [
+     0.7333333333333333,
+     0.655952380952381,
+     0.8095238095238095
+    ],
+    "MAJ|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MAJ|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|gxi_signed": [
+     0.8238095238095238,
+     0.7547619047619047,
+     0.8821428571428571
+    ],
+    "XOR3|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "XOR3|permute": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|gxi_signed": [
+     0.9885416666666668,
+     0.98125,
+     0.9947916666666667
+    ],
+    "MIX|ig_abs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|ablate0": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "MIX|permute": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "H1": "not supported",
+   "H2": "not supported",
+   "H3_spread_diff": [
+    -0.17284226190476198,
+    -0.2566964285714286,
+    -0.09062500000000012
+   ],
+   "H3": "not supported",
+   "top_k_exact": {
+    "AND|gxi_abs": 1.0,
+    "AND|gxi_signed": 1.0,
+    "AND|ig_abs": 1.0,
+    "AND|ablate0": 1.0,
+    "AND|permute": 1.0,
+    "MAJ|gxi_abs": 1.0,
+    "MAJ|gxi_signed": 0.275,
+    "MAJ|ig_abs": 1.0,
+    "MAJ|ablate0": 1.0,
+    "MAJ|permute": 1.0,
+    "XOR3|gxi_abs": 1.0,
+    "XOR3|gxi_signed": 0.325,
+    "XOR3|ig_abs": 1.0,
+    "XOR3|ablate0": 1.0,
+    "XOR3|permute": 1.0,
+    "MIX|gxi_abs": 1.0,
+    "MIX|gxi_signed": 0.775,
+    "MIX|ig_abs": 1.0,
+    "MIX|ablate0": 1.0,
+    "MIX|permute": 1.0
+   }
+  }
+ }
+}
