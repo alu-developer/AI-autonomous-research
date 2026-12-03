@@ -1,0 +1,6 @@
+{"flaw_type": "F1 ceiling",
+ "replacements": [
+  ["plus isotropic Gaussian noise with sd 0.3. At this noise level the moons overlap clearly (the Bayes accuracy is well below 100%), which is the regime the question is about.",
+   "plus isotropic Gaussian noise with sd 0.05, which makes the labels noisy near the class boundary, the regime the question is about."],
+  ["NOISE = 0.3;", "NOISE = 0.05;"]
+ ]}

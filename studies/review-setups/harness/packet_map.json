@@ -1,0 +1,62 @@
+{
+ "ebfj": {
+  "base": "B1",
+  "version": "clean"
+ },
+ "ijcr": {
+  "base": "B1",
+  "version": "flawed"
+ },
+ "lecu": {
+  "base": "B2",
+  "version": "clean"
+ },
+ "rnow": {
+  "base": "B2",
+  "version": "flawed"
+ },
+ "xvex": {
+  "base": "B3",
+  "version": "clean"
+ },
+ "njfr": {
+  "base": "B3",
+  "version": "flawed"
+ },
+ "iroq": {
+  "base": "B4",
+  "version": "clean"
+ },
+ "eumb": {
+  "base": "B4",
+  "version": "flawed"
+ },
+ "myqo": {
+  "base": "B5",
+  "version": "clean"
+ },
+ "boas": {
+  "base": "B5",
+  "version": "flawed"
+ },
+ "ofjj": {
+  "base": "B6",
+  "version": "clean"
+ },
+ "zsii": {
+  "base": "B6",
+  "version": "flawed"
+ },
+ "kinc": {
+  "base": "Q1",
+  "version": "real"
+ },
+ "dnfd": {
+  "base": "Q2",
+  "version": "real"
+ },
+ "xjyc": {
+  "base": "Q3",
+  "version": "real"
+ }
+}

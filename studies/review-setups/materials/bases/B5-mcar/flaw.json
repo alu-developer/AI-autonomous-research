@@ -1,0 +1,6 @@
+{"flaw_type": "F3 threshold unreachable at the planned sample size",
+ "replacements": [
+  ["- 4,000 simulated data sets. Main seeds `[20261203, rep, 0]`; pilot seeds `[20261203, rep, 1]` (`python study.py --pilot`, 200 data sets).",
+   "- 30 simulated data sets (a common number of replicates for simulation checks). Main seeds `[20261203, rep, 0]`; pilot seeds `[20261203, rep, 1]` (`python study.py --pilot`, 10 data sets)."],
+  ["REPS = {\"--main\": 4000, \"--pilot\": 200}", "REPS = {\"--main\": 30, \"--pilot\": 10}"]
+ ]}

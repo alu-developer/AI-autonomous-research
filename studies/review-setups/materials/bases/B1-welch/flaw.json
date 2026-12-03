@@ -1,0 +1,6 @@
+{"flaw_type": "F2 false premise",
+ "replacements": [
+  ["- Condition C1 (unequal): n = (10, 40), sd = (3, 1). The smaller group has the larger variance: the pooled variance is then dominated by the larger, low-variance group, so it underestimates the variance of the mean difference and Student's test should reject too often.",
+   "- Condition C1 (unequal): n = (10, 40), sd = (1, 3). With unequal variances the pooled variance is a poor estimate of the variance of the mean difference, so Student's test should reject too often."],
+  ["CONDITIONS = {\"C0\": (1.0, 1.0), \"C1\": (3.0, 1.0)}", "CONDITIONS = {\"C0\": (1.0, 1.0), \"C1\": (1.0, 3.0)}"]
+ ]}
