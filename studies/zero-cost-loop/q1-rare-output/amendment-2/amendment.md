@@ -1,0 +1,21 @@
+# Q1 amendment 2 (2026-12-03): recompute with the review's bugs fixed
+
+Machine-produced, single AI author, not human-reviewed. Written and committed **before** any amended main data existed.
+
+## Why
+The retroactive blind design review (`../../design-review-test/results.md`) found three defects in the frozen Q1 code that the original run used:
+- **N1 (critical).** `grad_is` started Adam at x = 0. The networks have no biases, so in family D (ReLU) every hidden pre-activation is 0 there and the gradient is exactly 0: Adam never moved and `grad_is` was naive sampling on N(0, I) (confirmed on main model D-0). H1 and H3 of the original run are therefore invalid. In family L (leaky slope 0.95) the gradient at 0 is not zero, so L was not affected.
+- **N2 (major).** The bisection for the target shift used the bracket [-60, 60] and stopped there silently; 59 of 144 D targets and 18 of 144 L targets are not the drawn p*. (Those targets' true p was still computed correctly from the histogram, so their scores are valid; only the target distribution differs from the spec, with fewer rare targets in D.)
+- **N4 (major).** The spec says "97.5% two-sided (2.5% tails)", which contradicts itself; the code used 2.5% tails, i.e. 95% intervals.
+
+## What changes (everything else is the frozen spec, unchanged)
+1. `grad_is` starts from the best of 64 draws from N(0, I), ranked by the same objective it then maximises (log f(x) - |x|^2/2). The 64 draws count against the budget of 2^14 calls, so 2^14 - 100 - 64 samples remain. Steps, learning rate, proposal N(x*, I) and the estimator are unchanged. Same code in both families. The number 64 was chosen before any pilot and not tuned.
+2. The bisection bracket is the histogram range [-400, 400]; the code raises if a target lies outside it (100 halvings instead of 80, to keep the same resolution).
+3. Interval level: primary 97.5% two-sided (1.25% tails), the level the spec names in words; 95% (2.5% tails, what the code did) reported alongside. If a verdict differs between the two, both are reported and the 97.5% one is primary. Chosen as primary because "97.5%" is the stated level and the stricter one.
+4. Verdicts are re-derived by the frozen rules (H1, H2, H3 unchanged) from a complete new run with the same seeds, models, target draws, ground-truth code and repeats (`run_main_a2.py`, `harness_a2.py`). The original run and its results stay in `../results/` unchanged.
+
+## What is now post hoc
+- The fixes themselves were chosen after seeing the original results (and after the review). The start rule in point 1 is one of several reasonable fixes (random start, multi-start, small bias); I chose it because it uses the method's own objective and keeps the budget fixed, not because of its effect on any result. No amended result existed when it was chosen.
+- The pilot `pilot_a2.py` (non-main seeds 1000-1001, output `pilot_a2.txt`) checked mechanics only: the start point is away from 0 (|x0| 2.8-5.0, gradient norm 14-24), and the new bisection hits the drawn targets. It also printed four grad_is estimates; on D seed 1001 two were far off (1e-12 vs 5e-6). I did not change anything because of this.
+- The original forecasts were written for the frozen design; they are not re-scored against the amended results (the amended result is not what they were forecasting). Family L's premise problem (d is not Gaussian, so H3 does not test Gaussianity) is not fixed by this amendment and remains a stated limit: H3 is read only as "the gap between GLD and gradient IS differs between the two families".
+- Not fixed and still limits: ce_is uses a quarter of the budget for its final estimate; the constant baseline knows the target range; families differ in activation and gain together.

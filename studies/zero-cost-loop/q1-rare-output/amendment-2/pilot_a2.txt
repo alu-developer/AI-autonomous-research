@@ -1,0 +1,8 @@
+D seed 1000 gt 4.5s target 1e-5.3: delta 13.97 p 5.01e-06 (hit True); start |x0| 4.27, grad norm at x0 15.1; grad_is est 3.10e-06
+D seed 1000 gt 4.5s target 1e-3.5: delta 1.95 p 3.16e-04 (hit True); start |x0| 4.27, grad norm at x0 15.1; grad_is est 3.13e-04
+D seed 1001 gt 4.6s target 1e-5.3: delta 31.41 p 5.01e-06 (hit True); start |x0| 2.88, grad norm at x0 24.4; grad_is est 1.34e-12
+D seed 1001 gt 4.6s target 1e-3.5: delta 15.45 p 3.16e-04 (hit True); start |x0| 2.88, grad norm at x0 24.4; grad_is est 5.39e-06
+L seed 1000 gt 4.0s target 1e-5.3: delta 39.73 p 5.01e-06 (hit True); start |x0| 4.96, grad norm at x0 21.1; grad_is est 5.15e-06
+L seed 1000 gt 4.0s target 1e-3.5: delta 25.86 p 3.16e-04 (hit True); start |x0| 4.96, grad norm at x0 21.1; grad_is est 3.19e-04
+L seed 1001 gt 4.3s target 1e-5.3: delta 47.74 p 5.01e-06 (hit True); start |x0| 2.82, grad norm at x0 13.6; grad_is est 5.95e-06
+L seed 1001 gt 4.3s target 1e-3.5: delta 33.75 p 3.16e-04 (hit True); start |x0| 2.82, grad norm at x0 13.6; grad_is est 3.23e-04
