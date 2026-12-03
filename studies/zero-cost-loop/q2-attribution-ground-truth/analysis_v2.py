@@ -1,15 +1,7 @@
-"""Amendment 1 analysis for Q2: frozen analysis.py with 97.5% intervals and 10,000 H3 resamples (as the spec says). With --sensitivity, gxi_signed scores below 1e-3 x the max gxi_abs score are set to 0 before AUROC (post hoc, see amendment-1.md). Writes results/analysis_v2[_sens].json."""
+"""Amendment 1 analysis for Q2: frozen analysis.py with 97.5% intervals and 10,000 H3 resamples (as the spec says). Verdicts by the frozen rules plus a reading label per hypothesis (amendment-1.md, revised). Writes results/analysis_v2.json."""
 import json, numpy as np
 SEED = 20261202; BOOT = 10000; ALPHA = 0.0125
-import sys, harness as h
-SENS = "--sensitivity" in sys.argv
 recs = [json.loads(l) for l in open("results/q2.jsonl")]
-if SENS:
-    sc = {(r["type"], r["seed"]): r["scores"] for r in map(json.loads, open("results/q2_scores.jsonl"))}
-    for r in recs:
-        if r["excluded"]: continue
-        s = sc[(r["type"], r["seed"])]; g = np.array(s["gxi_signed"]); g[g < 1e-3 * max(s["gxi_abs"])] = 0.0
-        r["auroc"]["gxi_signed"] = h.auroc(g, r["rel"])
 TYPES = ["AND", "MAJ", "XOR3", "MIX"]; METHODS = ["gxi_abs", "gxi_signed", "ig_abs", "ablate0", "permute"]
 rng = np.random.default_rng(SEED)
 ok = {t: [r for r in recs if r["type"] == t and not r["excluded"]] for t in TYPES}
@@ -36,4 +28,7 @@ for _ in range(BOOT):
 pt = 0.5 * (spread("XOR3", {t: range(len(ok[t])) for t in TYPES}) + spread("MIX", {t: range(len(ok[t])) for t in TYPES})) - spread("MAJ", {t: range(len(ok[t])) for t in TYPES})
 out["H3_spread_diff"] = [float(pt), float(np.quantile(ds, ALPHA)), float(np.quantile(ds, 1 - ALPHA))]
 out["H3"] = "supported" if out["H3_spread_diff"][1] > 0.2 else ("not supported" if out["H3_spread_diff"][2] < 0.2 else "inconclusive")
-json.dump(out, open("results/analysis_v2_sens.json" if SENS else "results/analysis_v2.json", "w"), indent=1); print(json.dumps(out, indent=1))
+out["reading"] = {"H1": "not applicable: depends on gxi_signed on XOR3, which is uninformative by symmetry (odd function)",
+                  "H2": "not applicable: fails only through gxi_signed on MAJ, uninformative by symmetry (odd function)",
+                  "H3": "not applicable: the spread is set by gxi_signed on odd functions and the ceiling of the other four methods"}
+json.dump(out, open("results/analysis_v2.json", "w"), indent=1); print(json.dumps(out, indent=1))

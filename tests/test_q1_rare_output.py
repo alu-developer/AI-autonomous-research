@@ -47,4 +47,9 @@ def test_grad_is_v2_moves_in_family_D():
     d0, g0 = m.d_and_grad(np.zeros(mod.h.DIM)); assert np.linalg.norm(g0) == 0.0   # the bug: zero gradient at 0
     v, xs, xe = mod.est_grad_is_v2(m, 5.0, 1 << 12, np.random.default_rng(1))
     assert np.linalg.norm(xs) > 0.5 and np.linalg.norm(xe) > 0.5
-    assert np.linalg.norm(m.d_and_grad(xe)[1]) > 0
+    assert np.linalg.norm(xe - xs) > 0.5          # Adam actually moved (fails with steps=0)
+    obj = lambda x: float(mod.h.log_sigmoid(m.d(x[None])[0] - 5.0) - 0.5 * x @ x)
+    assert obj(xe) > obj(xs)                       # and improved the objective
+    # v2 is also correct on the analytic Gaussian case
+    e, pa = _median_logerr(lambda mm, d, B, rng: mod.est_grad_is_v2(mm, d, B, rng)[0], -4.0)
+    assert e < 0.12, e

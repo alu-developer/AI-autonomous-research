@@ -1,18 +1,13 @@
-"""Amendment 2 analysis for Q1: the frozen analysis.py with 97.5% intervals (as the spec says) and grad_is replaced by grad_is_v2. Optional arg --no-clipped drops targets at the bisection bracket. Writes results/analysis_v2[_noclip].json."""
+"""Amendment 2 analysis for Q1 (revised): the frozen analysis.py on results_v2/ (wide bracket, grad_is_v2), 97.5% intervals as the spec says (--alpha95 for 95%), extra labels for H2 and H3. Writes results_v2/analysis[_95].json."""
 import json, numpy as np
 FLOOR = 1e-12; BOOT = 10000; SEED = 20261202; ALPHA = 0.0125; RARE = 1e-4; H2_MARGIN = 0.25
 EST = ["naive", "gld", "ce_is", "grad_is"]
 
 import sys
-NOCLIP = "--no-clipped" in sys.argv
+if "--alpha95" in sys.argv: ALPHA = 0.025   # report both widths (amendment 2, revised)
 
 def load(fam):
-    recs = [json.loads(l) for l in open(f"results/{fam}.jsonl")]
-    v2 = {json.loads(l)["key"]: json.loads(l)["grad_is_v2"] for l in open(f"results/grad_is_v2_{fam}.jsonl")}
-    assert set(v2) == {r["key"] for r in recs}
-    for r in recs: r["est"]["grad_is"] = v2[r["key"]]
-    if NOCLIP: recs = [r for r in recs if abs(abs(r["delta"]) - 60.0) > 1e-6]
-    return recs
+    return [json.loads(l) for l in open(f"results_v2/{fam}.jsonl")]
 
 def scores(recs):
     """per target: median over repeats of |log10 (p_hat / p)|, fraction within a factor 2; constant baseline leave-one-model-out"""
@@ -72,7 +67,11 @@ if __name__ == "__main__":
     h2 = t["H2 const-gld (D, rare)"]
     v["H2"] = "supported (GLD clearly better than constant)" if h2[1] > H2_MARGIN else ("GLD not clearly better than constant (upper bound below margin)" if h2[2] < H2_MARGIN else "inconclusive")
     h3 = t["H3 interaction (gld-grad_is)_D - (gld-grad_is)_L (rare)"]
-    v["H3"] = "supported" if h3[1] > 0 else ("opposite direction" if h3[2] < 0 else "inconclusive")
+    v["H3"] = "no verdict (descriptive interaction only: premise P1 false, so it does not test Gaussianity)"
+    v["H2_label"] = "GLD worse than constant (upper bound of const - gld below 0)" if h2[2] < 0 else "-"
+    v["H1_note"] = "H1c (naive - ce_is) is a result about this CE implementation; H1a and H1b are the informative parts"
+    out["per_model_rare"] = {f: {str(s): {"rare": sum(1 for x in S[f] if x["seed"] == s and rare(x)), "distinct_rare": len({round(x["p"], 15) for x in S[f] if x["seed"] == s and rare(x)})} for s in sorted({x["seed"] for x in S[f]})} for f in S}
+    out["n_at_bracket"] = {f: sum(r.get("at_bracket", False) for r in load(f)) for f in S}
     out["verdicts"] = v
-    json.dump(out, open("results/analysis_v2_noclip.json" if NOCLIP else "results/analysis_v2.json", "w"), indent=1)
+    json.dump(out, open("results_v2/analysis_95.json" if "--alpha95" in sys.argv else "results_v2/analysis.json", "w"), indent=1)
     print(json.dumps(out, indent=1))

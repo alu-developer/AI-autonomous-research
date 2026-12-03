@@ -22,3 +22,14 @@ Requested by the author ("recompute q1 and q2"). Status: machine-produced, not h
 
 ## Design review of this amendment
 Required by `docs/design-review.md` before the rerun: `design-review-amendment-2.md`.
+
+## Revision after the amendment's design review (2026-12-03, before any recomputed number; review in `design-review-amendment/round1-review.md`)
+The reviewer (fresh Opus subagent, packet = both amendments, code, specs and the retro-review findings) found the N1 fix correct and raised 8 problems for Q1 (3 major). Responses:
+1. (major) Keeping the stored targets leaves the real N2 damage: targets collapse at the bracket, some models lose all rare targets, others count one rare target several times. **Fixed:** full recomputation, `run_main_v2.py`: bracket [-400, 400] (inside the histogram range), all four estimators rerun with their frozen seeds (grad_is v2 with its own stream), same models and target draws. Results in `results_v2/`. The analysis reports rare and distinct rare targets per model and any target still at the bracket. Change 2 above (reuse stored targets, `--no-clipped`) is withdrawn.
+2. (major) H1 is decided by ce_is. **Accepted:** H1 is reported by its frozen rule with the note that H1c is a result about this CE implementation; H1a and H1b are reported as the informative part. The H1 forecast is not scored.
+3. (major) H2's label hides that GLD is worse than the constant. **Fixed:** extra label "GLD worse than constant" when the upper bound of const - gld is below 0.
+4. (minor) Interval width chosen after the stored numbers were known. **Fixed:** both 97.5% (primary, as the spec says) and 95% are reported.
+5. (minor) The new test passes with Adam disabled. **Fixed:** the test now requires Adam to move by more than 0.5 and improve the objective, and checks v2 on the analytic Gaussian case.
+6. (minor) `--no-clipped` shifts the constant baseline. **Moot** (withdrawn).
+7. (minor) H3 still prints a verdict. **Fixed:** H3 is reported as a descriptive interaction, no verdict.
+8. (minor) Forecasts are not blind. **Accepted:** the forecasts above are not scored.

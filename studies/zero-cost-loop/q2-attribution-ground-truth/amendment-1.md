@@ -20,3 +20,9 @@ Requested by the author ("recompute q1 and q2"). Status: machine-produced, not h
 
 ## Design review of this amendment
 Required before the rerun: `../q1-rare-output/design-review-amendment-2.md` covers both amendments (one reviewer, one packet with both).
+
+## Revision after the amendment's design review (2026-12-03, before any recomputed number; review in `../q1-rare-output/design-review-amendment/round1-review.md`)
+1. (critical, known) The ceiling means the recomputation cannot answer the question. **Accepted:** the recomputed verdicts are reported with the reading "not applicable" for H1, H2 and H3; a real answer needs a redesign (interaction functions that are not odd, settings that keep methods off the ceiling).
+2. (major) The threshold sensitivity flips H1 to "supported" by construction. (major) Its premise is false: the residues are training noise (reordering the training rows moved one MAJ AUROC from 0.905 to 0.381), not exact zeros. (major) H3 is still evaluated in sensitivity mode. **Fixed:** the sensitivity analysis (change 3) and `rerun_scores.py` (change 2) are withdrawn; nothing is retrained. The only recomputation is change 1 (97.5% intervals, 10,000 H3 resamples) on the stored AUROCs, with "not applicable" labels.
+3. (minor) Reproduction check could stop the run; top_k not recomputed; no odd-function test. **Moot** (withdrawn) or **accepted** (no new test; the symmetry argument is stated).
+The forecasts above are not scored (the sensitivity they refer to is withdrawn).
