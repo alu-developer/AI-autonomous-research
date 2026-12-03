@@ -1,8 +1,9 @@
 """Q2 amendment-2 re-run: the frozen harness (../harness.py) and the same seeds as ../run_main.py, unchanged, but the raw
 per-bit attribution scores are saved too, so the analysis can treat numerically-zero scores as ties (fix for N3).
 Writes results/q2.jsonl here."""
-import json, os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import json, os, sys, pathlib
+HERE = pathlib.Path(__file__).resolve().parent; os.chdir(HERE)   # writes only to ./results here, never ../results
+sys.path.insert(0, str(HERE.parent))
 import harness as h
 os.makedirs("results", exist_ok=True); N_SEEDS = 40
 with open("results/q2.jsonl", "w") as f:

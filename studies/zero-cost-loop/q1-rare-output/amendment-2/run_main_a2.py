@@ -1,5 +1,7 @@
 """Q1 amendment-2 main run (same as ../run_main.py, but harness_a2: fixed grad_is start and bisection bracket). Usage: python run_main_a2.py D|L. Writes results/FAMILY.jsonl here."""
-import json, os, sys, numpy as np, harness_a2 as h
+import json, os, sys, pathlib, numpy as np
+HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); os.chdir(HERE)   # all paths relative to this folder, never ../results
+import harness_a2 as h
 FAMILY = sys.argv[1]; N_MODELS = 24; N_TARGETS = 6; R = 10; B = 1 << 14; N_LOG2 = 26
 P_LO, P_HI = 3e-6, 1e-3; MAX_REL_SE = 0.15
 os.makedirs("results", exist_ok=True); path = f"results/{FAMILY}.jsonl"

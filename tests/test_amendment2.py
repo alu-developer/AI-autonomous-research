@@ -27,9 +27,20 @@ def test_bisection_reaches_targets_beyond_old_bracket():
     delta = a2.delta_for_p(hist, pc, 1e-5)
     assert delta > 60 and abs(np.log10(a2.p_from_hist(hist, pc, delta)[0]) + 5) < 0.01
 
-def test_gxi_signed_is_zero_on_exactly_odd_net():
+def test_gxi_signed_is_zero_on_exactly_odd_net_premise_of_N3():
     rng = np.random.default_rng(0)
     net = q2.Net(rng.normal(size=(32, 10)), np.zeros(32), rng.normal(size=32), 0.0)   # no biases: exactly odd
     rel, y = q2.make_task("MAJ", 0)
     A = q2.attributions(net, y, 0)
     assert A["gxi_signed"].max() < 1e-12 * A["gxi_abs"].max()
+
+def test_fixed_grad_is_leaves_origin_on_family_D_model():
+    m = a2.MLPModel("D", 1000); seen = []
+    orig = m.d_and_grad
+    def rec(x):
+        seen.append(x.copy()); return orig(x)
+    m.d_and_grad = rec
+    est = a2.est_grad_is(m, 10.0, 1 << 12, np.random.default_rng(0))
+    assert np.isfinite(est) and est > 0
+    assert min(np.linalg.norm(x) for x in seen) > 0.5                 # never at the stuck point
+    assert np.linalg.norm(seen[-1] - seen[0]) > 0.1                    # Adam moved

@@ -1,7 +1,8 @@
 """Q1 amendment-2 analysis: the frozen ../analysis.py, verbatim except that the interval level is a parameter (fix N4)
 and results come from this folder. Primary level 97.5% (1.25% tails, the level the spec states); 95% reported alongside.
 Original docstring: Frozen analysis for Q1. Reads results/D.jsonl and results/L.jsonl, writes results/analysis.json. Settings fixed in spec.md."""
-import json, numpy as np
+import json, os, pathlib, numpy as np
+os.chdir(pathlib.Path(__file__).resolve().parent) if __name__ == "__main__" else None
 FLOOR = 1e-12; BOOT = 10000; SEED = 20261202; ALPHA = 0.025; RARE = 1e-4; H2_MARGIN = 0.25
 EST = ["naive", "gld", "ce_is", "grad_is"]
 
@@ -74,4 +75,13 @@ def run(alpha):
 
 if __name__ == "__main__":
     res = {"97.5": run(0.0125), "95": run(0.025)}
+    # Descriptives added in round 1 of the amendment review (no verdicts): floor hits per estimator, and the two
+    # components of the H3 interaction, so a reader can see which arm moves between families.
+    desc = {}
+    for f in ("D", "L"):
+        recs = [r for r in load(f) if not r["excluded"] and r["p"] < RARE]
+        desc[f] = {e: {"floor_hits": int(sum(v <= FLOOR for r in recs for v in r["est"][e])), "of": 10 * len(recs)} for e in EST}
+    S = {f: [s for s in scores(load(f)) if s["p"] < RARE] for f in ("D", "L")}
+    desc["H3_components_mean"] = {e: {f: float(np.mean([s[e] for s in S[f]])) for f in S} for e in ("gld", "grad_is")}
+    res["descriptives"] = desc
     json.dump(res, open("results/analysis_a2.json", "w"), indent=1); print(json.dumps(res, indent=1))
