@@ -9,12 +9,12 @@ The retroactive blind design review (`../../design-review-test/results.md`) foun
 
 ## What changes (everything else is the frozen spec, unchanged)
 1. Re-run of `../run_main.py` with identical seeds and harness, also saving the raw per-bit scores and each net's oddness (`run_main_a2.py`). The original run stays in `../results/` unchanged; the re-run reports how many AUROCs it reproduces exactly.
-2. Analysis rule for N3: a `gxi_signed` score below TOL x (largest `gxi_abs` score of the same model) counts as numerically zero and is set to exactly 0 before the AUROC, so such bits tie. TOL = 1e-3, chosen before the re-run; sensitivity at 1e-2, 1e-4, 1e-5 and with no correction. All other methods are unchanged.
+2. ~~Analysis rule for N3: tolerance rule with TOL = 1e-3.~~ Replaced after review round 1, see below.
 3. Interval level: primary 97.5% (1.25% tails) as stated in the spec; 95% alongside. H3 uses 10,000 resamples.
 4. Verdicts re-derived by the frozen rules H1-H3.
 
 ## What is now post hoc
-- The tolerance rule and TOL were chosen after the review and after seeing the original results. Prediction written before the re-run: on MAJ and XOR3 every `gxi_signed` score falls below TOL, so its AUROC is exactly 0.5 there; on AND and MIX nothing changes for relevant bits.
+- ~~TOL rule and its prediction~~ (replaced after review round 1, see below). The analytic rule below was also chosen after seeing the original results and the review.
 - With that, H1 becomes a statement about an exact symmetry (a method that is identically zero on odd functions), not an empirical finding about networks; H2 fails for the same reason. I will report them as such.
 - Not fixed and still limits: the ceiling (4 of 5 methods at AUROC 1.0), the H3 spread driven by one method, H1/H2 having no "inconclusive" outcome. Original forecasts are not re-scored.
 
@@ -25,3 +25,8 @@ The review showed the TOL rule above was wrong, so it is **replaced** (points 2 
 - Declared now, before the data: with this rule, H1, H2 and H3 are fixed in advance by the symmetry plus the ceiling (the other four methods at AUROC 1.0 in the original run and in the reviewer's pilot). H1 reduces to "permute > 0.9", H2 must fail, H3 must come out "not supported" (spread about 0.5 on MAJ and XOR3, near 0 on MIX). They will be reported as consequences of a proof and a ceiling, **not as empirical findings**. The re-run is still done to check reproducibility and to log the residue sizes.
 - The reviewer's further point: for a smooth net, mean(x_i d_i f) over the cube measures curvature of the net off the cube, not the boolean function (it is exactly 0 for any multilinear f). So `gxi_signed` on AND and MIX also measures the extension, not the function. Stated as a limit. The decision sentence's "should not be used" branch applies: this tiny-boolean benchmark cannot discriminate the other four methods.
 - Paths anchored to this folder; the analysis no longer crashes if a model is excluded and checks that exclusions match the original run.
+
+## Changes after blind review round 2 (2026-12-03, before any amended data)
+- The analysis writes `verdict_status`: "determined by the symmetry proof plus the ceiling; not empirical findings" next to H1-H3, and the results report states that H1 flips between the primary rule (supported) and the uncorrected sensitivity (not supported, because of the residue).
+- Top-k exact recovery of `gxi_signed` on MAJ and XOR3 is reported as undefined under the primary rule (all bits tie).
+- Precondition for the analytic value, fixed now: on every MAJ/XOR3 model, max gxi_signed / max gxi_abs < 1e-2 and oddness max|f(x) + f(-x)| < 0.1. A model that fails stays uncorrected and is listed.

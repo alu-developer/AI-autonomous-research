@@ -84,4 +84,29 @@ if __name__ == "__main__":
     S = {f: [s for s in scores(load(f)) if s["p"] < RARE] for f in ("D", "L")}
     desc["H3_components_mean"] = {e: {f: float(np.mean([s[e] for s in S[f]])) for f in S} for e in ("gld", "grad_is")}
     res["descriptives"] = desc
+    # Post-hoc readings declared before the amended data (round-2 review, R2-1..R2-4); the frozen verdicts above stay primary.
+    def boot_comp(e, alpha):
+        rng = np.random.default_rng(SEED + 1)
+        by = {f: {} for f in S}
+        for f in S:
+            for s in S[f]: by[f].setdefault(s["seed"], []).append(s[e])
+        def m(f, ks): return float(np.mean([v for k in ks for v in by[f][k]]))
+        ks = {f: sorted(by[f]) for f in S}
+        bs = [m("D", list(rng.choice(ks["D"], len(ks["D"])))) - m("L", list(rng.choice(ks["L"], len(ks["L"])))) for _ in range(BOOT)]
+        return [m("D", ks["D"]) - m("L", ks["L"]), float(np.quantile(bs, alpha)), float(np.quantile(bs, 1 - alpha))]
+    ph = {}
+    for lv, al in (("97.5", 0.0125), ("95", 0.025)):
+        t = res[lv]["tests"]; r = {}
+        a, b, c = t["H1a naive-grad_is (D, rare)"], t["H1b gld-grad_is (D, rare)"], t["H1c naive-ce_is (D, rare)"]
+        r["H1ab grad_is wins in D"] = "yes" if (a[1] > 0 and b[1] > 0) else ("no" if (a[2] < 0 or b[2] < 0) else "inconclusive")
+        r["H1c ce_is"] = "ce_is better than naive" if c[1] > 0 else ("ce_is worse than naive" if c[2] < 0 else "inconclusive")
+        h2 = t["H2 const-gld (D, rare)"]
+        r["H2 sign"] = "GLD worse than constant" if h2[2] < 0 else ("GLD better than constant" if h2[1] > 0 else "no clear sign")
+        r["H3 components D minus L"] = {e: boot_comp(e, al) for e in ("gld", "grad_is")}
+        m = res[lv]["means"]["L|rare(p<1e-4)"]
+        r["H3 guard: GLD beats naive and const in L"] = bool(m["gld"] < m["naive"] and m["gld"] < m["const"])
+        r["H3 reading"] = ("the gap between GLD and grad_is differs between families (activation + gain); not evidence about Gaussianity"
+                           + ("" if r["H3 guard: GLD beats naive and const in L"] else "; GLD fails in L too, so H3 says nothing about Gaussian extrapolation"))
+        ph[lv] = r
+    res["post_hoc_readings_declared_before_data"] = ph
     json.dump(res, open("results/analysis_a2.json", "w"), indent=1); print(json.dumps(res, indent=1))

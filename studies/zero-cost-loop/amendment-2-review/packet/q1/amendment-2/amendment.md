@@ -27,3 +27,10 @@ The retroactive blind design review (`../../design-review-test/results.md`) foun
 - H3 is also reported as its two components (GLD in D vs L; grad_is in D vs L), so a reader can see which arm moves.
 - Added descriptives: floor hits (estimate below 1e-12) per estimator; within-factor-2 shares were already in the frozen analysis.
 - The reviewer's pilot (seeds 1000-1007) showed grad_is in D is unstable (multi-modal objective, 100 Adam steps do not converge, one weight can carry most of the total). Not changed (a multi-start would be a new design choice); stated as a limit.
+
+## Changes after blind review round 2 (2026-12-03, before any amended main data)
+Round 2 found no critical problem, so by `docs/design-review.md` step 6 the review stops here; the remaining points are fixed as reporting rules or stated limits. All of these are **post-hoc readings declared before the amended data**; the frozen verdicts stay primary and are reported first.
+- **H1a/H1b rule:** "gradient IS wins in D" if the lower bounds of H1a (naive - grad_is) and H1b (gld - grad_is) are both above 0 at 97.5%; "no" if either upper bound is below 0; else inconclusive. H1c is reported as "ce_is worse than naive" if its upper bound is below 0.
+- **H3 reading and guard:** a frozen "supported" is reported only as "the gap between GLD and grad_is differs between the families (activation and gain differ together)", never as "Gaussianity matters". If GLD does not beat both naive and const in family L, H3 says nothing about Gaussian extrapolation at all. Both components (GLD D-L, grad_is D-L) get cluster-bootstrap intervals. The shape of d (skew, excess kurtosis, 99.99% quantile in z units) is reported per family from `diag_d.py` (2^18 samples per main model). The reviewer's pilot (seeds 1000-1002) found L no more Gaussian than D.
+- **H2 sign:** besides the frozen verdict, report "GLD worse than constant" if the upper bound of const - gld is below 0.
+- If a run aborts (bisection out of range), its partial `results/` is moved aside and a further amendment writes to a new folder.

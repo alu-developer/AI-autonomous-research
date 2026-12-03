@@ -1,5 +1,5 @@
 """Q2 amendment-2 re-run: the frozen harness (../harness.py) and the same seeds as ../run_main.py, unchanged, but the raw
-per-bit attribution scores are saved too, so the analysis can treat numerically-zero scores as ties (fix for N3).
+per-bit attribution scores are saved too, so their size (the numerical residue on odd functions) can be logged (N3).
 Writes results/q2.jsonl here."""
 import json, os, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent; os.chdir(HERE)   # writes only to ./results here, never ../results

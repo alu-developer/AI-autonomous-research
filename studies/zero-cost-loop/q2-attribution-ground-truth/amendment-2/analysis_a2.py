@@ -14,9 +14,13 @@ TYPES = h.TYPES; METHODS = h.METHODS
 recs = [json.loads(l) for l in open("results/q2.jsonl")]
 ok = {t: [r for r in recs if r["type"] == t and not r["excluded"]] for t in TYPES}
 
+RATIO_MAX, ODDNESS_MAX = 1e-2, 0.1   # precondition fixed before the data (round-2 review R2-7)
+def near_odd(r):
+    return max(r["scores"]["gxi_signed"]) / max(r["scores"]["gxi_abs"]) < RATIO_MAX and r["oddness"] < ODDNESS_MAX
+
 def aurocs(r, analytic):
     out = dict(r["auroc"])
-    if analytic and r["type"] in ODD: out["gxi_signed"] = 0.5
+    if analytic and r["type"] in ODD and near_odd(r): out["gxi_signed"] = 0.5   # a model failing the precondition stays uncorrected and is listed
     return out
 
 def analyse(analytic, alpha):
@@ -39,7 +43,10 @@ def analyse(analytic, alpha):
     pt = 0.5 * (spread("XOR3", full) + spread("MIX", full)) - spread("MAJ", full)
     out["H3_spread_diff"] = [float(pt), float(np.quantile(ds, alpha)), float(np.quantile(ds, 1 - alpha))]
     out["H3"] = "supported" if out["H3_spread_diff"][1] > 0.2 else ("not supported" if out["H3_spread_diff"][2] < 0.2 else "inconclusive")
-    out["top_k_exact"] = {f"{t}|{m}": float(np.mean([r["top_k_exact"][m] for r in ok[t]])) for t in TYPES for m in METHODS}
+    out["top_k_exact"] = {f"{t}|{m}": ("undefined (all bits tie by proof)" if (analytic and m == "gxi_signed" and t in ODD)
+                                       else float(np.mean([r["top_k_exact"][m] for r in ok[t]]))) for t in TYPES for m in METHODS}
+    if analytic:
+        out["verdict_status"] = "H1-H3 are determined by the symmetry proof plus the ceiling of the other four methods; not empirical findings"
     return out
 
 orig = {(r["type"], r["seed"]): r for r in map(json.loads, open(HERE.parent / "results" / "q2.jsonl"))}
@@ -49,6 +56,7 @@ res = {"n_models": {t: len(ok[t]) for t in TYPES}, "n_excluded": {t: sum(1 for r
        "reproduces_original_auroc": {m: sum(orig[(r["type"], r["seed"])].get("auroc", {}).get(m) == r["auroc"][m] for r in okall) for m in METHODS} | {"of": len(okall)},
        "max_gxi_signed_over_max_gxi_abs": {t: float(max(max(r["scores"]["gxi_signed"]) / max(r["scores"]["gxi_abs"]) for r in ok[t])) for t in TYPES},
        "max_oddness": {t: float(max(r["oddness"] for r in ok[t])) for t in TYPES},
+       "odd_type_models_failing_precondition": [f'{r["type"]}-{r["seed"]}' for t in ODD for r in ok[t] if not near_odd(r)],
        "primary": {lv: analyse(True, al) for lv, al in LEVELS.items()},
        "sensitivity_uncorrected": {lv: analyse(False, al) for lv, al in LEVELS.items()}}
 json.dump(res, open("results/analysis_a2.json", "w"), indent=1); print(json.dumps(res, indent=1))

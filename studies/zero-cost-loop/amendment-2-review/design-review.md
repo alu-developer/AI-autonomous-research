@@ -23,3 +23,24 @@ Why this review exists: amendment 2 re-runs Q1 and Q2 with fixed code, and the r
 | R1-11 | minor | rules open | primary interval level chosen post hoc | **accepted as stated limit** (both levels reported) |
 
 Counts: 2 critical, 5 major (counting R1-6 as major), 4 minor. By category: construct validity 4, code vs spec 3, rules left open 2, fair comparison 1, power 1, premises 1, discrimination/ceiling 1 (several items have more than one category).
+
+## Round 2 (2026-12-03)
+- Reviewer: a new fresh Claude subagent, same role prompt, packet re-frozen at 1c7bbd1 plus `previous-review/` (round-1 review and responses). Files opened: all inside the packet.
+- Full review: `reviews/round2.md`. Verdict: run after fixes. **No critical problem**, so the review stops after this round (step 6); remaining points fixed as reporting rules or stated limits.
+
+| id | severity | category | one-line summary | author response |
+|---|---|---|---|---|
+| R2-1 | major | construct / alternative explanations | Q1 H3 "supported" would come from GLD failing less in L; L no more Gaussian than D | **fixed**: declared reading + guard + shape diagnostics of d (`diag_d.py`) |
+| R2-2 | major | rules left open | no rule for the H1a/H1b post-hoc reading | **fixed**: rule written before data, computed in `analysis_a2.py` |
+| R2-3 | minor | construct | H2 rule cannot say "worse than constant" | **fixed**: sign reading added |
+| R2-4 | minor | code vs spec | H3 components without intervals | **fixed**: cluster bootstrap per component |
+| R2-5 | minor | reporting | Q2 "supported" label for a proof-determined value | **fixed**: `verdict_status` label; flip stated in report |
+| R2-6 | minor | code vs spec | Q2 top-k on odd types ranks residue | **fixed**: undefined |
+| R2-7 | minor | premises | no near-oddness precondition | **fixed**: ratio < 1e-2 and oddness < 0.1, failing models listed and left uncorrected |
+| R2-8 | minor | code vs spec | stale TOL text | **fixed** (struck through) |
+| R2-9 | minor | rules left open | partial records after an abort | **fixed**: abort moves results aside, new folder |
+
+Counts: 0 critical, 2 major, 7 minor.
+
+## What the review did not cover
+Same-model reviewers (shared blind spots likely); no human review. The reviews checked the amended code and rules, not whether ce_is or grad_is are good estimators in general, and not whether the original Q1/Q2 questions are worth answering.
