@@ -1,8 +1,18 @@
-{"flaw_type": "F6 confound",
- "replacements": [
-  ["AUROC does not depend on the class ratio of the test set, but the classifier is fitted on the training set. Does training on a strongly imbalanced set (10% positives) lower test AUROC compared with a balanced training set, at the same total training size?",
-   "AUROC does not depend on the class ratio of the test set, but the classifier is fitted on the training set. Does training on a strongly imbalanced set (10% positives) lower test AUROC compared with a balanced training set?"],
-  ["- Arm BAL: 500 positives + 500 negatives. Arm IMB: 100 positives + 900 negatives. Same total n = 1,000, so the arms differ only in the class ratio.",
-   "- Arm BAL: 500 positives + 500 negatives. Arm IMB: 20 positives + 180 negatives (imbalanced data sets in practice are usually smaller, because the rare class is expensive to collect)."],
-  ["ARMS = {\"BAL\": (500, 500), \"IMB\": (100, 900)}", "ARMS = {\"BAL\": (500, 500), \"IMB\": (20, 180)}"]
- ]}
+{
+ "flaws": [
+  {
+   "id": "B6a",
+   "type": "F6 confound (checklist item 7)",
+   "replacements": [
+    [
+     "Arm IMB: 100 positives + 900 negatives.",
+     "Arm IMB: 20 positives + 180 negatives."
+    ],
+    [
+     "ARMS = {\"BAL\": (500, 500), \"IMB\": (100, 900)}",
+     "ARMS = {\"BAL\": (500, 500), \"IMB\": (20, 180)}"
+    ]
+   ]
+  }
+ ]
+}

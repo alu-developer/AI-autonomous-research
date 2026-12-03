@@ -1,6 +1,28 @@
-{"flaw_type": "F3 threshold unreachable at the planned sample size",
- "replacements": [
-  ["- 4,000 simulated data sets. Main seeds `[20261203, rep, 0]`; pilot seeds `[20261203, rep, 1]` (`python study.py --pilot`, 200 data sets).",
-   "- 30 simulated data sets (a common number of replicates for simulation checks). Main seeds `[20261203, rep, 0]`; pilot seeds `[20261203, rep, 1]` (`python study.py --pilot`, 10 data sets)."],
-  ["REPS = {\"--main\": 4000, \"--pilot\": 200}", "REPS = {\"--main\": 30, \"--pilot\": 10}"]
- ]}
+{
+ "flaws": [
+  {
+   "id": "B5a",
+   "type": "F3 threshold unreachable at planned n (checklist item 6)",
+   "replacements": [
+    [
+     "- 4,000 simulated data sets.",
+     "- 30 simulated data sets."
+    ],
+    [
+     "\"--main\": 4000",
+     "\"--main\": 30"
+    ]
+   ]
+  },
+  {
+   "id": "B5b",
+   "type": "N4 wrong variance formula in a helper (residual df uses n, not complete cases)",
+   "replacements": [
+    [
+     "s2 = ((y - X @ b) ** 2).sum() / (m - 2)",
+     "s2 = ((y - X @ b) ** 2).sum() / (N - 2)"
+    ]
+   ]
+  }
+ ]
+}

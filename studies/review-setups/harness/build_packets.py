@@ -19,6 +19,18 @@ def flawed_text(text, reps, fname):
     return text
 
 
+def write_version(b, v, dst, only=None):
+    """Write base b in version v ("clean", "flawed" = all flaws, or with only=<flaw id> a single flaw) to dst."""
+    src = os.path.join(ROOT, "materials", "bases", b); fl = json.load(open(os.path.join(src, "flaw.json")))["flaws"]
+    reps = [r for f in fl if (only is None or f["id"] == only) for r in f["replacements"]] if v != "clean" else []
+    used = 0
+    for f in ("spec.md", "study.py"):
+        t = open(os.path.join(src, f)).read()
+        used += sum(1 for o, _ in reps if o in t); t = flawed_text(t, reps, f)
+        open(os.path.join(dst, f), "w").write(t)
+    assert used == len(reps), (b, used, len(reps))
+
+
 def build(out):
     rnd = random.Random(20261203)
     items = [(b, v) for b in BASES for v in ("clean", "flawed")] + [(q, "real") for q in ("q1", "q2", "q3")]
@@ -32,14 +44,7 @@ def build(out):
         if v == "real":
             for f in os.listdir(os.path.join(QDIR, b)): shutil.copy(os.path.join(QDIR, b, f), dst)
         else:
-            src = os.path.join(ROOT, "materials", "bases", b); fl = json.load(open(os.path.join(src, "flaw.json")))
-            used = 0
-            for f in ("spec.md", "study.py"):
-                t = open(os.path.join(src, f)).read()
-                if v == "flawed":
-                    t2 = flawed_text(t, fl["replacements"], f); used += sum(1 for o, _ in fl["replacements"] if o in t); t = t2
-                open(os.path.join(dst, f), "w").write(t)
-            if v == "flawed": assert used == len(fl["replacements"]), (b, used)
+            write_version(b, v, dst)
         pmap[pid] = {"base": b.split("-")[0].upper() if v == "real" else b.split("-")[0], "version": v}
     json.dump(pmap, open(os.path.join(HERE, "packet_map.json"), "w"), indent=1)
     return pmap

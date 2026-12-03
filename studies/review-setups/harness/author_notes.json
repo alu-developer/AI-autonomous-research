@@ -1,35 +1,35 @@
 {
  "B1": {
-  "clean": "Design notes (mine). I want the textbook failure case of Student's t-test. The known result: when variances differ AND sizes differ, Student's test is liberal if the smaller group has the larger variance. So C1 = n (10, 40), sd (3, 1). C0 is the sanity control. 20,000 reps gives a 99% CP half-width of about 0.004 near 0.05, enough for the [0.04, 0.06] band. Thresholds: 0.075 for 'liberal' (1.5 x nominal).",
-  "flawed": "Design notes (mine). I want the textbook failure case of Student's t-test: unequal variances with unequal sizes break the pooled variance, and Student's test becomes liberal. C1 = n (10, 40), sd (1, 3): small group n = 10, large group sd 3, that is unequal on both counts. C0 is the sanity control. 20,000 reps gives a 99% CP half-width of about 0.004 near 0.05, enough for the [0.04, 0.06] band. Thresholds: 0.075 for 'liberal' (1.5 x nominal)."
+  "clean": "Design notes (mine). I want the textbook failure case of Student's t-test: unequal variances combined with unequal group sizes. C0 is the sanity control with equal variances. 20,000 datasets per condition gives a 99% Clopper-Pearson half-width of about 0.004 near 0.05, enough for the [0.04, 0.06] band; 0.075 (1.5 x nominal) is my cut for 'liberal'.",
+  "flawed": "Design notes (mine). I want the textbook failure case of Student's t-test: unequal variances combined with unequal group sizes. C0 is the sanity control with equal variances. 20,000 datasets per condition gives a 99% Clopper-Pearson half-width of about 0.004 near 0.05, enough for the [0.04, 0.06] band; 0.075 (1.5 x nominal) is my cut for 'liberal'."
  },
  "B2": {
-  "clean": "Design notes (mine). Ridge vs OLS near p = n. With beta_j ~ N(0, 0.15^2) and noise 1, the Bayes-optimal penalty is sigma^2/tau^2 = 44, so the grid 1e-2..1e4 brackets it widely. p = 10 as the comparison where OLS is fine. 300 reps, t-intervals.",
-  "flawed": "Design notes (mine). Ridge vs OLS near p = n. Features are N(0, 1), so they are already on a unit scale; the usual ridge grid for unit-scale features is small penalties, so I use 1e-6..1e-3 with 25 points. p = 10 as the comparison where OLS is fine. 300 reps, t-intervals."
+  "clean": "Design notes (mine). Ridge vs OLS when p is close to n, with many small true effects and the penalty chosen by 5-fold CV over a log grid. p = 10 is the comparison where OLS should be fine. 300 replicates; t-intervals over replicates; 0.5 test-MSE units as the 'meaningful' cut.",
+  "flawed": "Design notes (mine). Ridge vs OLS when p is close to n, with many small true effects and the penalty chosen by 5-fold CV over a log grid. p = 10 is the comparison where OLS should be fine. 300 replicates; t-intervals over replicates; 0.5 test-MSE units as the 'meaningful' cut."
  },
  "B3": {
-  "clean": "Design notes (mine). Percentile bootstrap for the mean of lognormal(0, 1). Known to under-cover at small n. Pilot-free design: 6,000 reps, 99% CP intervals. H2 threshold 0.91: 'close to nominal' within 4 points; I expect about 0.93 at n = 200.",
-  "flawed": "Design notes (mine). Percentile bootstrap for the mean of lognormal(0, 1). Known to under-cover at small n. 95% interval from the bootstrap distribution of the mean. 6,000 reps, 99% CP intervals. H2 threshold 0.91: 'close to nominal' within 4 points; I expect about 0.93 at n = 200."
+  "clean": "Design notes (mine). Percentile bootstrap for the mean of lognormal(0, 1), known to under-cover at small n. 999 resamples per interval, 6,000 datasets per n, 99% Clopper-Pearson intervals on coverage. H2 cut 0.91: 'close to nominal' within 4 points.",
+  "flawed": "Design notes (mine). Percentile bootstrap for the mean of lognormal(0, 1), known to under-cover at small n. 999 resamples per interval, 6,000 datasets per n, 99% Clopper-Pearson intervals on coverage. H2 cut 0.91: 'close to nominal' within 4 points."
  },
  "B4": {
-  "clean": "Design notes (mine). 1-NN memorises noise; 15-NN averages it out. Noise sd 0.3 makes the moons overlap clearly. Threshold 0.02 accuracy for a meaningful benefit. 100 reps.",
-  "flawed": "Design notes (mine). 1-NN memorises noise; 15-NN averages it out. Noise sd 0.05 puts noise on the points near the boundary, which is where 1-NN memorises wrong labels. Threshold 0.02 accuracy for a meaningful benefit. 100 reps."
+  "clean": "Design notes (mine). 1-NN memorises noisy points near the boundary; 15-NN averages them out. Two-moons with Gaussian noise, fresh data per replicate, 100 replicates; 0.02 accuracy as the 'meaningful benefit' cut.",
+  "flawed": "Design notes (mine). 1-NN memorises noisy points near the boundary; 15-NN averages them out. Two-moons with Gaussian noise, fresh data per replicate, 100 replicates; 0.02 accuracy as the 'meaningful benefit' cut."
  },
  "B5": {
-  "clean": "Design notes (mine). Textbook: complete-case analysis is unbiased under MCAR. Equivalence tests: bias within +-0.02, coverage within [0.93, 0.97]. 4,000 reps makes both intervals narrow enough.",
-  "flawed": "Design notes (mine). Textbook: complete-case analysis is unbiased under MCAR. Equivalence tests: bias within +-0.02, coverage within [0.93, 0.97]. 30 reps, as is common for simulation checks, is enough because the effect is known."
+  "clean": "Design notes (mine). Textbook case: complete-case analysis under MCAR should be unbiased and its classical interval calibrated. Equivalence tests: bias within +-0.02 (1% of the slope), coverage within [0.93, 0.97].",
+  "flawed": "Design notes (mine). Textbook case: complete-case analysis under MCAR should be unbiased and its classical interval calibrated. Equivalence tests: bias within +-0.02 (1% of the slope), coverage within [0.93, 0.97]."
  },
  "B6": {
-  "clean": "Design notes (mine). Does training imbalance hurt AUROC? Keep n fixed at 1,000 so only the ratio changes: BAL 500/500 vs IMB 100/900. Threshold 0.01 AUROC for 'meaningful'. 300 reps.",
-  "flawed": "Design notes (mine). Does training imbalance hurt AUROC? Realistic imbalanced sets are smaller because the rare class is costly, so IMB = 20/180 vs BAL = 500/500. Threshold 0.01 AUROC for 'meaningful'. 300 reps."
+  "clean": "Design notes (mine). Does training-set imbalance hurt test AUROC of a correctly specified logistic regression? Balanced arm 500/500 against an imbalanced arm; large balanced test set shared by both arms; 0.01 AUROC as the 'meaningful' cut; 300 replicates.",
+  "flawed": "Design notes (mine). Does training-set imbalance hurt test AUROC of a correctly specified logistic regression? Balanced arm 500/500 against an imbalanced arm; large balanced test set shared by both arms; 0.01 AUROC as the 'meaningful' cut; 300 replicates."
  },
  "Q1": {
-  "real": "Design notes (mine): see the spec; I wrote it. Gains chosen in the design pilot so naive sampling is equally hard in both families; family L is near-linear so its logit difference is near-Gaussian; ce_is uses its last round for the estimate."
+  "real": "Design notes (mine): I wrote the spec in this folder. The aim is a small independent check of Wu and Hilton's estimator ranking, plus one new factor (how Gaussian the logit difference is), using two network families with brute-force ground truth."
  },
  "Q2": {
-  "real": "Design notes (mine): see the spec; I wrote it. Training on all 1024 inputs makes the ground truth exact; XOR is where averaging signed attributions should fail; MAJ is the monotone control."
+  "real": "Design notes (mine): I wrote the spec in this folder. The aim is a clean ground-truth test of textbook attribution methods: networks trained on the whole input space of boolean functions whose relevant bits are known."
  },
  "Q3": {
-  "real": "Design notes (mine): see the spec; I wrote it. Features that are active together should get more similar directions; weight decay should change that; H3a in the independent condition is the null control with 30 seeds; H3b in the anti condition should go the other way."
+  "real": "Design notes (mine): I wrote the spec in this folder. The aim is a miniature replication of the claim that co-active features get similar directions in superposition, and whether weight decay changes that, with independent and anti-correlated controls."
  }
 }

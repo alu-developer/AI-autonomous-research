@@ -8,8 +8,8 @@ In a linear model with many small true effects, does ridge regression with the p
 ## Setting (all fixed)
 - Training n = 60, test n = 2,000, noise sd 1. Features x ~ N(0, I_p) (already on a common scale, so no standardization). No intercept (all variables have mean 0).
 - Conditions: p = 50 (near n) and p = 10 (small).
-- True coefficients drawn per replicate: beta_j ~ N(0, 0.15^2). The optimal ridge penalty for this prior is about sigma^2 / tau^2 = 1 / 0.0225, i.e. about 44 (in the units of the code's penalty `lam * I` added to X'X).
-- Ridge penalty grid: `numpy.logspace(-2, 4, 25)`, which contains the optimum with two decades on each side. 5-fold CV on the training set, folds fixed by the replicate seed; the lambda with the lowest mean validation MSE is refit on all 60 points.
+- True coefficients drawn per replicate: beta_j ~ N(0, 0.15^2).
+- Ridge penalty grid: `numpy.logspace(-2, 4, 25)`. 5-fold CV on the training set, folds fixed by the replicate seed; the lambda with the lowest mean validation MSE is refit on all 60 points.
 - 300 replicates per condition. Main seeds `[20261203, p, rep, 0]`; pilot seeds `[20261203, p, rep, 1]` (`python study.py --pilot`, 30 replicates).
 - Outcome per replicate: test MSE of OLS minus test MSE of ridge (positive = ridge better).
 

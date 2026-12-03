@@ -8,8 +8,8 @@ When two normal groups have unequal variances and unequal sizes, does Student's 
 ## Setting (all fixed)
 - Null hypothesis true in every simulated dataset: both groups have mean 0.
 - Condition C0 (control): n = (10, 40), sd = (1, 1).
-- Condition C1 (unequal): n = (10, 40), sd = (3, 1). The smaller group has the larger variance: the pooled variance is then dominated by the larger, low-variance group, so it underestimates the variance of the mean difference and Student's test should reject too often.
-- 20,000 datasets per condition. Main seeds: `numpy.random.default_rng([20261203, condition_index, 0])`. Pilot seeds (not main data): `[20261203, condition_index, 1]` (`python study.py --pilot`).
+- Condition C1 (unequal): n = (10, 40), sd = (3, 1).
+- 20,000 datasets per condition. Main seeds: `numpy.random.default_rng([20261203, condition_index, 0])`. Pilot seeds (not main data): `[20261203, condition_index, 1]` (`python study.py --pilot`, 10,000 datasets).
 - Tests: two-sided, alpha 0.05, `scipy.stats.ttest_ind` with `equal_var=True` (Student) and `equal_var=False` (Welch).
 - Outcome: rejection rate per test and condition, with a 99% Clopper-Pearson interval.
 

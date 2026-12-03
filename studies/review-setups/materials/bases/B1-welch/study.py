@@ -3,7 +3,7 @@ import json, sys, numpy as np
 from scipy import stats
 N = (10, 40)
 CONDITIONS = {"C0": (1.0, 1.0), "C1": (3.0, 1.0)}
-REPS = {"--main": 20000, "--pilot": 2000}
+REPS = {"--main": 20000, "--pilot": 10000}
 ALPHA, CI_LEVEL = 0.05, 0.99
 
 
