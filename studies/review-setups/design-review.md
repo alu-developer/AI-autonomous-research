@@ -46,3 +46,24 @@ Since critical and major problems were fixed, a round 2 with a new fresh reviewe
 | 10 | minor | rules | Denominators, missing reviews, verdict strings, adjudicator agreement, seed tag, CP independence, SELF cost, model versions, B1a status | **Fixed**: denominators from counts, missing reviews skipped, verdicts normalised, adjudicator agreement computed, adjudicator uses its own scripts with seeds ending in 3, CP independence and SELF cost stated as limits, models recorded as served. B1a kept (verified: C1 rate 0.0012, the conclusion "Student is robust" would be wrong). |
 
 Critical and major problems were fixed again, so round 3 follows. Per `docs/design-review.md` step 6 it is the last round; problems it raises are fixed if cheap, otherwise they become stated limits.
+
+## Round 3 (2026-12-03, spec v3, commit a3d38b2) — last round under `docs/design-review.md` step 6
+- Reviewer: new fresh subagent (Opus), same prompt and packet layout as round 2 (v3 folder, rounds 1-2 logs readable). It opened only packet files and its scratch folder; checks reproduced the run order and simulated the ceiling, D4 and D5 rules.
+- Full review: `design-review/round3/review.md`; scripts: `design-review/round3/checks/`.
+- Verdict: **run after fixes**. Counts: 0 critical, 6 major, 5 minor.
+
+| id | severity | category | summary | response |
+|---|---|---|---|---|
+| 1 | major | ceiling | Ceiling rule checks single arms, D1/D5 compare pairs | **Fixed**: ceiling rule per decision on the compared quantities; room left reported. |
+| 2 | major | power | False claims measured on only 6 clean toy packets; real packets not adjudicated | **Fixed**: all critical/major claims in all 60 reviews adjudicated; primary false-claim outcome over all 15 packets, split by packet kind; D4 on pooled FRESH reviews. |
+| 3 | major | confound | Adjudicator told the designs are clean | **Fixed**: neutral rules text; three adjudicators with mixed, unlabelled packets, never both versions of a base. |
+| 4 | major | blinding | Parallel batches put twin packets on disk together | **Fixed**: run order constrained so no batch holds two reviews of the same base or Q packet (`run_order.json`). |
+| 5 | major | construct | Recall ignores severity and verbosity | **Fixed**: co-primary severity-aware recall over the 12 unmasked flaws; critical/major problems per review reported. |
+| 6 | major | construct | Verified-problem gate unmeasured; clean "run after fixes" always penalised | **Fixed**: verified-problem gate computed; a clean "run after fixes" is penalised only if none of its critical/major claims holds. |
+| 7 | minor | construct | F vs N labels | **Fixed** (relabelled in `key.md`: N-types fall under item 8 too; flaw type confounded with base). |
+| 8 | minor | construct | B1a's status debatable | **Fixed**: recall also reported without B1a. |
+| 9 | minor | power | D5 ignores cost/false claims and is set by same-model correlation | **Fixed**: false-claim condition added; operating characteristics quoted; miss correlation reported. |
+| 10 | minor | power | D4 triggered by any arm with a high threshold | **Fixed**: D4 on pooled FRESH reviews, 20% threshold. |
+| 11 | minor | rules | verdicts.csv writers, map conversion, version labels, failed reviews | **Fixed**: `harness/extract.py` builds the map and extracts verdicts mechanically; failed reviews re-run once, then missing; proportions throughout. |
+
+No round 4 (limit of 3 rounds). Remaining accepted limits are listed in `spec.md`.

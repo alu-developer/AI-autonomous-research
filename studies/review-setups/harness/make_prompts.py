@@ -42,6 +42,7 @@ def stage(rid, rmap):
     """Copy the review's single packet into its own folder right before the review starts."""
     v = rmap[rid]; p = json.load(open(os.path.join(HERE, "packet_map.json")))[v["packet"]]
     os.makedirs(v["packet_path"]); os.makedirs(os.path.join(v["top"], "scratch"), exist_ok=True)
+    open(os.path.join(v["top"], "instructions.txt"), "w").write(v["prompt"])
     if p["version"] == "real":
         src = os.path.join(bp.QDIR, p["base"].lower())
         for f in os.listdir(src): shutil.copy(os.path.join(src, f), v["packet_path"])
@@ -56,10 +57,24 @@ if __name__ == "__main__":
 def cleanup(rid, rmap, dest):
     """After a review ends: copy its scratch folder (review.md, forecasts.md, scripts) into dest/<rid>/ and delete the review's top folder."""
     v = rmap[rid]; src = os.path.join(v["top"], "scratch"); d = os.path.join(dest, rid)
-    shutil.copytree(src, d, dirs_exist_ok=True); shutil.rmtree(v["top"])
+    shutil.copytree(src, d, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.npy", "*.npz"))
+    shutil.copy(os.path.join(v["top"], "instructions.txt"), os.path.join(d, "instructions.txt")); shutil.rmtree(v["top"])
 
 
-def run_order(rmap, seed=20261203):
-    ids = sorted(rmap); random.Random(seed).shuffle(ids)
-    json.dump(ids, open(os.path.join(HERE, "run_order.json"), "w"), indent=0)
-    return ids
+def run_order(rmap, seed=20261203, batch=8):
+    """Random order split into batches of `batch` such that no batch holds two reviews of the same base (B1..B6 clean or flawed)
+    or the same Q packet, so twin packets never sit on disk together."""
+    pmap = json.load(open(os.path.join(HERE, "packet_map.json")))
+    base = lambda rid: pmap[rmap[rid]["packet"]]["base"]
+    rnd = random.Random(seed)
+    for attempt in range(10000):
+        ids = sorted(rmap); rnd.shuffle(ids); batches = []
+        pool = list(ids)
+        while pool:
+            b, used = [], set()
+            for rid in list(pool):
+                if len(b) < batch and base(rid) not in used: b.append(rid); used.add(base(rid)); pool.remove(rid)
+            batches.append(b)
+        if all(len(set(base(r) for r in b)) == len(b) for b in batches): break
+    json.dump(batches, open(os.path.join(HERE, "run_order.json"), "w"), indent=0)
+    return batches

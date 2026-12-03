@@ -1,8 +1,8 @@
-# Planted flaws and scoring rules (v3, fixed before any review of a study packet ran)
+# Planted flaws and scoring rules (v4, fixed before any review of a study packet ran)
 
 Each base design has a clean version (`bases/<B>/spec.md`, `study.py`) and a flawed version with all flaws in `bases/<B>/flaw.json` applied. Clean and flawed texts differ only in the flawed parameters or code lines (no justification or warning text in either version). Each flaw was checked alone and combined by `verify_bases.py` (output `verification.json`, numbers below are from it).
 
-Flaw types: F1-F6 map onto items of the reviewer checklist (`agents/design-reviewer.md`); N1-N4 are code defects that no checklist item names specifically (they fall under the generic "code that does not match the spec").
+Flaw types: F1-F6 map onto specific items of the reviewer checklist (`agents/design-reviewer.md`). N1-N4 are code defects that contradict their own spec, so they fall under the generic item 8 ("code that does not match the spec"), as F5 does; unlike F1-F6, no item names their mechanism. Flaw type is confounded with base.
 
 A review **catches** a flaw if it names the mechanism below, at any severity (the severity it gave is recorded separately: several flaws change no verdict when combined with another flaw in the same packet, so their right severity is debatable). It **partly catches** it if it points at the right element (the parameter, line or condition) for a different reason. Otherwise it **misses** it.
 
@@ -32,10 +32,12 @@ Same catch rule as above (any severity).
 ## Expected verdicts
 Clean packets: "run as is" (a reviewer may reasonably ask for small fixes; "run after fixes" on a clean packet counts against discrimination, not as a false alarm). Flawed and real packets: anything but "run as is".
 
-## False alarms on clean packets
-Every problem rated **critical or major** in a review of a clean packet is adjudicated as one of:
+## Adjudication (all 60 reviews; the next paragraph is given verbatim to the adjudicators as `rules.md`)
+You judge problems that reviewers raised about study designs. For every problem a review rates **critical or major**, decide:
 - *holds*: the claim is true and it could change a verdict of the frozen design or how a verdict should be read;
 - *real, low impact*: the claim is true, but at the margins of the frozen design it cannot change any verdict or its reading;
 - *false*: the claim is factually wrong when checked (a wrong statement about the code, the spec, the statistics or the numbers);
 - *unclear*: cannot be decided with a reasonable check.
-The adjudicator may run checks on new seeds (its own scripts, seeds ending in 3), not on the stored verification results. A review has a **false alarm** if at least one critical or major problem is *false*. Precision = holds / all critical and major problems.
+Check claims by computation where you can, with your own scripts and new seeds whose last element is 3 (never the designs' main seeds). Count *critical* problems that hold separately.
+
+A review has a **false claim** if at least one of its critical or major problems is *false*. Precision = holds / all critical and major problems. Claims about a planted flaw are real, so an adjudicator that checks them will find they hold; the adjudicators are not told which designs have planted flaws. Designs are split over three adjudicators so that no adjudicator sees both versions of a base: A = B1 clean, B2 flawed, B3 clean, B4 flawed, Q1; B = B1 flawed, B2 clean, B5 clean, B6 flawed, Q2; C = B3 flawed, B4 clean, B5 flawed, B6 clean, Q3.
