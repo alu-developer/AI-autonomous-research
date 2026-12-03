@@ -1,6 +1,9 @@
 # Q1 results (machine-computed from `results/D.jsonl`, `results/L.jsonl` by the frozen `analysis.py`; not human-reviewed)
 
 > **Erratum (2026-12-03, from the retroactive blind design review, `../design-review-test/results.md`; machine-produced, not human-reviewed).** (1) In family D, `grad_is` never left x = 0 (no biases, so the ReLU gradient there is exactly 0) and was therefore naive sampling; checked on main model D-0, where both return identical numbers. H1 and H3 below are driven by this bug and should be read as invalid, not as findings. (2) The target-shift bisection stopped at its [-60, 60] bracket for 59 of 144 D targets and 18 of 144 L targets, so those targets are not the drawn p*. (3) The intervals are 95% (2.5% tails), not 97.5% as written below. Numbers were not recomputed.
+>
+> **Amendment 2 (2026-12-03):** recomputed with N1, N2 and N4 fixed; see `amendment-2/results.md`. The main conclusion reverses: gradient IS now clearly beats naive sampling in family D. This file is kept unchanged as the record of the first run.
+
 
 
 144 targets per family (24 models x 6), none excluded (ground-truth relative standard error stayed under 0.15). Rare targets (true p < 1e-4): 64 in family D, 95 in family L. Score = median over 10 repeats of |log10(p_hat / p)|; budget 2^14 model calls per estimate. Intervals: 97.5% cluster bootstrap over models. The run is the second one, after the ground-truth bug (see `deviations.md`, `spec.md` Amendment 1).
