@@ -1,0 +1,49 @@
+{
+  "all_reproduced": false,
+  "claims": [
+    {
+      "difference": 0,
+      "id": "c1_pattern_flags",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 0,
+      "id": "c2_cached_errors",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 4,
+      "id": "c3_recalc_drift_cells",
+      "published": 0,
+      "reproduced": 4,
+      "status": "discrepancy"
+    },
+    {
+      "difference": 0,
+      "id": "c4_year_reference_mismatches",
+      "published": 0,
+      "reproduced": 0,
+      "status": "reproduced"
+    },
+    {
+      "difference": 0,
+      "id": "c5_planted_caught",
+      "published": 12,
+      "reproduced": 12,
+      "status": "reproduced"
+    }
+  ],
+  "counts": {
+    "discrepancy": 1,
+    "reproduced": 4
+  },
+  "results_sha256": "cdbb7c1a926eb438c326c27d07dfbe946119803d2cbff82882e57797d9859769",
+  "run": "sr25-del-audit1",
+  "spec_sha256": "48d4d3fb35020460fbb1d0eb83b823ba1cb5135e86b0eaf9b60576386d4bbe7c",
+  "unregistered_results": [],
+  "verified_at": "2026-12-02T12:01:37Z"
+}

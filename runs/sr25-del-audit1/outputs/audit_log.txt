@@ -1,0 +1,19 @@
+formula cells per sheet: {'Table 5.1 TDEL': 58, 'Table 5.3 RDELex': 116, 'Table 5.4 CDEL': 53}; total 227
+growth formulas: 162
+c1 flags: []
+c2 cached errors: []
+c4 mismatches: []
+c3 drift cells: [('Table 5.1 TDEL', 'M5'), ('Table 5.1 TDEL', 'N5'), ('Table 5.1 TDEL', 'O5'), ('Table 5.1 TDEL', 'S5')] (n=4), missing=0
+planted pattern at Table 5.1 TDEL!K25: caught
+planted pattern at Table 5.4 CDEL!K29: caught
+planted pattern at Table 5.3 RDELex!J6: caught
+planted pattern at Table 5.1 TDEL!J12: caught
+planted error at Table 5.1 TDEL!K16: caught
+planted error at Table 5.4 CDEL!J27: caught
+planted error at Table 5.3 RDELex!J16: caught
+planted error at Table 5.4 CDEL!K12: caught
+planted reference at Table 5.3 RDELex!J16: caught
+planted reference at Table 5.1 TDEL!J12: caught
+planted reference at Table 5.3 RDELex!J33: caught
+planted reference at Table 5.4 CDEL!J19: caught
+c5 planted caught: 12 of 12

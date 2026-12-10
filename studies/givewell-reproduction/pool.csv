@@ -1,0 +1,10 @@
+charity,study,role_in_CEA,givewell_number,tier,final_status,note
+Against Malaria Foundation,Pryce et al. 2018 Cochrane CD000363.pub3,malaria incidence and mortality effect,rate ratio 0.55 (incidence),M,excluded_terms,"Cochrane terms forbid AI processing without permission (amendment 2); site also blocks automated browsers"
+Malaria Consortium SMC,Meremikwu et al. 2012 Cochrane CD003756,malaria incidence effect,rate ratio 0.26,M,excluded_terms,same
+Helen Keller Intl VAS,Imdad et al. 2017 Cochrane CD008524,mortality effect,24% reduction (random effects),M,excluded_terms,same
+Malaria Consortium SMC,Tagbor et al. 2016 (Trop Med Int Health; PMC4982104),additional RCT,not read,-,ineligible_3a,"No data availability statement or package found in the open full text"
+New Incentives,IDinsight cluster RCT North West Nigeria (2020),vaccination coverage effect,BCG +16 pp; Penta1 +21; Measles +14,-,ineligible_3a,"No public data package found"
+AMF and SMC,Bleakley 2010 AEJ Applied,long-run income effect,14-18% income (US),-,ineligible_3a,"Package only on openICPSR (login; old AEA link redirects there). Already reproduced and reanalysed for GiveWell: Roodman 2018 (pre-registered; results largely robust)"
+AMF and SMC,Cutler et al. 2010 AEJ Applied,long-run income effect,1.5-6.8% expenditure per 10 pp incidence drop,-,ineligible_3a,"Package only on openICPSR (login)"
+GiveDirectly (benchmark; not funded),Egger et al. 2022 Econometrica,consumption spillovers / multiplier 2.5,multiplier 2.5 (adjusted down),B,eligible_tier_B_not_run,"Zenodo package (CC-BY), main tables in Stata. Authors published a code correction in Econometrica (Nov 2026); reanalysed for GiveWell (Wiebe 2024). Low marginal value of a port"
+GiveDirectly (benchmark; not funded),Walker et al. 2025 NBER w34152,child mortality effect,45-48% fewer deaths,-,ineligible_3a,"Working paper; no package found"
