@@ -1,5 +1,9 @@
 # Decision log (newest first)
 
+## 2026-12-02 (zero-cost loop, 3 studies)
+- At the author's request ran a loop over the meta-study pool with no money: 3 studies (rare-output estimation, attribution ground truth, superposition correlation), each spec frozen before running. Stopped at 3 of 5 because no zero-cost candidate was left. Results mostly "not supported"; none human-reviewed, so no findings. Details: studies/zero-cost-loop/README.md.
+- Mistake found and fixed: Q1 ground-truth histogram clipped the tail; run discarded to scratch-invalid/, Amendment 1 in the Q1 spec. Forecast calibration was poor (12/24 intervals covered). API-based items listed in needs-money.md, none run. Never ran approve; budget config untouched.
+
 ## 2026-12-02 (meta-study open-questions-ai-fit: 12 of 97 questions pass, all AI-safety experiments)
 
 Author approved (chat 2026-12-02) a two-front meta-study: a capability map by research task type (current models only) and a seeded sample of published open questions, with a stop rule (<5 good candidates = drop the direction). Spec frozen before data (commit 9f17a63). Result: 97 items from 9 sources; 12 pass all filters, all from the Anthropic and Open Phil AI-safety agendas (task type T6: black-box API or tiny-model experiments); 0 from GiveWell, Open Phil social science, Founders Pledge, Unjournal, FCDO, Erdős. Stop rule not triggered, but fragile: 0 if T6 is rated partial or if a named decision (REQ 2) is required. Single AI rater, tier C, not human-reviewed. 0 EUR. Files: studies/open-questions-ai-fit/ (report.md first). Nothing posted or sent. (Note: the search-requests-2026-11-30 branch has separate 2026-12-02 entries not yet on main.)
