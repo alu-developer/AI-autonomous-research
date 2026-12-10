@@ -41,6 +41,26 @@ Consequence: null result, nothing to send to GiveWell as an error report. Only p
 - Checks: GiveWell itself AI-red-teamed six areas (chlorination, CMAM, syphilis, malaria vaccines, SMC, ITNs) in 2025; chlorination was also audited by hand in 2022 (Change Our Mind contest). KMC, TB household contact management and PLA do not appear among them, so they stay open as far as the published pages show (they may have reviewed internally; unchecked). Their spreadsheets download as real xlsx with formulas (tested), so a script-first audit is possible; GiveWell names multi-sheet spreadsheets as the weak point of AI red teaming.
 - Gates (research-question-criteria.md): G1 pass (named decision-maker, two sources); G2 pass (public, 0 EUR, no GPU); G3 pass only for the mechanical checks (judgment critiques stay tier D, not done); G4 pass (invited by GiveWell; findings go to GiveWell first, author sends); G5 partial (see above). Value is modest and one-sided (a finding matters, a null does not); marked as pipeline-building plus modest impact.
 - Run gw-tbhcm-audit1: slice 1 = TB household contact management (CHAI grant USD 15.1 M). Spec frozen with `freeze` before any check; it records what I saw before freezing (633 formulas; 6 cached error cells counted in 'Full CEA' but not inspected; headline cell and one constant in a formula). The airesearch spec schema expects "published value + tolerance"; here every claim is "expected count 0" (or 12 planted defects caught), so a "discrepancy" verdict means "flag needing root-cause labelling", not "error". Never ran approve; did not touch budget/config.json.
+## 2026-11-28 (Unjournal reproduction audits finished)
+- Pool of 58 checked in seeded order; 4 audited (ranks 3, 4, 8, 48), 12/12 numbers reproduced. 54 not auditable (44 no public package/no data, 8 login/bot protection/proprietary, 1 Matlab, 1 Stata only). Report: studies/unjournal-reproduction/results.md. My errors (line endings, runner, one spec label) are logged per run.
+
+## 2026-11-27 (night: next study, Unjournal reproduction audits)
+- Author chose option 1: reproduce papers The Unjournal has evaluated. Protocol written before opening any paper: studies/unjournal-reproduction/protocol.md (adds a terms check and an I4R-overlap check to protocol v2). Pool: 58 papers with published evaluations.
+
+## 2026-11-27 (night: GiveWell audit closed with no reproductions)
+- Author pasted Cochrane's data terms: AI processing of Cochrane data needs Cochrane's permission. Amendment 2 drops tier M. Bleakley 2010 and Cutler 2010 packages are only on openICPSR (login); Tagbor 2016 has no package; Egger 2022 is Stata and already corrected/reanalysed. Results: studies/givewell-reproduction/results.md (0 reproduced; finding is about access). Next topic choice goes back to the author.
+
+## 2026-11-27 (night: Cochrane access via the author's app browser failed)
+- With the author's OK, tried the built-in browser in his Claude desktop app: cochranelibrary.com returned a Cloudflare block ("Sorry, you have been blocked", Ray a6132cd8fcfb359e); onlinelibrary.wiley.com stayed on a bot-verification page. Did not try to get around either. Tier M remains pending_access.
+
+## 2026-11-27 (night: pool built, access problems)
+- Pool: 9 studies (studies/givewell-reproduction/pool.csv). The three biggest inputs (nets, SMC, vitamin A) are Cochrane meta-analyses whose per-trial data are only on cochranelibrary.com, which refuses this workspace (403). Open PMC copies have pooled results only.
+- Provisional statuses: 1 tier B (Egger 2022, Stata, already corrected by authors in 2026 and reanalyzed for GiveWell), 2 with no public package found (IDinsight RCT, Walker 2025), 2 to verify (Bleakley 2010, Cutler 2010), 1 to check (Tagbor 2016). Nothing run yet.
+
+## 2026-11-27 (evening: next study chosen, protocol v2)
+- Author chose the next study: reproduction audits of the studies GiveWell's top-charity CEAs rely on. Budget 0 EUR. Author will not review results ("unqualified, no point"); CLAUDE.md rule changed accordingly: no human gate, results labeled machine-checked, claims kept mechanical.
+- Wrote docs/audit-protocol-v2.md before opening any candidate study. New vs pilot 1: selection pool tied to GiveWell's CEAs; claims = the numbers GiveWell uses; published values confirmed by script in the PDF text layer; rerun values written by code; code edits diffed and estimation-line edits flagged (airesearch/checks.py, 6 new tests); Stata-only packages reported as a separate tier B (ported = reanalysis).
+- Reasons recorded in the protocol: METR Q4 2026 update (models match skilled humans on checkable tasks, weaker judgment, model judges overrate model work, reward hacking by frontier agents).
 
 ## 2026-11-27 (late: self-review, extraction defect, study finished)
 - Author said he will not review the results himself and asked to finish everything. I did an AI self-check (studies/alignment-faking-prompt-wording/review.md); it is NOT a human review and `approve` was not run, so results stay labeled machine-computed / AI-checked.
