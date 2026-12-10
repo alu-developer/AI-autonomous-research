@@ -1,6 +1,14 @@
-"""Preregistration. A spec names the claims to reproduce and the tolerance BEFORE any run.
+"""Preregistration. A spec names every claim and how it will be judged BEFORE any run.
 
-Counters: post-hoc selection bias, metric misuse, benchmark cherry-picking (Luo et al. 2025).
+Two kinds of claim:
+- reproduction: {"id", "description", "published": number, "tolerance_abs" and/or "tolerance_rel"}
+  (also used for expected counts, e.g. "published": 0 flags expected in an audit);
+- hypothesis:   {"id", "description", "rule": {...}, "interval_level": 0.975}
+  with rule {"type": "above", "threshold": t}, {"type": "below", "threshold": t} or
+  {"type": "inside", "bounds": [a, b]} (equivalence). The result for such a claim is
+  {"estimate": x, "lo": l, "hi": h, "level": L}; see verify.py for the verdicts.
+
+Counters: post-hoc selection bias, metric misuse, benchmark cherry-picking.
 Once frozen, the spec's hash is stored in spec.lock; the verifier refuses a changed spec.
 """
 from pathlib import Path
@@ -22,14 +30,37 @@ def validate(spec: dict) -> None:
         raise SpecError("spec has no claims")
     seen = set()
     for c in spec["claims"]:
-        for key in ("id", "description", "published"):
+        for key in ("id", "description"):
             if key not in c:
                 raise SpecError(f"claim missing '{key}': {c}")
         if c["id"] in seen:
             raise SpecError(f"duplicate claim id {c['id']}")
         seen.add(c["id"])
-        if "tolerance_abs" not in c and "tolerance_rel" not in c:
-            raise SpecError(f"claim {c['id']} needs tolerance_abs or tolerance_rel (decide before running)")
+        if "rule" in c:
+            _validate_rule(c)
+        else:
+            if "published" not in c:
+                raise SpecError(f"claim {c['id']} needs 'published' (reproduction) or 'rule' (hypothesis)")
+            if "tolerance_abs" not in c and "tolerance_rel" not in c:
+                raise SpecError(f"claim {c['id']} needs tolerance_abs or tolerance_rel (decide before running)")
+
+
+RULE_TYPES = ("above", "below", "inside")
+
+
+def _validate_rule(c: dict) -> None:
+    r = c["rule"]
+    if not isinstance(r, dict) or r.get("type") not in RULE_TYPES:
+        raise SpecError(f"claim {c['id']}: rule type must be one of {RULE_TYPES}")
+    if r["type"] in ("above", "below") and not isinstance(r.get("threshold"), (int, float)):
+        raise SpecError(f"claim {c['id']}: rule '{r['type']}' needs a numeric threshold")
+    if r["type"] == "inside":
+        b = r.get("bounds")
+        if not (isinstance(b, list) and len(b) == 2 and b[0] < b[1]):
+            raise SpecError(f"claim {c['id']}: rule 'inside' needs bounds [a, b] with a < b")
+    lvl = c.get("interval_level")
+    if not isinstance(lvl, (int, float)) or not 0 < lvl < 1:
+        raise SpecError(f"claim {c['id']}: hypothesis claims need interval_level in (0, 1), fixed before running")
 
 
 def spec_hash(spec: dict) -> str:
