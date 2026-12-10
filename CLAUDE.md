@@ -12,6 +12,7 @@ Before doing anything, read in this order:
 Rules:
 - The author decides topics and money. Propose, never decide. Never edit `budget/config.json`.
 - Every research run goes through `python -m airesearch`: freeze the spec BEFORE running, log every attempt including failures, let `verify` compute verdicts from raw results.
+- Before ANY main run (pipeline or `studies/`), run the mandatory blind design review in `docs/design-review.md`: a fresh AI instance with `agents/design-reviewer.md`, given only the frozen spec and code, reviews it as a skeptical methodologist; log every problem and your response in `design-review.md` next to the spec; re-freeze. No main run without that file.
 - NEVER run `approve`. Only the human author does. Never claim a result without a human-reviewed report.
 - Do not report numbers that were not preregistered as findings.
 - Choose studies/benchmarks by a rule recorded in the spec (not by what looks promising to you).

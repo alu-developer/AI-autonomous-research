@@ -1,5 +1,9 @@
 # Decision log (newest first)
 
+## 2026-12-03 (mandatory blind design review added and tested on Q1-Q3)
+- At the author's request ("yep, try it") added a mandatory step: before any main run, a fresh AI instance with no access to the author's reasoning reviews the frozen spec and code as a skeptical methodologist; problems are logged and answered (`docs/design-review.md`, `agents/design-reviewer.md`, rule in CLAUDE.md).
+- Tested it retroactively on Q1-Q3 (plan frozen in aadf620 before any review): 2 blind reviewers per study, 0 EUR. Both reviewers caught both known flaws (Q1 family-L premise, Q2 ceiling) at critical severity and the three secondary ones. They also found defects nobody had seen, which I confirmed on the main data: Q1 grad_is was exactly naive sampling in family D (zero gradient at x = 0); Q1 target bisection clipped 59/144 D targets; Q2 gxi_signed is zero by symmetry on MAJ/XOR3; intervals in all three are 95%, not 97.5%. Errata added to the Q1-Q3 results. Caveat: no control design, so the false-alarm rate is unknown (all 6 said "redesign"). Details: studies/zero-cost-loop/design-review-test/results.md. Not human-reviewed.
+
 ## 2026-12-02 (zero-cost loop, 3 studies)
 - At the author's request ran a loop over the meta-study pool with no money: 3 studies (rare-output estimation, attribution ground truth, superposition correlation), each spec frozen before running. Stopped at 3 of 5 because no zero-cost candidate was left. Results mostly "not supported"; none human-reviewed, so no findings. Details: studies/zero-cost-loop/README.md.
 - Mistake found and fixed: Q1 ground-truth histogram clipped the tail; run discarded to scratch-invalid/, Amendment 1 in the Q1 spec. Forecast calibration was poor (12/24 intervals covered). API-based items listed in needs-money.md, none run. Never ran approve; budget config untouched.

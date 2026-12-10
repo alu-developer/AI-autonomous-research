@@ -6,6 +6,7 @@ A thin "research director" layer for AI-run research that aims to help people. I
 | Rule | Counters (from the research notes) | Code |
 |---|---|---|
 | Preregistered claims and tolerances, frozen by hash | post-hoc selection, metric misuse | `airesearch/spec.py` |
+| Blind design review by a fresh AI instance before any main run; problems counted and answered | designs that cannot discriminate, unchecked premises, ceiling effects | `docs/design-review.md`, `agents/design-reviewer.md` (process, not code) |
 | Hash-chained, append-only log of every attempt | losing context, hiding failures | `airesearch/runlog.py` |
 | Verdict computed only from raw results vs frozen spec | overstated success, implementation drift | `airesearch/verify.py` |
 | Human review before any report; reports list all claims | unverified claims | `airesearch/gate.py` |
@@ -30,7 +31,7 @@ python -m pytest -q                            # tests
 - `airesearch/`: the package; `tests/`: tests
 - `topics/candidates.json`: scored candidate topics; `budget/`: caps (author-owned) and ledger
 - `runs/<id>/`: one folder per run (spec, lock, log, outputs, verdict, review)
-- `agents/`: role prompts for sessions (reproducer, critic); `evals/`: reserved for domain verifiers and benchmarks
+- `agents/`: role prompts for sessions (`design-reviewer.md`; reproducer, critic planned); `evals/`: reserved for domain verifiers and benchmarks
 - `studies/`: exploratory side studies outside the pipeline (not results), e.g. `studies/stock-market-flow-model/`, and `studies/alignment-faking-prompt-wording/` (pre-registered AI-alignment study, finished, machine-checked, not human-approved)
 - `docs/`: `author-notes.md` (author's words), `framework-evaluation.md` (why reuse + why not the usual AI scientist), `topic-candidates.md`, `framework-research.md`, `blueprint.md`, `sources.md`
 - `LOG.md`: decision log, newest first. `CLAUDE.md`: rules for Claude sessions
