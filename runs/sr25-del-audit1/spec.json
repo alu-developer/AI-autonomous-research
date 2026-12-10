@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "id": "c1_pattern_flags",
+      "description": "c1_pattern_flags: number of formula cells (sheets 'Table 5.1 TDEL', 'Table 5.3 RDELex', 'Table 5.4 CDEL'; formula cell = value is a string starting with '=' or an openpyxl ArrayFormula) that break the pattern of their column. Rule A1c: group formula cells by (sheet, column); if a group has >=4 formulas and the most common formula pattern (each formula translated with openpyxl Translator to the group's first cell) covers >=60% of the group, every cell whose translated formula differs from that pattern is flagged. Expected 0. A flag means 'needs hand classification', NOT 'error'.",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "id": "c2_cached_errors",
+      "description": "c2_cached_errors: number of formula cells in the three table sheets whose cached value (data_only load) is an error code (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!, #NULL!). A text label that starts with '#' is not an error value. Expected 0.",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "id": "c3_recalc_drift_cells",
+      "description": "c3_recalc_drift_cells: number of formula cells in the three table sheets whose value after recalculating the UNMODIFIED workbook in LibreOffice (headless convert to xlsx, read data_only) differs from the cached value by more than 1e-9 * max(1, |cached|) (numbers) or is unequal (non-numbers). Expected 0. If LibreOffice fails or the recalculated file lacks values for >5% of formula cells, kill rule K1 applies and c3 is recorded as a failure, not as a pass.",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "id": "c4_year_reference_mismatches",
+      "description": "c4_year_reference_mismatches: among the growth formulas (a formula containing '^(1/n)' or '^ (1 / n)' with integer n), the number of cells with a year mismatch. Parse the operand ranges in order; expect exactly six: numerator data, numerator adjustment, numerator GDP-deflator, denominator data, denominator adjustment, denominator GDP-deflator (deflator refs are those with sheet 'GDP deflators'). Year of a data/adjustment ref = first year token in the header text of that column in row 4 of the same sheet ('2028-29' -> 2028; '25-26' -> 2025); year of a deflator ref = same on 'GDP deflators' row 3. Mismatch if (a) the three numerator years are not equal, or (b) the three denominator years are not equal, or (c) n != numerator year - denominator year, or (d) the row-4 header text of the formula's own column (e.g. '2025-26 to 2028-29') does not have first year = denominator year and last year = numerator year, or (e) the formula does not have exactly six operand ranges (counted as mismatch, listed as 'unparseable'). Expected 0.",
+      "published": 0,
+      "tolerance_abs": 0
+    },
+    {
+      "id": "c5_planted_caught",
+      "description": "c5_planted_caught: number of 12 planted defects that the checks flag at the planted cell (4 of class pattern-break: the formula replaced by the same formula translated one row down; 4 of class cached-error: the cached value set to '#REF!' in the values workbook; 4 of class year-reference: the 'GDP deflators' column letter in the formula replaced by its left neighbour). Each is planted alone in an in-memory copy; cells are drawn with random.Random(20261202) from the eligible growth-formula cells (sorted by sheet, then coordinate), 4 distinct per class; classes are drawn independently. Detection is counted at the flagged cell (pattern break by c1 rule, error by c2 rule, reference by c4 rule). Expected 12. Validates the verifier, not the sheet.",
+      "published": 12,
+      "tolerance_abs": 0
+    }
+  ],
+  "created": "2026-12-02T12:00:00Z",
+  "id": "sr25-del-audit1",
+  "pinned": {
+    "data_sha256": {
+      "SR25_Department_DEL_tables.xlsx (downloaded from https://assets.publishing.service.gov.uk/media/685bf942c07c71e5a870981b/SR25_Department_DEL_tables.xlsx on 2026-12-02; 60731 bytes)": "79509ff795cb82956a925cade47945720a497cdccecf4cdfa60fa83a2a1db0a0"
+    },
+    "software": {
+      "python": "3.13.18",
+      "openpyxl": "3.1.5",
+      "libreoffice": "24.2.7.2 420(Build:2)",
+      "random_seed": 20261202
+    }
+  },
+  "target": {
+    "doi": "",
+    "package_url": "https://www.gov.uk/government/publications/supporting-documents-for-spending-review-2025",
+    "paper": "HM Treasury - Spending Review 2025 unrounded departmental Resource DEL, Capital DEL and Total DEL tables (xlsx on the Supporting documents for Spending Review 2025 page; first published 11 June 2025, page last updated 26 June 2025)",
+    "selection": "Author decision, chat 2026-12-02: first try UK impact assessments with spreadsheets (option 1), if that fails published government spreadsheets (option 2), if that fails drop (option 3). Option 1 failed (impact assessments are PDF-only; see LOG.md 2026-12-02). Option 2 candidate = the ONLY spreadsheet on the Spending Review 2025 supporting documents page (page lists exactly one xlsx). Not chosen by promise of finding errors. Author also relaxed the 'named request' rule to 'named body with a stated concern' (LOG.md); here no concern is stated: this slice is a published checkable object used by a named body (HM Treasury) with no stated concern, which is a further step beyond what the author said; flagged as such."
+  },
+  "notes": "STUDY: mechanical audit of the SR25 unrounded departmental DEL workbook: formula-pattern consistency, cached errors, recalculation drift, and consistency of year references (data column, adjustment column, GDP-deflator column, exponent and column header) in the average-annual-real-growth formulas. Reuses the approach (rules, planted-defect validation, hand classification, wording ceiling) of the GiveWell audit slices; code is a new script evals/del_workbook_audit.py because the earlier tool assumes one headline cell and this workbook has independent parallel rows.\n\nAUTHOR AUTHORIZATION: chat 2026-12-02 ('1... would be fine / 2... if first didn't work / 3... if second didn't work') and 'yes' to downloading the file. Budget 0 EUR. Time limit 3 hours. Not reviewed by the author; nothing approved.\n\nDECISION SENTENCE: If the audit finds a mechanical inconsistency in the growth formulas or a recalculation drift in this workbook, users who compute from it would be told which cells to treat with care and HM Treasury could correct or annotate the file (the author decides whether anyone is contacted); if none is found, nothing changes. Value is modest: the workbook is small and the likely result is null (pre-mortem: G1 weak, no stated concern, small stakes).\n\nWHAT I SAW BEFORE FREEZING (disclosure): sheet names and per-sheet counts of string formulas and numeric constants (Introduction 0/0, Table 5.1 TDEL 54/363, Table 5.3 RDELex 116/377, Table 5.4 CDEL 53/225, GDP deflators 0/7); the Introduction sheet printed no cell text; rows 1-8 of each table sheet (headers and first rows' constants); the formulas in J5 and K5 of each table and the top formula-pattern histograms; the GDP deflators header row 3 (2023-24 ... 2029-30) and row 4 values; the labels of the last rows of 'Table 5.4 CDEL'. By eye, row 5 of each table has consistent year references, exponents and adjustment columns (so I expect row 5 to contribute 0 to c4). NOT seen: cached values of any growth rate, any other row's formula beyond the histograms, whether LibreOffice reproduces the cached values, and the published Spending Review 2025 document.\n\nCLAIM CEILINGS AND LIMITS: counts of flags are not findings of error; each flag is classified by hand afterwards and the classification is reported separately. Not checked: that the constants equal the published tables or the departments' sources; that the GDP deflator values are right; Table 5.1 vs 5.3 + 5.4 consistency (depreciation is not in the workbook). Numbers not preregistered are not findings. Nothing is published; whether and whom to tell (the page lists only an accessibility-format email, no content contact) is the author's call.\n\nKILL CRITERIA: K1 LibreOffice fails or returns values for <95% of formula cells -> c3 recorded as failure. K2 any planted defect missed -> recorded; c5<12 means the verifier is not fully validated and any c1/c2/c4 null result is weaker; the frozen result stands, a tool fix is logged but not applied. K3 input sha256 differs from the pin -> stop. K4 time limit 3 hours -> stop and log.\n\nOUTCOME LOG (after the run): result, classification of each flag, formula counts, cost, level reached."
+}
