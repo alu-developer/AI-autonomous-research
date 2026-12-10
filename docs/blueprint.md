@@ -1,18 +1,24 @@
-# Blueprint: how to build an AI-autonomous researcher
+# Blueprint: background and evidence
 
-Distilled from research up to November 2026 (see `sources.md`).
+This file explains WHY the rules are what they are. The rules themselves are in `rules.md`; when the two disagree, `rules.md` wins. Reproduction-specific checks (verification ladder V0-V5) are in `reproduction-appendix.md`. Question choice is in `research-question-criteria.md`.
+
+History: first written 2026-11-20; revised 2026-11-27 (verification ladder, calibration verdict); merged into one version with the project-file copy on 2026-12-10 (the copy had diverged), when the unused human gate, agent roles and search phases were dropped.
+
+Source rule (author, 2026-11-27): for AI topics use only current studies. Capabilities grow fast, so results on older models say little. Every AI claim here should name the models tested and the date; older studies are dropped or marked as outdated.
 
 ## What works in existing systems
 - **AI Scientist (v1/v2, Sakana/UBC/Oxford, Nature 2026):** full pipeline from idea to paper and self-review. v2 uses agentic tree search with an experiment-manager agent. Limited to computer science so far; weak at novel, high-impact hypotheses.
 - **Google Co-Scientist (Nature 2026):** multi-agent hypothesis generation (generation, reflection, ranking, evolution, proximity, meta-review) with self-play debate and ranking tournaments. Validated with expert-in-the-loop lab work.
 - **AlphaEvolve (DeepMind):** LLM-driven evolutionary code search with automated evaluators. Strong where results are objectively checkable (math, algorithms).
+(Capability claims in these three are from 2025-era models. See `framework-research.md` section 0 for the audit.)
 
 ## Design lessons
 1. A reliable verifier decides what works. Build the evaluator before the generator.
-2. Search beats a linear pipeline: tree search, evolution, tournaments.
-3. Specialized roles plus a supervisor agent.
-4. Persistent shared state (files in a versioned repo).
-5. Keep a human in the loop where verification is hard.
+2. Search is not proven to beat plain sampling. 2026 matched-token-budget work finds the evolutionary advantage model-dependent: near zero on gpt-5-mini, about 14-30% on Claude Haiku 4.5 and Gemini 2.5 Flash (arXiv:2610.23977; older backbones). Default to many independent attempts plus a strong verifier; add search only where an equal-budget comparison on the model in use shows a gain.
+3. Persistent shared state: files in a versioned repo, full logs.
+4. Keep an independent check where verification is hard. Agents overstate their own results, so the check is not optional. The author does not review results, so the independent checks are blind AI reviews before and after each run (`rules.md`), and every output says plainly that no human expert reviewed it.
+5. Re-running a result is not verifying it. A result can reproduce bit-for-bit and still be wrong (evidence below). Checks must not share the generator's assumptions.
+6. Executing a design is not judging it (zero-cost loop, 2026-12-02/03). The author-AI ran its own designs reliably but did not notice that two of three could not discriminate, and its tests missed four code bugs that changed conclusions. A fresh reviewer that ran pilots caught all of them. Hence the discrimination check, real-code sanity tests, design review and results audit in `rules.md`.
 
 ## Known failure modes (and countermeasures)
 | Failure mode | Countermeasure |
@@ -20,24 +26,32 @@ Distilled from research up to November 2026 (see `sources.md`).
 | Falls back to outdated libraries/datasets from training data | Pin versions and datasets in the plan; check against the plan |
 | Implementation drift under timeouts | Separate code generation from execution; diff implementation against spec |
 | Loses context on long tasks | Shared state files, decision log, short re-grounding at each stage |
-| Overstates success | Independent critic reads raw outputs, not summaries |
-| Lacks tacit domain expertise | Human review of baselines and validity checks |
+| Overstates success | Blind results audit on raw data, not summaries; claim ceilings (`rules.md`) |
+| Lacks tacit domain expertise | External review of baselines and validity checks |
 | Weak experimental design (single seed, infeasible compute) | Design checklist: seeds, baselines, compute budget |
-| Design that cannot discriminate its hypotheses (ceiling/floor, unchecked premise); seen in our zero-cost loop 2026-12-02 | Mandatory blind design review by a fresh instance before the main run (`design-review.md`) |
-| Benchmark cherry-picking, leakage, metric misuse, post-hoc selection | Preregister benchmark and metrics; report all runs; trace logs |
+| Benchmark cherry-picking, leakage, metric misuse, post-hoc selection (including reporting the best of several runs) | Preregister benchmark and metrics; report all runs; trace logs |
+| Wrong by construction: result reproduces but encodes a bug (e.g. flipped coding, wrong sample) | Pre-registered generic assertions (V2) and a controlled-change check (V3) |
+| Anchoring: the agent that extracts rerun numbers has already seen the published ones | Blind the rerun extraction; compare with a script (V1) |
+| Design that cannot discriminate its hypotheses (ceiling/floor, unreachable bound, unchecked premise); seen in the zero-cost loop | Discrimination check before freezing (`airesearch/discrimination.py`); blind design review |
+| Code silently differs from the spec or does nothing (method equals baseline, search stuck at its bound, score zero by symmetry, wrong interval level or resample count); seen in Q1-Q3 | Tests on the real code path with `airesearch/sanity.py`; blind results audit |
 
-## Blueprint
-1. Start in a domain with an automatic verifier (math, algorithms, reproducible computation).
-2. Agent roles: ideator, critic, experimenter, ranker, supervisor.
-3. Tree search or evolution over candidates.
-4. Everything versioned in git with full logs.
-5. Anti-p-hacking safeguards: preregistered metrics, fixed benchmarks, all runs reported.
-6. Independent critics on raw outputs; human gate before claiming results.
-7. Validate on replication tasks before open-ended discovery.
+## Evidence on AI research agents (checked 2026-11-27, corrections 2026-12-03; AI studies limited to 2025-12 or newer unless marked; read from abstracts/snippets unless "read" is stated)
+- **Re-execution is weak, cheap assertions are strong, deciding them is expensive.** NeurIPS 2026 workshop paper "Reproducible by Construction, Wrong by Construction" (abstract read; the AI scientist and models are not named there): an agent reported a vessel-segmentation Dice of 0.997 (a 15.6% gain over the published baseline); it reproduced bit-for-bit but was invalid, because a mask-polarity convention made the model score the 83% background, where a constant predictor already reaches 0.906. Re-execution (about 125 s) caught only tampering; five cheap generator-independent assertions (about 7.3 s) caught all five invalidating defects. Caveats from the authors: the assertions were written after the defects were known, and choosing them took a 10-20 hour audit. One artifact, one case.
+- **Judgment-heavy steps have the thinnest checks.** Survey of AI-scientist systems (Ding et al., arXiv:2608.05179, 29 Jun 2026; covers 2023 to Jun 2026, computational AI/ML research; page read in part): of 24 runnable systems 83% release code but only 38% release seeds or traces; no LLM-era closed-loop system shows an externally validated in-loop check; novelty is often judged by an LLM or a small human panel, and the judgment-heavy steps (choosing what to study, judging whether a result is real) have the thinnest independent checks. Recommends interventional checks (re-run under a controlled change) over LLM-judge review, disclosure of selection policy and number of attempts, and claim-to-source grounding. The authors' coding agreement was only 50-60%, so rates are directional.
+- **Reproduction divergences are mostly not agent errors.** Kohler et al. (ETH Zurich, arXiv:2604.21965, Apr 2026; GPT-5.4, GPT-5.3 Codex, Claude Opus 4.6, GLM-5; page read in part): more than three quarters of divergences traced to an identifiable cause; the largest share was the original paper under- or mis-specifying its own code. Agent errors, missing data and extractor errors made up the rest (exact shares are only in a figure I did not see, and two summaries order the smaller categories differently; agent errors fall markedly for the strongest agents). Their results extraction read the PDF as page images and was hand-checked on 5 papers (24 tables): occasional minor errors in the 2nd or 3rd decimal on landscape or multi-page tables; about 8% of tables were dropped for extraction problems. They also audit runs for hardcoded numeric literals and for forbidden data access. About half of the coefficient estimates differed significantly between repeated runs of the same agent (in units of the original standard errors; agents writing code from a methods description, not re-running shipped code).
+- **AI research agents overclaim.** "The Placebo Improvement" (Suppa and Kopcan, NeurIPS 2026 AI for Meta-Science workshop; abstract read 2026-12-03): in null episodes with an apparent gain of +2.5 points, all nine agent configurations made more false improvement claims under a deployment-like protocol than under a permissive one; Claude Opus 4.5 went from 16% to 96%, GPT-5.6-sol stayed at 6%. The authors call these conditional stress-test rates, not base rates. (An earlier note cited arXiv:2611.04070 with "21% of no-signal worlds"; that figure could not be confirmed on 2026-12-03 and is withdrawn.) Epoch AI's InnovationEval (2026-10-07; GPT-5.6 Sol, Claude Fable 5; secondary reports, primary not read): write-ups claimed 43-71% of the human reference gains vs 2-15% measured, and one model's gains came from picking the best of several runs. CAD tasks: silent failures carried mean confidence 0.93 (arXiv:2611.10063). Across Claude Sonnet 5, Opus 5, Fable 5 and GPT-5.6 variants, more than half of runs that did not cover all files gave a misleading account for every model (arXiv:2609.20812, Sep 2026).
+- **Self-reported confidence is a weak instrument.** Frontier models were overconfident on questions resolving after their cutoff: 27% error at more than 90% stated confidence (arXiv:2512.16030, Dec 2025; Claude Opus 4.5, GPT-5.2 and others). Across 15 frontier LLMs the most accurate model was not the best calibrated (ConfidenceBench, arXiv:2607.20526, Jul 2026). A Sep 2026 study of agent uncertainty (arXiv:2609.07395; page read in part, model names not seen) found that an agent's own confidence did not consistently beat a simple baseline, that step-level calibration does not compose into trajectory-level calibration when errors are coupled, and that a constant predictor at the base rate is perfectly calibrated yet useless: a signal needs both calibration and resolution (telling easy from hard cases). An estimator can look calibrated while discriminating at chance (arXiv:2610.07948, Oct 2026). A Jan 2026 study of tool-using agents (arXiv:2601.07264, apparently the ACL 2026 paper "The Confidence Dichotomy"; snippets only) reports that evidence-retrieval tools push agents towards severe overconfidence while verification tools such as a code interpreter ground them. The signal value of verbalized confidence depends on model and task: an Oct 2025 study (arXiv:2510.23458, DeepSeek-V3.1 and gpt-oss-120b on BrowseComp; just outside the 12-month window, snippet only) found it predictive of accuracy. So measure it on the model in use rather than assuming either way.
+- **Reviewers differ a lot.** Three frontier LLMs differed by about 50 percentage points in catching planted errors with the same prompt (arXiv:2611.17052 / NeurIPS 2026, Zubeldia et al., 357 injected errors in 30 papers); false-positive rates were below 10% for most systems but varied with prompt, model and scaffolding. Test a reviewer on clean material as well as flawed material.
+- **Prompts trade catches for false alarms.** SoundnessBench (arXiv:2605.30329, May 2026): under a standard prompt models passed 74% of weak research plans; an aggressive prompt caught 80% but rejected 64% of sound plans. The project's design reviewer uses a skeptical prompt, so its false-alarm rate must be measured (open, see `design-review.md`).
+- **Task type matters.** Current models extract well-defined fields at about 90% or better, but fall to single digits to about 15% on fields needing clinical judgment (arXiv:2608.19025, Aug 2026; PubMed 42279091).
+- Human forecasters called direct-replication outcomes with 73% accuracy (n=103; Gordon et al. 2021, PLOS ONE). About humans, not AI, so age matters less; a base rate helps but is far from decisive.
 
-## Roadmap
-- Phase 0: blueprint (this document)
-- Phase 1: choose a first domain and build its verifier in `evals/`
-- Phase 2: minimal loop (ideator, experimenter, critic) on one problem class
-- Phase 3: add search (tree/evolution) and the ranker
-- Phase 4: replication benchmark runs; then open-ended problems
+Dropped as outdated: the 2023 verbalized-confidence study (GPT-3/4 era), the May 2025 SPOT benchmark, a Feb 2026 model-comparison snippet on calibration, and the PNAS human-vs-AI reproduction-team experiment (ran Feb-Nov 2024 with GPT-4/4o; its finding that AI-led teams reproduced 37% vs 94% for humans says nothing about current models).
+
+## Is calibration important? (verdict, 2026-11-27)
+Short answer: the wording discipline behind calibration is important; building numeric calibration curves is premature.
+- Why it is not first priority: (1) the agent's own stated confidence is unreliable evidence (overconfident, no better than a simple baseline in the 2026 studies above), so it cannot be what we report; (2) calibrating tiers needs ground truth we do not have: with 15 numbers the reproduced share is 73% with a 95% Wilson interval of 48-89% and the discrepancy share 27% (11-52%), and telling a 5% error rate from a 25% rate between two tiers needs roughly 49 ground-truthed results per tier at 80% power (62 per tier for 10% vs 30%), so about 200 for four tiers; (3) the dominant observed failure is overclaiming, which claim ceilings and measured verifier miss rates fix directly and cheaply.
+- What matters more: the reader (a charity analyst, a researcher) needs "what was checked, how independently, what was not", not a probability. That is the status line.
+- Since then (zero-cost loop, 2026-12-02): the author-AI's 80% intervals covered 12 of 24 results (Wilson 95% interval 31-69%). So forecasts are kept only as a surprise log (`rules.md`), not as a reliability measure.
+- When to revisit: once about 200 results have ground truth (from planted defects, benchmark labels, and original-author replies), test whether tiers discriminate (does A err less than C?) and whether stated confidence adds anything beyond the tier. Judge discrimination as well as calibration.
+

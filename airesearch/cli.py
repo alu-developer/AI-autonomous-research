@@ -1,20 +1,21 @@
 """Command line: python -m airesearch <command>.
 
-Typical flow for one reproduction run:
-  new-run <id>   -> edit runs/<id>/spec.json (claims, published values, tolerances)
-  freeze <id>    -> lock the spec (no post-hoc changes)
+Typical flow for one run (full list of steps: docs/rules.md):
+  new-run <id>   -> edit runs/<id>/spec.json (claims: published value + tolerance, or hypothesis rule)
+  freeze <id>    -> lock the spec (no post-hoc changes); then the blind design review
   log <id> ...   -> record every attempt and failure
-  (agent writes runs/<id>/outputs/results.json = {claim_id: number})
-  verify <id>    -> independent verdict from raw results only
-  approve <id>   -> HUMAN review (reviewer name required)
-  report <id>    -> report, only after human acceptance
+  (agent writes runs/<id>/outputs/results.json = {claim_id: value})
+  verify <id>    -> independent verdict from raw results only; then the blind results audit
+  release <id>   -> list what still blocks a report (empty = releasable)
+  report <id>    -> report with status line; refuses while anything blocks it
+  approve <id>   -> optional: a named HUMAN reviewer's accept/reject (never run by a session)
 """
 import argparse
 import json
 import sys
 from pathlib import Path
 
-from . import budget, gate, runlog, select, spec, verify
+from . import budget, gate, runlog, spec, verify
 from .util import now_iso, write_json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,11 +81,12 @@ def cmd_budget(a, root):
     print(json.dumps(budget.status(root), indent=2))
 
 
-def cmd_rank(a, root):
-    path = Path(a.file) if a.file else root / "topics" / "candidates.json"
-    for i, s in enumerate(select.rank(path), 1):
-        flags = (" [" + ", ".join(s["flags"]) + "]") if s["flags"] else ""
-        print(f"{i}. {s['score']:.2f}  {s['title']}{flags}")
+def cmd_release(a, root):
+    problems = gate.release_problems(_run_dir(root, a.run_id))
+    if problems:
+        print("not releasable:\n- " + "\n- ".join(problems))
+        sys.exit(1)
+    print("releasable: run report")
 
 
 def cmd_check(a, root):
@@ -97,7 +99,7 @@ def cmd_check(a, root):
 def main(argv=None, root: Path = ROOT):
     p = argparse.ArgumentParser(prog="airesearch")
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("new-run", cmd_new_run), ("freeze", cmd_freeze), ("verify", cmd_verify), ("report", cmd_report), ("check", cmd_check)):
+    for name, fn in (("new-run", cmd_new_run), ("freeze", cmd_freeze), ("verify", cmd_verify), ("report", cmd_report), ("release", cmd_release), ("check", cmd_check)):
         sp = sub.add_parser(name)
         sp.add_argument("run_id")
         sp.set_defaults(fn=fn)
@@ -119,9 +121,6 @@ def main(argv=None, root: Path = ROOT):
     sp.set_defaults(fn=cmd_spend)
     sp = sub.add_parser("budget")
     sp.set_defaults(fn=cmd_budget)
-    sp = sub.add_parser("rank")
-    sp.add_argument("--file")
-    sp.set_defaults(fn=cmd_rank)
     a = p.parse_args(argv)
     a.fn(a, root)
 
