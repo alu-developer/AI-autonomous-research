@@ -1,0 +1,29 @@
+time 209.2322599887848
+AND acc<1: 0 / 12
+   gxi_abs     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   gxi_signed  mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   ig_abs      mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   ablate0     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   permute     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   signed raw rel 2.4226 irr 0.0112 | |mean grad| rel 6.817 | mean|b1| 0.845 | perm irr max 0.0
+MAJ acc<1: 0 / 12
+   gxi_abs     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   gxi_signed  mean 0.790 sd 0.256 min 0.238 frac==1 0.25
+   ig_abs      mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   ablate0     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   permute     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   signed raw rel 0.0005 irr 0.0003 | |mean grad| rel 7.395 | mean|b1| 0.003 | perm irr max 0.0
+XOR3 acc<1: 0 / 12
+   gxi_abs     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   gxi_signed  mean 0.813 sd 0.219 min 0.333 frac==1 0.33
+   ig_abs      mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   ablate0     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   permute     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   signed raw rel 0.0004 irr 0.0001 | |mean grad| rel 0.303 | mean|b1| 0.002 | perm irr max 0.0
+MIX acc<1: 0 / 12
+   gxi_abs     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   gxi_signed  mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   ig_abs      mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   ablate0     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   permute     mean 1.000 sd 0.000 min 1.000 frac==1 1.00
+   signed raw rel 0.4457 irr 0.0042 | |mean grad| rel 1.734 | mean|b1| 1.061 | perm irr max 0.0

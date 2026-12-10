@@ -15,6 +15,11 @@ Task from the author: loop over the ranked pool from `studies/open-questions-ai-
 
 Each folder has `spec.md` (frozen before running), `deviations.md` (every departure, including mistakes), `results.md`, raw `results/`.
 
+## Retroactive design review (2026-12-03)
+A blind design review (`design-review-test/`) of the three frozen specs, with 2 fresh reviewer instances per study, caught all known design flaws and found new defects that invalidate parts of Q1 and Q2 (grad_is was naive sampling in family D; gxi_signed is zero by symmetry on MAJ and XOR3). Errata are at the top of each `results.md`. Machine-produced, not human-reviewed.
+
+**Amendment 2 (2026-12-03):** Q1 and Q2 recomputed with these bugs fixed, Q3 re-analysed at the stated interval level (`*/amendment-2/results.md`, review log `amendment-2-review/`). Q1 reverses: gradient IS now clearly beats naive sampling in family D. Q2's verdicts follow from a symmetry proof plus the ceiling. Q3 unchanged. The table above describes the first runs.
+
 ## How strong was the AI? (four evidence sources)
 1. **Literature label** (from the meta-study): task type T6, small-scale ML experiments, level "near expert".
 2. **Forecasts scored afterwards** (`score_forecasts.py`, `forecast_scores.json`): my 80% interval forecasts covered the result in 12 of 24 cases (nominal 80%). Verdict-probability Brier score about 0.30, worse than the 0.25 of always saying 50%. Overconfident.

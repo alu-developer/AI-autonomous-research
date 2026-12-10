@@ -1,5 +1,11 @@
 # Q3 results (machine-computed from `results/q3.jsonl` by the frozen `analysis.py`; not human-reviewed)
 
+> **Erratum (2026-12-03, from the retroactive blind design review, `../design-review-test/results.md`; machine-produced, not human-reviewed).** The intervals are 95%, not 97.5%. The loss sums over the 6 features, not the mean squared error the spec names, so lambda = 0.01 acts like a 6x larger penalty on the mean scale. With perfectly co-active pairs, H1 and H2 measure pairs merging into one direction (reviewers confirmed this in pilots); H3a could not pass with 30 seeds. Numbers were not recomputed.
+>
+> **Amendment 2 (2026-12-03):** intervals recomputed at the stated 97.5% level from the same data: `amendment-2/results.md`. All verdicts unchanged.
+
+
+
 30 seeds per cell, none excluded. D = mean cosine of co-active pairs minus mean cosine of other pairs. Intervals: 97.5% bootstrap over seeds.
 
 | Condition | lambda 0 | lambda 0.01 |
