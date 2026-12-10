@@ -1,0 +1,81 @@
+{
+  "formula_cells_per_sheet": {
+    "Table 5.1 TDEL": 58,
+    "Table 5.3 RDELex": 116,
+    "Table 5.4 CDEL": 53
+  },
+  "growth_formulas": 162,
+  "c1_flags": [],
+  "c2_errors": [],
+  "c3_drift": [
+    "Table 5.1 TDEL!M5",
+    "Table 5.1 TDEL!N5",
+    "Table 5.1 TDEL!O5",
+    "Table 5.1 TDEL!S5"
+  ],
+  "c3_missing": 0,
+  "K1": false,
+  "c4_mismatches": [],
+  "planted": [
+    {
+      "class": "pattern",
+      "cell": "Table 5.1 TDEL!K25",
+      "caught": true
+    },
+    {
+      "class": "pattern",
+      "cell": "Table 5.4 CDEL!K29",
+      "caught": true
+    },
+    {
+      "class": "pattern",
+      "cell": "Table 5.3 RDELex!J6",
+      "caught": true
+    },
+    {
+      "class": "pattern",
+      "cell": "Table 5.1 TDEL!J12",
+      "caught": true
+    },
+    {
+      "class": "error",
+      "cell": "Table 5.1 TDEL!K16",
+      "caught": true
+    },
+    {
+      "class": "error",
+      "cell": "Table 5.4 CDEL!J27",
+      "caught": true
+    },
+    {
+      "class": "error",
+      "cell": "Table 5.3 RDELex!J16",
+      "caught": true
+    },
+    {
+      "class": "error",
+      "cell": "Table 5.4 CDEL!K12",
+      "caught": true
+    },
+    {
+      "class": "reference",
+      "cell": "Table 5.3 RDELex!J16",
+      "caught": true
+    },
+    {
+      "class": "reference",
+      "cell": "Table 5.1 TDEL!J12",
+      "caught": true
+    },
+    {
+      "class": "reference",
+      "cell": "Table 5.3 RDELex!J33",
+      "caught": true
+    },
+    {
+      "class": "reference",
+      "cell": "Table 5.4 CDEL!J19",
+      "caught": true
+    }
+  ]
+}
