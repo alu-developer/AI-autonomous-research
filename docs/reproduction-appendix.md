@@ -2,6 +2,8 @@
 
 Applies ONLY when a study reproduces published numbers (pilot 1, Unjournal, GiveWell-style audits). Written 2026-11-27; moved here from `blueprint.md` on 2026-12-10, because reproductions were deprioritised after the meta-study (2026-12-02) and keeping these steps as general rules implied checks that never ran. As of 2026-12-10, V1 blinding, the V2 assertion library, V4 and V5 have never been run; any reproduction report must say which levels it actually reached.
 
+What was actually used in the Unjournal audits is `audit-protocol-v2.md` with `airesearch/checks.py` (published values confirmed in the PDF text layer by script; edits to the authors' code flagged). Use that protocol first; the ladder below lists what it does not cover.
+
 The general steps in `rules.md` (freeze, design review, script verdict, results audit, status line) still apply on top.
 
 ## Verification ladder

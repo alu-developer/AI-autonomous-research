@@ -39,7 +39,8 @@ python -m pytest -q                            # tests
 - `runs/<id>/`: one folder per pipeline run (spec, lock, log, outputs, verdict, design-review.md, results-audit.md)
 - `agents/`: role prompts (`design-reviewer.md`, `results-auditor.md`); `evals/`: domain verifiers (e.g. the spreadsheet audit tool)
 - `studies/`: studies run with their own scripts; they follow the same steps in `docs/rules.md` (frozen spec by commit, design review, script verdict, results audit, status line)
-- `docs/`: `rules.md` (the rulebook), `author-notes.md` (author's words), `research-question-criteria.md`, `design-review.md`, `results-audit.md`, `outcome-log.md`, `reproduction-appendix.md`, `blueprint.md` (background and evidence), `framework-evaluation.md`, `framework-research.md`, `topic-candidates.md`, `sources.md`
+- `airesearch/checks.py`: mechanical checks for reproduction audits (protocol v2)
+- `docs/`: `rules.md` (the rulebook), `audit-protocol-v2.md` (reproductions), `author-notes.md` (author's words), `research-question-criteria.md`, `design-review.md`, `results-audit.md`, `outcome-log.md`, `reproduction-appendix.md`, `blueprint.md` (background and evidence), `framework-evaluation.md`, `framework-research.md`, `topic-candidates.md`, `sources.md`
 - `LOG.md`: decision log, newest first. `CLAUDE.md`: rules for Claude sessions
 
 ## Status
