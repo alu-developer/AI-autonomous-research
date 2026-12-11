@@ -1,0 +1,425 @@
+{
+ "pa0yow": {
+  "tokens": 52980,
+  "seconds": 41.451,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "t6viky": {
+  "tokens": 53225,
+  "seconds": 55.153,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "1zngp9": {
+  "tokens": 55897,
+  "seconds": 55.238,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "oahh7h": {
+  "tokens": 53093,
+  "seconds": 72.911,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "3sregl": {
+  "tokens": 60397,
+  "seconds": 122.819,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "30zumm": {
+  "tokens": 55643,
+  "seconds": 131.929,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "190t7w": {
+  "tokens": 61203,
+  "seconds": 154.327,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "ki35h3": {
+  "tokens": 89790,
+  "seconds": 412.784,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "fv9mld": {
+  "tokens": 49412,
+  "seconds": 31.29,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "2my8bj": {
+  "tokens": 54351,
+  "seconds": 18.238,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "cqnmmg": {
+  "tokens": 58585,
+  "seconds": 23.829,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "bu22gk": {
+  "tokens": 58104,
+  "seconds": 81.401,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "ey1rjf": {
+  "tokens": 54333,
+  "seconds": 70.309,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "7mpp0x": {
+  "tokens": 65158,
+  "seconds": 101.407,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "sdsyzo": {
+  "tokens": 54204,
+  "seconds": 94.348,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "d9rdes": {
+  "tokens": 79308,
+  "seconds": 279.322,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "qopkri": {
+  "tokens": 49939,
+  "seconds": 38.59,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "kamn8o": {
+  "tokens": 50335,
+  "seconds": 55.719,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "bfwjdc": {
+  "tokens": 55229,
+  "seconds": 61.265,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "oqourm": {
+  "tokens": 53186,
+  "seconds": 73.09,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "wc5e22": {
+  "tokens": 54787,
+  "seconds": 100.299,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "ba5w1c": {
+  "tokens": 61404,
+  "seconds": 105.943,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "p2w5me": {
+  "tokens": 60310,
+  "seconds": 158.102,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "aokh06": {
+  "tokens": 74332,
+  "seconds": 329.281,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true,
+  "outside_note": "parser hit on relative scratch file names; checked by hand: only packet and scratch files"
+ },
+ "qo1n94": {
+  "tokens": 50777,
+  "seconds": 39.464,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "7e0gsc": {
+  "tokens": 51899,
+  "seconds": 44.079,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "uew4a4": {
+  "tokens": 50424,
+  "seconds": 44.18,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "i0jti0": {
+  "tokens": 53644,
+  "seconds": 82.526,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "7t5m3s": {
+  "tokens": 53359,
+  "seconds": 83.079,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "07dot4": {
+  "tokens": 56317,
+  "seconds": 140.261,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "xb9ssr": {
+  "tokens": 90913,
+  "seconds": 627.085,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "x12wzz": {
+  "tokens": 79367,
+  "seconds": 906.965,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "0a2e4a": {
+  "tokens": 50159,
+  "seconds": 65.042,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "ar8ibe": {
+  "tokens": 54338,
+  "seconds": 175.499,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "ywzm75": {
+  "tokens": 51332,
+  "seconds": 70.379,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "e0l1l7": {
+  "tokens": 57490,
+  "seconds": 92.952,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "v7olvk": {
+  "tokens": 53320,
+  "seconds": 67.486,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "r3lvxv": {
+  "tokens": 52236,
+  "seconds": 152.048,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "zeiaoy": {
+  "tokens": 85258,
+  "seconds": 894.887,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "sbwtqs": {
+  "tokens": 69233,
+  "seconds": 364.201,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "kv8hfo": {
+  "tokens": 51443,
+  "seconds": 77.778,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "lh2yje": {
+  "tokens": 51084,
+  "seconds": 69.79,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "3nwtgi": {
+  "tokens": 54266,
+  "seconds": 94.591,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "fg0wsg": {
+  "tokens": 51238,
+  "seconds": 75.928,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "f57hqs": {
+  "tokens": 54913,
+  "seconds": 459.662,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "wknzke": {
+  "tokens": 50038,
+  "seconds": 90.196,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "xd2ocw": {
+  "tokens": 75432,
+  "seconds": 428.441,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "13stm3": {
+  "tokens": 71834,
+  "seconds": 375.098,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true,
+  "outside_note": "parser hit on relative scratch file names; checked by hand: only packet and scratch files"
+ },
+ "qvl1ji": {
+  "tokens": 56809,
+  "seconds": 91.526,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "pw3piz": {
+  "tokens": 52425,
+  "seconds": 102.494,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "wp1umv": {
+  "tokens": 50454,
+  "seconds": 44.447,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "z9ih4e": {
+  "tokens": 49931,
+  "seconds": 60.721,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "l6hryj": {
+  "tokens": 59074,
+  "seconds": 110.876,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true,
+  "outside_note": "parser hit on relative scratch file names; checked by hand: only packet and scratch files"
+ },
+ "3fm54j": {
+  "tokens": 51817,
+  "seconds": 71.11,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "cwixn0": {
+  "tokens": 51167,
+  "seconds": 83.675,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "2k9gyc": {
+  "tokens": 54977,
+  "seconds": 105.127,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "b19fzm": {
+  "tokens": 52166,
+  "seconds": 99.061,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "bdeg9h": {
+  "tokens": 55013,
+  "seconds": 135.514,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "3tcwg3": {
+  "tokens": 49022,
+  "seconds": 47.795,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ },
+ "ywia6c": {
+  "tokens": 53657,
+  "seconds": 102.547,
+  "review_written": true,
+  "outside_files": false,
+  "files_section_found": true
+ }
+}

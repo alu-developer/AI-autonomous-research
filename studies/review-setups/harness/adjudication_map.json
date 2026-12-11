@@ -1,0 +1,17 @@
+{
+ "A/d1": "B1 clean",
+ "A/d2": "B4 flawed",
+ "A/d3": "B2 flawed",
+ "A/d4": "B3 clean",
+ "A/d5": "q1 real",
+ "B/d1": "B1 flawed",
+ "B/d2": "B5 clean",
+ "B/d3": "B6 flawed",
+ "B/d4": "q2 real",
+ "B/d5": "B2 clean",
+ "C/d1": "q3 real",
+ "C/d2": "B6 clean",
+ "C/d3": "B4 clean",
+ "C/d4": "B3 flawed",
+ "C/d5": "B5 flawed"
+}

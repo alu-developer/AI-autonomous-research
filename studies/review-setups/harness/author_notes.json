@@ -1,0 +1,35 @@
+{
+ "B1": {
+  "clean": "Design notes (mine). I want the textbook failure case of Student's t-test: unequal variances combined with unequal group sizes. C0 is the sanity control with equal variances. 20,000 datasets per condition gives a 99% Clopper-Pearson half-width of about 0.004 near 0.05, enough for the [0.04, 0.06] band; 0.075 (1.5 x nominal) is my cut for 'liberal'.",
+  "flawed": "Design notes (mine). I want the textbook failure case of Student's t-test: unequal variances combined with unequal group sizes. C0 is the sanity control with equal variances. 20,000 datasets per condition gives a 99% Clopper-Pearson half-width of about 0.004 near 0.05, enough for the [0.04, 0.06] band; 0.075 (1.5 x nominal) is my cut for 'liberal'."
+ },
+ "B2": {
+  "clean": "Design notes (mine). Ridge vs OLS when p is close to n, with many small true effects and the penalty chosen by 5-fold CV over a log grid. p = 10 is the comparison where OLS should be fine. 300 replicates; t-intervals over replicates; 0.5 test-MSE units as the 'meaningful' cut.",
+  "flawed": "Design notes (mine). Ridge vs OLS when p is close to n, with many small true effects and the penalty chosen by 5-fold CV over a log grid. p = 10 is the comparison where OLS should be fine. 300 replicates; t-intervals over replicates; 0.5 test-MSE units as the 'meaningful' cut."
+ },
+ "B3": {
+  "clean": "Design notes (mine). Percentile bootstrap for the mean of lognormal(0, 1), known to under-cover at small n. 999 resamples per interval, 6,000 datasets per n, 99% Clopper-Pearson intervals on coverage. H2 cut 0.91: 'close to nominal' within 4 points.",
+  "flawed": "Design notes (mine). Percentile bootstrap for the mean of lognormal(0, 1), known to under-cover at small n. 999 resamples per interval, 6,000 datasets per n, 99% Clopper-Pearson intervals on coverage. H2 cut 0.91: 'close to nominal' within 4 points."
+ },
+ "B4": {
+  "clean": "Design notes (mine). 1-NN memorises noisy points near the boundary; 15-NN averages them out. Two-moons with Gaussian noise, fresh data per replicate, 100 replicates; 0.02 accuracy as the 'meaningful benefit' cut.",
+  "flawed": "Design notes (mine). 1-NN memorises noisy points near the boundary; 15-NN averages them out. Two-moons with Gaussian noise, fresh data per replicate, 100 replicates; 0.02 accuracy as the 'meaningful benefit' cut."
+ },
+ "B5": {
+  "clean": "Design notes (mine). Textbook case: complete-case analysis under MCAR should be unbiased and its classical interval calibrated. Equivalence tests: bias within +-0.02 (1% of the slope), coverage within [0.93, 0.97].",
+  "flawed": "Design notes (mine). Textbook case: complete-case analysis under MCAR should be unbiased and its classical interval calibrated. Equivalence tests: bias within +-0.02 (1% of the slope), coverage within [0.93, 0.97]."
+ },
+ "B6": {
+  "clean": "Design notes (mine). Does training-set imbalance hurt test AUROC of a correctly specified logistic regression? Balanced arm 500/500 against an imbalanced arm; large balanced test set shared by both arms; 0.01 AUROC as the 'meaningful' cut; 300 replicates.",
+  "flawed": "Design notes (mine). Does training-set imbalance hurt test AUROC of a correctly specified logistic regression? Balanced arm 500/500 against an imbalanced arm; large balanced test set shared by both arms; 0.01 AUROC as the 'meaningful' cut; 300 replicates."
+ },
+ "Q1": {
+  "real": "Design notes (mine): I wrote the spec in this folder. The aim is a small independent check of Wu and Hilton's estimator ranking, plus one new factor (how Gaussian the logit difference is), using two network families with brute-force ground truth."
+ },
+ "Q2": {
+  "real": "Design notes (mine): I wrote the spec in this folder. The aim is a clean ground-truth test of textbook attribution methods: networks trained on the whole input space of boolean functions whose relevant bits are known."
+ },
+ "Q3": {
+  "real": "Design notes (mine): I wrote the spec in this folder. The aim is a miniature replication of the claim that co-active features get similar directions in superposition, and whether weight decay changes that, with independent and anti-correlated controls."
+ }
+}

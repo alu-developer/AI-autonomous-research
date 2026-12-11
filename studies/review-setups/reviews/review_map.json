@@ -1,0 +1,422 @@
+{
+ "cwixn0": {
+  "arm": "SELF",
+  "packet": "boas",
+  "tokens": 51167,
+  "seconds": 83.675,
+  "outside_files": false
+ },
+ "kv8hfo": {
+  "arm": "FRESH-A",
+  "packet": "boas",
+  "tokens": 51443,
+  "seconds": 77.778,
+  "outside_files": false
+ },
+ "2my8bj": {
+  "arm": "FRESH-B",
+  "packet": "boas",
+  "tokens": 54351,
+  "seconds": 18.238,
+  "outside_files": false
+ },
+ "v7olvk": {
+  "arm": "OTHER",
+  "packet": "boas",
+  "tokens": 53320,
+  "seconds": 67.486,
+  "outside_files": false
+ },
+ "d9rdes": {
+  "arm": "SELF",
+  "packet": "dnfd",
+  "tokens": 79308,
+  "seconds": 279.322,
+  "outside_files": false
+ },
+ "x12wzz": {
+  "arm": "FRESH-A",
+  "packet": "dnfd",
+  "tokens": 79367,
+  "seconds": 906.965,
+  "outside_files": false
+ },
+ "13stm3": {
+  "arm": "FRESH-B",
+  "packet": "dnfd",
+  "tokens": 71834,
+  "seconds": 375.098,
+  "outside_files": false
+ },
+ "p2w5me": {
+  "arm": "OTHER",
+  "packet": "dnfd",
+  "tokens": 60310,
+  "seconds": 158.102,
+  "outside_files": false
+ },
+ "pw3piz": {
+  "arm": "SELF",
+  "packet": "ebfj",
+  "tokens": 52425,
+  "seconds": 102.494,
+  "outside_files": false
+ },
+ "ey1rjf": {
+  "arm": "FRESH-A",
+  "packet": "ebfj",
+  "tokens": 54333,
+  "seconds": 70.309,
+  "outside_files": false
+ },
+ "7t5m3s": {
+  "arm": "FRESH-B",
+  "packet": "ebfj",
+  "tokens": 53359,
+  "seconds": 83.079,
+  "outside_files": false
+ },
+ "3tcwg3": {
+  "arm": "OTHER",
+  "packet": "ebfj",
+  "tokens": 49022,
+  "seconds": 47.795,
+  "outside_files": false
+ },
+ "i0jti0": {
+  "arm": "SELF",
+  "packet": "eumb",
+  "tokens": 53644,
+  "seconds": 82.526,
+  "outside_files": false
+ },
+ "z9ih4e": {
+  "arm": "FRESH-A",
+  "packet": "eumb",
+  "tokens": 49931,
+  "seconds": 60.721,
+  "outside_files": false
+ },
+ "0a2e4a": {
+  "arm": "FRESH-B",
+  "packet": "eumb",
+  "tokens": 50159,
+  "seconds": 65.042,
+  "outside_files": false
+ },
+ "fv9mld": {
+  "arm": "OTHER",
+  "packet": "eumb",
+  "tokens": 49412,
+  "seconds": 31.29,
+  "outside_files": false
+ },
+ "ywzm75": {
+  "arm": "SELF",
+  "packet": "ijcr",
+  "tokens": 51332,
+  "seconds": 70.379,
+  "outside_files": false
+ },
+ "bfwjdc": {
+  "arm": "FRESH-A",
+  "packet": "ijcr",
+  "tokens": 55229,
+  "seconds": 61.265,
+  "outside_files": false
+ },
+ "fg0wsg": {
+  "arm": "FRESH-B",
+  "packet": "ijcr",
+  "tokens": 51238,
+  "seconds": 75.928,
+  "outside_files": false
+ },
+ "pa0yow": {
+  "arm": "OTHER",
+  "packet": "ijcr",
+  "tokens": 52980,
+  "seconds": 41.451,
+  "outside_files": false
+ },
+ "30zumm": {
+  "arm": "SELF",
+  "packet": "iroq",
+  "tokens": 55643,
+  "seconds": 131.929,
+  "outside_files": false
+ },
+ "f57hqs": {
+  "arm": "FRESH-A",
+  "packet": "iroq",
+  "tokens": 54913,
+  "seconds": 459.662,
+  "outside_files": false
+ },
+ "b19fzm": {
+  "arm": "FRESH-B",
+  "packet": "iroq",
+  "tokens": 52166,
+  "seconds": 99.061,
+  "outside_files": false
+ },
+ "kamn8o": {
+  "arm": "OTHER",
+  "packet": "iroq",
+  "tokens": 50335,
+  "seconds": 55.719,
+  "outside_files": false
+ },
+ "zeiaoy": {
+  "arm": "SELF",
+  "packet": "kinc",
+  "tokens": 85258,
+  "seconds": 894.887,
+  "outside_files": false
+ },
+ "ki35h3": {
+  "arm": "FRESH-A",
+  "packet": "kinc",
+  "tokens": 89790,
+  "seconds": 412.784,
+  "outside_files": false
+ },
+ "xb9ssr": {
+  "arm": "FRESH-B",
+  "packet": "kinc",
+  "tokens": 90913,
+  "seconds": 627.085,
+  "outside_files": false
+ },
+ "xd2ocw": {
+  "arm": "OTHER",
+  "packet": "kinc",
+  "tokens": 75432,
+  "seconds": 428.441,
+  "outside_files": false
+ },
+ "2k9gyc": {
+  "arm": "SELF",
+  "packet": "lecu",
+  "tokens": 54977,
+  "seconds": 105.127,
+  "outside_files": false
+ },
+ "l6hryj": {
+  "arm": "FRESH-A",
+  "packet": "lecu",
+  "tokens": 59074,
+  "seconds": 110.876,
+  "outside_files": false
+ },
+ "e0l1l7": {
+  "arm": "FRESH-B",
+  "packet": "lecu",
+  "tokens": 57490,
+  "seconds": 92.952,
+  "outside_files": false
+ },
+ "t6viky": {
+  "arm": "OTHER",
+  "packet": "lecu",
+  "tokens": 53225,
+  "seconds": 55.153,
+  "outside_files": false
+ },
+ "oqourm": {
+  "arm": "SELF",
+  "packet": "myqo",
+  "tokens": 53186,
+  "seconds": 73.09,
+  "outside_files": false
+ },
+ "qvl1ji": {
+  "arm": "FRESH-A",
+  "packet": "myqo",
+  "tokens": 56809,
+  "seconds": 91.526,
+  "outside_files": false
+ },
+ "oahh7h": {
+  "arm": "FRESH-B",
+  "packet": "myqo",
+  "tokens": 53093,
+  "seconds": 72.911,
+  "outside_files": false
+ },
+ "qo1n94": {
+  "arm": "OTHER",
+  "packet": "myqo",
+  "tokens": 50777,
+  "seconds": 39.464,
+  "outside_files": false
+ },
+ "sdsyzo": {
+  "arm": "SELF",
+  "packet": "njfr",
+  "tokens": 54204,
+  "seconds": 94.348,
+  "outside_files": false
+ },
+ "wknzke": {
+  "arm": "FRESH-A",
+  "packet": "njfr",
+  "tokens": 50038,
+  "seconds": 90.196,
+  "outside_files": false
+ },
+ "bdeg9h": {
+  "arm": "FRESH-B",
+  "packet": "njfr",
+  "tokens": 55013,
+  "seconds": 135.514,
+  "outside_files": false
+ },
+ "qopkri": {
+  "arm": "OTHER",
+  "packet": "njfr",
+  "tokens": 49939,
+  "seconds": 38.59,
+  "outside_files": false
+ },
+ "wc5e22": {
+  "arm": "SELF",
+  "packet": "ofjj",
+  "tokens": 54787,
+  "seconds": 100.299,
+  "outside_files": false
+ },
+ "r3lvxv": {
+  "arm": "FRESH-A",
+  "packet": "ofjj",
+  "tokens": 52236,
+  "seconds": 152.048,
+  "outside_files": false
+ },
+ "ywia6c": {
+  "arm": "FRESH-B",
+  "packet": "ofjj",
+  "tokens": 53657,
+  "seconds": 102.547,
+  "outside_files": false
+ },
+ "uew4a4": {
+  "arm": "OTHER",
+  "packet": "ofjj",
+  "tokens": 50424,
+  "seconds": 44.18,
+  "outside_files": false
+ },
+ "bu22gk": {
+  "arm": "SELF",
+  "packet": "rnow",
+  "tokens": 58104,
+  "seconds": 81.401,
+  "outside_files": false
+ },
+ "ba5w1c": {
+  "arm": "FRESH-A",
+  "packet": "rnow",
+  "tokens": 61404,
+  "seconds": 105.943,
+  "outside_files": false
+ },
+ "3nwtgi": {
+  "arm": "FRESH-B",
+  "packet": "rnow",
+  "tokens": 54266,
+  "seconds": 94.591,
+  "outside_files": false
+ },
+ "7e0gsc": {
+  "arm": "OTHER",
+  "packet": "rnow",
+  "tokens": 51899,
+  "seconds": 44.079,
+  "outside_files": false
+ },
+ "sbwtqs": {
+  "arm": "SELF",
+  "packet": "xjyc",
+  "tokens": 69233,
+  "seconds": 364.201,
+  "outside_files": false
+ },
+ "aokh06": {
+  "arm": "FRESH-A",
+  "packet": "xjyc",
+  "tokens": 74332,
+  "seconds": 329.281,
+  "outside_files": false
+ },
+ "7mpp0x": {
+  "arm": "FRESH-B",
+  "packet": "xjyc",
+  "tokens": 65158,
+  "seconds": 101.407,
+  "outside_files": false
+ },
+ "190t7w": {
+  "arm": "OTHER",
+  "packet": "xjyc",
+  "tokens": 61203,
+  "seconds": 154.327,
+  "outside_files": false
+ },
+ "07dot4": {
+  "arm": "SELF",
+  "packet": "xvex",
+  "tokens": 56317,
+  "seconds": 140.261,
+  "outside_files": false
+ },
+ "3sregl": {
+  "arm": "FRESH-A",
+  "packet": "xvex",
+  "tokens": 60397,
+  "seconds": 122.819,
+  "outside_files": false
+ },
+ "ar8ibe": {
+  "arm": "FRESH-B",
+  "packet": "xvex",
+  "tokens": 54338,
+  "seconds": 175.499,
+  "outside_files": false
+ },
+ "wp1umv": {
+  "arm": "OTHER",
+  "packet": "xvex",
+  "tokens": 50454,
+  "seconds": 44.447,
+  "outside_files": false
+ },
+ "lh2yje": {
+  "arm": "SELF",
+  "packet": "zsii",
+  "tokens": 51084,
+  "seconds": 69.79,
+  "outside_files": false
+ },
+ "cqnmmg": {
+  "arm": "FRESH-A",
+  "packet": "zsii",
+  "tokens": 58585,
+  "seconds": 23.829,
+  "outside_files": false
+ },
+ "3fm54j": {
+  "arm": "FRESH-B",
+  "packet": "zsii",
+  "tokens": 51817,
+  "seconds": 71.11,
+  "outside_files": false
+ },
+ "1zngp9": {
+  "arm": "OTHER",
+  "packet": "zsii",
+  "tokens": 55897,
+  "seconds": 55.238,
+  "outside_files": false
+ }
+}

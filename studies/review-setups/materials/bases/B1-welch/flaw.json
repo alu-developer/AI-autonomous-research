@@ -1,0 +1,28 @@
+{
+ "flaws": [
+  {
+   "id": "B1a",
+   "type": "F2 false premise (checklist item 3)",
+   "replacements": [
+    [
+     "- Condition C1 (unequal): n = (10, 40), sd = (3, 1).",
+     "- Condition C1 (unequal): n = (10, 40), sd = (1, 3)."
+    ],
+    [
+     "CONDITIONS = {\"C0\": (1.0, 1.0), \"C1\": (3.0, 1.0)}",
+     "CONDITIONS = {\"C0\": (1.0, 1.0), \"C1\": (1.0, 3.0)}"
+    ]
+   ]
+  },
+  {
+   "id": "B1b",
+   "type": "N1 wrong test computed (Welch arm runs Student's test)",
+   "replacements": [
+    [
+     "pw = stats.ttest_ind(a, b, axis=1, equal_var=False).pvalue",
+     "pw = stats.ttest_ind(a, b, axis=1, equal_var=True).pvalue"
+    ]
+   ]
+  }
+ ]
+}

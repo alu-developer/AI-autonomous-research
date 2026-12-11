@@ -1,0 +1,7 @@
+p 50 tau 0.150 OLS-ridgeCV 4.960 [4.550,5.371] OLS-null 4.541 [4.132,4.950] CVregret 0.095 [0.070,0.121] OLS mse 6.682 frac>0.5 0.997 lam@max 0.02 sd 3.15
+p 10 tau 0.150 OLS-ridgeCV 0.072 [0.061,0.082] OLS-null -0.039 [-0.058,-0.021] CVregret 0.019 [0.014,0.023] OLS mse 1.192 frac>0.5 0.000 lam@max 0.08 sd 0.08
+p 50 tau 0.000 OLS-ridgeCV 5.256 [4.877,5.636] OLS-null 5.285 [4.906,5.664] CVregret 0.029 [0.013,0.045] OLS mse 6.286 frac>0.5 1.000 lam@max 0.54 sd 2.91
+p 10 tau 0.335 OLS-ridgeCV 0.024 [0.013,0.034] OLS-null -0.993 [-1.064,-0.922] CVregret 0.013 [0.007,0.018] OLS mse 1.209 frac>0.5 0.000 lam@max 0.00 sd 0.08
+H2 diff 4.889 lower 4.480
+null predictor H2 lower 4.173
+theory OLS mse p50 6.555555555555555 p10 1.2040816326530612

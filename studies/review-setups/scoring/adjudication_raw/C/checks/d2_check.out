@@ -1,0 +1,10 @@
+bayes 0.7000013599555117
+BAL 0.697 shortfall 0.003 sd 0.0022 intercept -0.277
+IMB 0.6924 shortfall 0.0076 sd 0.0056 intercept -2.499
+B100 0.6853 shortfall 0.0147 sd 0.011 intercept -0.285
+B180 0.6916 shortfall 0.0084 sd 0.0061 intercept -0.281
+I50 0.6862 shortfall 0.0138 sd 0.0106 intercept -3.272
+nonconverged 0
+pop drop 0.004554621296663283 0.006009492737119037
+emp drop 300 reps 0.004951779733333325 0.004150888682858501 0.00575267078380815
+resampled verdicts {'s': 0, 'n': 3000, 'i': 0}

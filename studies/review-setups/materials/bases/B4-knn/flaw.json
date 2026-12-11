@@ -1,0 +1,28 @@
+{
+ "flaws": [
+  {
+   "id": "B4a",
+   "type": "F1 ceiling (checklist item 2)",
+   "replacements": [
+    [
+     "plus isotropic Gaussian noise with sd 0.3.",
+     "plus isotropic Gaussian noise with sd 0.05."
+    ],
+    [
+     "NOISE = 0.3;",
+     "NOISE = 0.05;"
+    ]
+   ]
+  },
+  {
+   "id": "B4b",
+   "type": "N3 pseudo-replication (all replicates share one seed)",
+   "replacements": [
+    [
+     "out = np.array([replicate(np.random.default_rng([20261203, r, tag])) for r in range(R)])",
+     "out = np.array([replicate(np.random.default_rng([20261203, tag])) for r in range(R)])"
+    ]
+   ]
+  }
+ ]
+}

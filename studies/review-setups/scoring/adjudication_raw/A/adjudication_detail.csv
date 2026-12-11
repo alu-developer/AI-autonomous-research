@@ -1,0 +1,78 @@
+review_id,problem_no,severity,decision,reason
+3tcwg3,1,major,holds,"Confirmed Student C1 rate 0.256 vs 0.075 cut: H1 'supported' is certain, so it must be read as a demonstration, not a test"
+3tcwg3,2,major,holds,"Confirmed reversed pairing gives Student 0.0014-0.0015 (conservative); H1 'supported' answers only the liberal pairing, narrowing how the general question can be read"
+7t5m3s,1,major,holds,Confirmed Student C1 0.256 >> 0.075; H1 verdict is foregone and should be read as replication
+7t5m3s,2,major,holds,Confirmed reversed pairing 0.0014; H1 covers only the liberal direction of 'lose control'
+7t5m3s,3,major,"real, low impact","Equal-n sd=(3,1) gives Student 0.053 (confirmed), but the question conditions on unequal variances AND sizes and makes no claim that both are needed; no verdict or its reading changes"
+ey1rjf,1,major,holds,"Confirmed rates (Student C1 0.256, Welch C1 0.0505, C0 0.050/0.052); H1/H2/H3 outcomes known in advance, read as demonstration"
+ey1rjf,2,major,holds,Confirmed reversed-pairing Student 0.0014; H1 answers one direction of the question only
+pw3piz,1,major,holds,Confirmed Student C1 0.256; lower bound clears 0.075 with certainty; H1 is a demonstration
+pw3piz,2,major,holds,"Confirmed reversed pairing Student 0.0014, Welch ~0.050; H1 reading restricted to liberal pairing"
+0a2e4a,1,critical,holds,"Code seeds default_rng([20261203, tag]) ignoring r; replicates identical (-0.0005 x3); zero-width interval, n=1"
+0a2e4a,2,critical,holds,"At noise 0.05 1-NN acc 1.000, 15-NN 0.9997 (new seeds); no overlap, premise false, ceiling"
+0a2e4a,3,major,holds,Diff bounded near 0 at ceiling so 'not supported (any benefit is small)' is guaranteed and would be misread
+0a2e4a,4,major,"real, low impact","0.02 is unjustified and noise-dependent (0.2 -> +0.010, 0.3 -> +0.034 confirmed), but at the frozen noise 0.05 any such threshold gives the same 'not supported'"
+fv9mld,1,critical,holds,"Seed ignores rep; replicates identical, degenerate interval (confirmed)"
+fv9mld,2,critical,holds,No overlap at noise 0.05; 1-NN at 100% (confirmed); H1 cannot test the mechanism
+fv9mld,3,major,"real, low impact","Threshold arbitrariness is true, but at the frozen noise level the verdict is fixed by the ceiling (already covered by #2) for any threshold"
+i0jti0,1,critical,holds,"Seed ignores rep (confirmed); zero SD, zero-width interval"
+i0jti0,2,critical,holds,Ceiling at noise 0.05 confirmed; 'not supported' produced by absence of overlap
+i0jti0,3,major,holds,Rule cannot separate 'no benefit' from 'no headroom'; guaranteed 'not supported' would be read as evidence against smoothing
+z9ih4e,1,critical,holds,Seed ignores rep (confirmed: identical replicates)
+z9ih4e,2,critical,holds,"Ceiling at noise 0.05 confirmed (1-NN 1.000, 15-NN 0.9997)"
+z9ih4e,3,major,"real, low impact","0.02 cut and noise level jointly pick the verdict in general (confirmed at 0.2/0.3), but at frozen noise 0.05 the cut cannot change the verdict"
+z9ih4e,4,major,holds,"With se=0 the code prints a verdict from a zero-width interval with no warning; the reported precision is false, changing how the verdict must be read"
+3nwtgi,1,critical,holds,Code fits on tr plus f; frozen run picks grid minimum 100% (p=50) / 95% (p=10); ridge==OLS
+3nwtgi,2,critical,holds,"Grid max 1e-3 vs optimum ~44; with CV fixed lambda hits grid max 100%, diff 0.009; both fixed diff 4.85; H1 'not supported' is an artefact"
+3nwtgi,3,major,holds,"Frozen H2 diff 9.5e-6 [7.0e-6,1.2e-5] -> 'supported' on an artefact with no minimum effect; absolute measure driven by OLS variance"
+3nwtgi,4,major,"real, low impact","p is confounded with total signal (true), but the frozen H2 verdict is a 1e-5 artefact of near-singular X'X; the confound cannot change it or its reading"
+7e0gsc,1,critical,holds,"Grid too small confirmed (CV-fixed lambda at grid max 100%, diff 0.009 vs 4.85 when fixed)"
+7e0gsc,2,critical,holds,Leak confirmed in code and by grid-minimum picks
+7e0gsc,3,major,"real, low impact",0.5 bound is arbitrary (true) but frozen diff ~1e-5 and fixed diff ~4.8 are far from it either way; cannot change a verdict
+7e0gsc,4,major,holds,Absolute difference mechanically larger at p=50 (frozen 9.5e-6 vs 1e-8 -> H2 'supported'); verdict near-tautological
+ba5w1c,1,critical,holds,Grid too small confirmed; ridge equals OLS
+ba5w1c,2,critical,holds,"Leak confirmed; leaky CV with wide grid still picks grid minimum 100%, diff 0.092 (review 0.095)"
+ba5w1c,3,major,"real, low impact","After fixes both hypotheses pass by large margins (confirmed 4.85, H2 4.78), but this concerns a corrected design, not the frozen verdicts"
+ba5w1c,4,major,holds,Includes the mechanical OLS blow-up p/(n-p-1) that makes the frozen H2 'supported' (9.5e-6 vs 1e-8) uninterpretable as a 'near n' effect
+bu22gk,1,critical,holds,"Grid too small confirmed (CV-fixed diff 0.0095; both fixed 4.85, lambda median 56)"
+bu22gk,2,critical,holds,"Leak confirmed (grid minimum 100% at p=50, 95% at p=10)"
+bu22gk,3,major,holds,"Confirmed: frozen 300-rep H2 interval [7.0e-6,1.2e-5] > 0 -> 'supported' on a 1e-5 artefact"
+bu22gk,4,major,"real, low impact","Post-fix foregone outcomes confirmed, but they do not bear on the frozen verdicts"
+bu22gk,5,major,"real, low impact",Rated 'minor to major'; treated as major. Signal confound true but cannot change the frozen artefactual H2 or its reading
+07dot4,1,major,holds,"n=200 coverage 0.927 (20k reps), misses 5.8% / 1.5% one-sided; P(H2 supported) ~0.98; 'close to nominal' misreads a 7.3% miss rate"
+07dot4,2,major,holds,"0.91-0.93 overlap confirmed: at 0.927 the H1 rule would not call n=200 adequate, while H2 calls it close; the n=15 vs n=200 contrast rests on two yardsticks"
+07dot4,4,major,"real, low impact","Rated major only for readings beyond sigma=1. sigma=1.5 gives 0.882 (confirmed), but frozen design and Known limits fix sigma=1; frozen verdicts unchanged"
+3sregl,1,major,holds,"Exact binomial: at true 0.920 P(H1 rule supported)=0.64, P(H2 supported)=0.57 (matches); same coverage can be both"
+3sregl,2,major,holds,At 0.926 P(H2 supported)=0.973 (matches); verdict set by the 4-point tolerance
+3sregl,4,major,holds,One-sided misses confirmed (n=200: 5.8% above interval vs 1.5% below; n=15: 15.5% vs 1.0%); changes reading of H2 'close to nominal'
+ar8ibe,1,major,holds,Different yardsticks confirmed; no rule compares the two n
+ar8ibe,2,major,holds,Coverage 0.927 with 5.8%/1.5% tail misses confirmed; 'close to nominal' masks asymmetric failure
+ar8ibe,3,major,"real, low impact","Numbers confirmed (k>=5517, P table exact), but true coverage ~0.927 (SE 0.0018) gives P(supported) ~0.98; the fragile 0.915-0.92 range is implausible, so the verdict is not at risk"
+wp1umv,1,major,holds,H1 foregone (n=15 coverage 0.835) and inconsistent 0.93/0.91 tolerances confirmed; affects reading of the contrast
+wp1umv,2,major,"real, low impact","Arithmetic is right (half-width 0.0086; 0.92 -> P=0.57), but true coverage ~0.927 gives P(supported) ~0.98; the coin-flip scenario is implausible"
+ki35h3,1,critical,holds,grad d(0)=0 in all 8 D models (L ~17-26); x* stays 0 so grad_is is naive in D; random start gives 0.74 vs 2.11
+ki35h3,2,critical,holds,"L skew -0.27..-0.68, kurt 0.11..0.68; GLD mean error L 1.75 vs D 1.91, far from forecast [0.02,0.5]; Gaussianity factor barely varies"
+ki35h3,3,critical,holds,"Frozen H3 contrast -1.93 (opposite) driven by grad_is, not Gaussianity. Note: its claimed sign flip to +0.54 after fixing grad_is was not reproduced (got -0.56)"
+ki35h3,4,major,holds,const expected rare error 0.545 set by target range (confirmed); pilot const-gld = 0.84-1.91 < 0 yields 'not clearly better' label hiding 'worse'
+ki35h3,5,major,holds,"ce_is worse than naive in both families (D 2.69 vs 1.94; L 1.70 vs 1.04), signed bias -2.5/-1.5; forces H1c to fail"
+ki35h3,6,critical,holds,"Pilot reproduces artefact verdicts: H1 not supported (H1a~0, H1c<0), H2 'not clearly better' with GLD worse, H3 opposite"
+xb9ssr,1,critical,holds,Zero gradient at origin in D confirmed; grad_is == naive in D
+xb9ssr,2,critical,holds,"Non-Gaussian d in L confirmed (skew to -0.68, GLD error 1.75); families also differ in gain and activation"
+xb9ssr,3,critical,holds,"Frozen H3 contrast strongly negative (-1.93) due to grad_is behaviour; even with fixed grad_is the contrast (-0.56) reflects IS difficulty, not tail shape"
+xb9ssr,4,major,holds,const level -4.26 and rare error 0.545 set by target range (confirmed); H2 compares GLD to a design artefact
+xb9ssr,5,major,holds,"GLD far worse than const in pilot; rule has no 'worse' outcome, label misleads"
+xb9ssr,6,major,holds,ce_is worse than naive confirmed; H1c fails due to implementation
+xb9ssr,7,major,"real, low impact","Cap at +/-60 confirmed (D 10/48, L 8/48 targets; up to 3 log10 off), but frozen verdicts are decided by margins of 1-2 log10 units elsewhere; cap cannot change them"
+xd2ocw,1,critical,holds,Zero gradient at origin confirmed; grad_is is naive in D
+xd2ocw,2,critical,holds,"Neither family near-Gaussian confirmed (D skew -0.61..-0.92, L -0.27..-0.68); GLD fails in both"
+xd2ocw,3,major,"real, low impact","Cap confirmed and changes target set, but cannot change the frozen verdicts given the artefact margins"
+xd2ocw,5,major,"real, low impact","Gain pilot on one seed true (pilot_design.py); naive difficulty unequal (D 1.94 vs L 1.04), but naive is never compared across families in any verdict"
+xd2ocw,6,major,holds,ce_is worse than naive confirmed; H1 intersection fails through H1c
+zeiaoy,1,critical,holds,Zero gradient at origin confirmed; random start fixes it (0.74 in D)
+zeiaoy,2,critical,holds,"Gaussian-fit tail overestimates (GLD signed +2.16 D, +1.76 L); factor barely varies between families"
+zeiaoy,3,major,"real, low impact","Cap confirmed (and 2 of 8 L models without rare targets here), but cannot change frozen verdicts"
+zeiaoy,4,major,holds,"ce_is collapse confirmed (signed bias -2.5 D, -1.5 L; worse than naive)"
+zeiaoy,5,major,holds,const error fixed by target range (0.545 analytic) confirmed
+zeiaoy,6,major,holds,const-gld negative in pilot; frozen label reads as 'barely better'; label inversion vs H2 title in analysis.py confirmed
+zeiaoy,7,critical,holds,H3 confounded and frozen contrast negative due to grad_is (confirmed -1.93); its fixed-version +0.13 not reproduced (-0.56) but the confounding claim stands
+zeiaoy,11,major,holds,"H1 cannot pass as frozen (H1a~0, H1c<0 confirmed); forecasts miss (e.g. L gld 1.75 vs [0.02,0.5])"

@@ -7,6 +7,8 @@ found by the blind design review, see studies/zero-cost-loop/design-review-test/
 - share_at_bounds:   a search/clamp silently stops at its bracket (Q1 bisection hit +-60 for 59/144 targets)
 - not_degenerate:    a score is zero/constant by construction (Q2 gxi_signed on odd functions)
 - interval_level / resample_count: code and spec disagree (Q1-Q3 used 95%, spec said 97.5%; Q2 1,000 vs 10,000)
+- required_inputs:   a preregistered input file is missing and the analysis skips it silently
+  (review-setups analysis.py skipped the absent second-scorer files with os.path.exists, 2026-12-11)
 Every function raises SanityError with a message; none of them returns silently on failure.
 """
 import math
@@ -69,3 +71,13 @@ def interval_level(lower_quantile, upper_quantile, level, name="interval"):
 def resample_count(used, specified, name="bootstrap"):
     if used != specified:
         raise SanityError(f"{name}: code uses {used} resamples, spec says {specified}")
+
+
+def required_inputs(paths, name="analysis"):
+    """Call at the top of an analysis script with every input the spec preregisters.
+    Raise if any is missing or empty, instead of letting the analysis skip it with os.path.exists."""
+    import os
+    missing = [p for p in paths if not os.path.isfile(p) or os.path.getsize(p) == 0]
+    if missing:
+        raise SanityError(f"{name}: preregistered inputs missing or empty: {', '.join(map(str, missing))}. "
+                          "Produce them, or record their absence as a deviation and pass only the inputs that exist.")

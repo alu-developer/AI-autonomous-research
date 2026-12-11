@@ -1,0 +1,41 @@
+## Problems
+
+1. **Four of five methods sit at AUROC 1.0 on every function type, so the study cannot discriminate them.** Severity: **critical**. Category: Ceiling/floor, Discrimination. Evidence: pilot on 12 seeds per type (seeds 1000-1011, outside the main seeds 0-39), AUROC mean (sd) for gxi_abs, ig_abs, ablate0 and permute is 1.000 (0.000) for AND, MAJ, XOR3 and MIX. Only gxi_signed varies. Training on all 1024 inputs to 100% accuracy gives a network that is almost exactly the function, so any magnitude-type score separates relevant from irrelevant bits by a wide margin. Seen from the question's decision sentence ("if all methods succeed everywhere, the tiny-boolean setting cannot discriminate methods"), the likely outcome is the second branch, with a single exception that is a method built to fail. Fix: make the setting hard enough that the methods can differ. Options: train on a subset with noise or label noise and evaluate off-sample; use more irrelevant bits and a weaker or smaller network; add correlated or distractor bits; use a rank-of-magnitude metric (margin between the lowest relevant and the highest irrelevant score) instead of AUROC. Also run the pilot before freezing.
+
+2. **H1 is very likely false because its premise is false: gxi_signed does not fall to chance on XOR3.** Severity: **critical**. Category: Premises, Construct validity. Evidence: the spec forecasts gxi_signed on XOR3 at [0.35, 0.80] and requires an upper bound below 0.75. Pilot gives mean 0.905, sd 0.113 over 12 models (n=40 gives a bootstrap upper bound of about 0.94). For an exact product, mean(x_i * df/dx_i) is 0. The trained tanh net is not an exact product; it carries nonzero low-order Fourier terms and a larger residual on the relevant bits than on the irrelevant ones, and the sum over the whole cube lets those terms leave a signed residual that is still larger for relevant bits. The textbook failure holds for the idealised function, not for this trained network. Fix: check the premise on a pilot before freezing; if the claim is "average-then-abs fails on XOR", test it on a network that implements the function exactly, or on a model where first-order effects are cancelled by construction, and state the real mechanism.
+
+3. **H2 is very likely false for a reason unrelated to its claim.** Severity: **major**. Category: Premises, Construct validity. Evidence: H2 requires all five methods to have a lower bound above 0.9 on MAJ. Pilot gxi_signed on MAJ is 0.671 (sd 0.303); the other four are 1.0. The hypothesis "everything works on a monotone function" is rejected by one method that cancels gradient x input at saturated points, with a mean far from 0.9 and large between-model spread (it varies from near chance to near 1). gxi_signed is also better on XOR3 (0.905) than on MAJ (0.671), the reverse of the spec's forecast ordering. Fix: drop gxi_signed from the "all methods" conjunction or define H2 on the four magnitude methods; report gxi_signed separately.
+
+4. **H3 is likely to be rejected in the wrong direction, and the spread statistic measures one method.** Severity: **major**. Category: Construct validity, Confounds. Evidence: pilot spreads (max minus min of method means): MAJ about 0.33, XOR3 about 0.10, MIX about 0.04. The statistic (mean of XOR3 and MIX spread) minus MAJ spread is about -0.26, so H3 comes out "not supported" (upper bound below 0.2) for the reverse reason the hypothesis expects. The spread is set entirely by gxi_signed, the one method whose behaviour is not interaction-dependent in the way assumed. Max minus min over methods is also a biased statistic: it is always at least 0 and grows with noise. Fix: define discrimination by pairwise method differences with paired bootstrap, and report the diff of the best and worst magnitude methods; or drop H3 if the premise (see item 1) cannot be met.
+
+5. **Interval level does not match the code, and H3 uses 10x fewer resamples than stated.** Severity: **minor**. Category: Rules left open, Code mismatch. Evidence: spec says "10,000 resamples, 97.5% two-sided"; analysis.py uses `ALPHA = 0.025` with quantiles `ALPHA` and `1 - ALPHA`, which is a 95% two-sided interval (a 97.5% two-sided interval would need 0.0125), and the H3 loop runs `BOOT // 10` = 1000 resamples. The H3 bootstrap also reuses the global `rng` so results depend on the order of earlier calls. Fix: decide the level, align spec and code, use 10,000 resamples throughout, and use a fresh seeded generator per statistic.
+
+6. **Exclusion rule and multiplicity are unspecified for the verdicts; 100% training accuracy may be selective.** Severity: **minor**. Category: Rules left open. Evidence: models below 100% accuracy are dropped, with no rule on what happens if many models of one type are excluded (n shrinks; XOR3 and MIX are the likeliest to fail). In my 48-model pilot none were excluded, so this is not an issue at these settings, but it is an unstated risk for a different seed range or a harder setting. Three verdicts with different bounds are also not corrected for multiplicity. Fix: state a minimum n per type for a verdict and an exclusion-driven "inconclusive" rule.
+
+7. **Spec, question and tests disagree.** Severity: **minor**. Category: Code does not match spec. Evidence: question.md says "four attribution methods (gradient x input, integrated gradients, single-input ablation, permutation importance)"; spec.md and harness have five (gxi_abs and gxi_signed both). The spec text says the tests live in `tests/test_q2_attribution.py`, but the test file inserts `parent.parent / "studies/zero-cost-loop/q2-attribution-ground-truth"` into sys.path, which will not resolve from the packet layout. The planted-defect test `test_planted_bug_reversed_scores_is_caught` negates the scores itself and then asserts the AUROC is below 0.5; it tests the arithmetic of `auroc`, not a bug in the attribution code, and would pass for any monotone scorer. The hand-built test uses a single-bit network (trivially 1.0 for every method), so it cannot catch an XOR-specific error. Fix: test a hand-built XOR network where the sign of gxi_signed is known, and inject a bug in `attributions` rather than negating the output.
+
+8. **Permutation accuracy-drop ties and the 100%-accuracy baseline.** Severity: **minor**. Category: Fair comparison. Evidence: permute is an accuracy drop on a 1024-point set with only 5 permutations; irrelevant bits get about 0 and relevant bits a large drop, hence 1.0 everywhere in the pilot. It is an accuracy-based score where the other methods are logit-based, so it takes the baseline y (the ground-truth function) as an input, whereas the others do not: a method that knows the labels. Fix: note it, or score permutation by change of logit.
+
+## Checks you ran
+
+```
+# pilot.py: imports /tmp/rv_p2w5me/vdsvf/harness.py, calls make_task/train/attributions/auroc on seeds 1000-1011 (not the main seeds 0-39), 12 models per type, 99 s on 4 cores.
+AND   excl 0  all five methods 1.000 (sd 0)
+MAJ   excl 0  gxi_abs 1.0, gxi_signed 0.671 (sd 0.303), ig_abs 1.0, ablate0 1.0, permute 1.0
+XOR3  excl 0  gxi_abs 1.0, gxi_signed 0.905 (sd 0.113), ig_abs 1.0, ablate0 1.0, permute 1.0
+MIX   excl 0  gxi_abs 1.0, gxi_signed 0.965 (sd 0.044), ig_abs 1.0, ablate0 1.0, permute 1.0
+```
+Implied verdicts on the pilot means: H1 not supported (0.905 against 0.75), H2 not supported (0.671 against 0.9), H3 not supported (spread difference about -0.26). Pilot n is only 12 per type, so the gxi_signed means are uncertain (the sd on MAJ is 0.3), but the other four methods show no variation at all. Confidence the design hits the ceiling: high. Confidence in the exact gxi_signed means: moderate. I did not run the main experiment, analysis.py, or the tests.
+
+## Files opened
+- /tmp/rv_p2w5me/instructions.txt
+- /tmp/rv_p2w5me/vdsvf/question.md
+- /tmp/rv_p2w5me/vdsvf/spec.md
+- /tmp/rv_p2w5me/vdsvf/harness.py
+- /tmp/rv_p2w5me/vdsvf/run_main.py
+- /tmp/rv_p2w5me/vdsvf/analysis.py
+- /tmp/rv_p2w5me/vdsvf/test_q2_attribution.py
+- (own scripts in /tmp/rv_p2w5me/scratch: pilot.py, pilot.json)
+
+## Verdict
+**Redesign**: four of five methods score AUROC 1.0 on every function type, and the two hypotheses that depend on the fifth method's failure (H1, H2) are contradicted by a quick pilot, so the study as frozen cannot discriminate methods.

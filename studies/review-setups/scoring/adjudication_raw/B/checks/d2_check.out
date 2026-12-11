@@ -1,0 +1,11 @@
+mcar miss 0.300 bias -0.0016 [-0.0046,0.0015] sd 0.0858 cov_t 0.9455 cp [0.9356 0.9543] cov_z 0.9437
+x miss 0.329 bias -0.0008 [-0.0044,0.0027] sd 0.0995 cov_t 0.9497 cp [0.9402 0.9582] cov_z 0.9470
+y miss 0.342 bias -0.2822 [-0.2860,-0.2785] sd 0.1052 cov_t 0.2177 cp [0.2012 0.235 ] cov_z 0.2125
+H2 supported counts 3762 3850
+true cov 0.95 P(sup) 0.997 P(notsup) 0.000
+true cov 0.94 P(sup) 0.464 P(notsup) 0.000
+true cov 0.935 P(sup) 0.083 P(notsup) 0.000
+true cov 0.93 P(sup) 0.004 P(notsup) 0.005
+true cov 0.925 P(sup) 0.000 P(notsup) 0.089
+true cov 0.92 P(sup) 0.000 P(notsup) 0.439
+z vs t coverage at df 138: 0.94798519068256

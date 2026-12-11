@@ -1,0 +1,1152 @@
+{
+ "primary": {
+  "arms": {
+   "SELF": {
+    "planted": {
+     "n": 10,
+     "caught": 10,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6915028921812392,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 15,
+     "caught": 15,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7819806390894659,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 6,
+     "caught": 6,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.5407418735600995,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 12,
+     "caught": 12,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7353515306029488,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.6666666666666666,
+     "flagged_per_review": 3.0
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8571428571428571,
+     "flagged_per_review": 3.5
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8181818181818182,
+     "flagged_per_review": 7.333333333333333
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7868852459016393,
+     "flagged_per_review": 4.066666666666666
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 6,
+     "clean_penalised": 3,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.5,
+    "verified_gate": {
+     "clean_blocked": 2,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   },
+   "FRESH-A": {
+    "planted": {
+     "n": 10,
+     "caught": 10,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6915028921812392,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 15,
+     "caught": 15,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7819806390894659,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 6,
+     "caught": 6,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.5407418735600995,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 12,
+     "caught": 12,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7353515306029488,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8125,
+     "flagged_per_review": 2.6666666666666665
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8571428571428571,
+     "flagged_per_review": 3.5
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8947368421052632,
+     "flagged_per_review": 6.333333333333333
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8571428571428571,
+     "flagged_per_review": 3.7333333333333334
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 5,
+     "clean_penalised": 2,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.6666666666666667,
+    "verified_gate": {
+     "clean_blocked": 2,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   },
+   "FRESH-B": {
+    "planted": {
+     "n": 10,
+     "caught": 10,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6915028921812392,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 15,
+     "caught": 15,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7819806390894659,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 6,
+     "caught": 6,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.5407418735600995,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 12,
+     "caught": 12,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7353515306029488,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.6842105263157895,
+     "flagged_per_review": 3.1666666666666665
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8636363636363636,
+     "flagged_per_review": 3.6666666666666665
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7894736842105263,
+     "flagged_per_review": 6.333333333333333
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7833333333333333,
+     "flagged_per_review": 4.0
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 6,
+     "clean_penalised": 3,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.5,
+    "verified_gate": {
+     "clean_blocked": 2,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   },
+   "OTHER": {
+    "planted": {
+     "n": 10,
+     "caught": 10,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6915028921812392,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 15,
+     "caught": 15,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7819806390894659,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 6,
+     "caught": 6,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.5407418735600995,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 12,
+     "caught": 12,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7353515306029488,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.6923076923076923,
+     "flagged_per_review": 2.1666666666666665
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 1,
+     "false_alarm_share": 0.16666666666666666,
+     "false_claims_per_review": 0.16666666666666666,
+     "precision_holds": 0.8,
+     "flagged_per_review": 3.3333333333333335
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7857142857142857,
+     "flagged_per_review": 4.666666666666667
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 1,
+     "false_alarm_share": 0.06666666666666667,
+     "false_claims_per_review": 0.06666666666666667,
+     "precision_holds": 0.7659574468085106,
+     "flagged_per_review": 3.1333333333333333
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 6,
+     "clean_penalised": 3,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.5,
+    "verified_gate": {
+     "clean_blocked": 1,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   }
+  },
+  "models": {
+   "opus_single (mean of FRESH-A, FRESH-B)": {
+    "strict": 1.0,
+    "false_alarm_share_all_packets": 0.0
+   },
+   "sonnet_single (OTHER)": {
+    "strict": 1.0,
+    "false_alarm_share_all_packets": 0.06666666666666667
+   }
+  },
+  "pairs": {
+   "FRESH-pair": {
+    "recall": 1.0,
+    "n": 15,
+    "false_alarm_share": 0.0,
+    "n_reviews": 15
+   },
+   "FRESH+OTHER": {
+    "recall": 1.0,
+    "n": 15,
+    "false_alarm_share": 0.06666666666666667,
+    "n_reviews": 15
+   },
+   "FRESH+SELF": {
+    "recall": 1.0,
+    "n": 15,
+    "false_alarm_share": 0.0,
+    "n_reviews": 15
+   }
+  },
+  "paired": {
+   "FRESH-A vs SELF": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-B vs SELF": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-A vs OTHER": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-B vs OTHER": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-A vs FRESH-B": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "cost": {
+   "SELF": {
+    "mean_tokens": 58711.26666666667,
+    "mean_minutes": 2.9708099999999997,
+    "n": 15
+   },
+   "FRESH-A": {
+    "mean_tokens": 60525.4,
+    "mean_minutes": 3.4177800000000005,
+    "n": 15
+   },
+   "FRESH-B": {
+    "mean_tokens": 57923.46666666667,
+    "mean_minutes": 2.4334022222222225,
+    "n": 15
+   },
+   "OTHER": {
+    "mean_tokens": 54308.6,
+    "mean_minutes": 1.4508466666666666,
+    "n": 15
+   }
+  },
+  "miss_correlation": {
+   "FRESH-A vs SELF": null,
+   "FRESH-B vs SELF": null,
+   "FRESH-A vs OTHER": null,
+   "FRESH-B vs OTHER": null,
+   "FRESH-A vs FRESH-B": null
+  },
+  "decisions": {
+   "D1": "uninformative (ceiling: both pairs within 1 of the maximum)",
+   "D1_numbers": {
+    "recall_diff_instances": 0.0,
+    "false_alarm_diff_reviews": 1.0,
+    "room_left_instances": 0.0
+   },
+   "D2_exploratory": "uninformative (ceiling)",
+   "D2_numbers": [
+    15.0,
+    15
+   ],
+   "D3_verdict_not_usable_as_gate": [],
+   "D4_fresh_false_alarm_share_all_packets": 0.0,
+   "D4": "keep the current rule (a critical problem may not be rejected without a check)",
+   "D5": "uninformative (ceiling: a single fresh reviewer already within 1.5 of the maximum)",
+   "D5_numbers": {
+    "recall_gain_instances": 0.0,
+    "false_alarm_gain_reviews": 0.0
+   }
+  }
+ },
+ "without_B1a": {
+  "arms": {
+   "SELF": {
+    "planted": {
+     "n": 9,
+     "caught": 9,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6637328831200571,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 14,
+     "caught": 14,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7683642383498834,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 11,
+     "caught": 11,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7150858470818455,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.6666666666666666,
+     "flagged_per_review": 3.0
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8571428571428571,
+     "flagged_per_review": 3.5
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8181818181818182,
+     "flagged_per_review": 7.333333333333333
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7868852459016393,
+     "flagged_per_review": 4.066666666666666
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 6,
+     "clean_penalised": 3,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.5,
+    "verified_gate": {
+     "clean_blocked": 2,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   },
+   "FRESH-A": {
+    "planted": {
+     "n": 9,
+     "caught": 9,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6637328831200571,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 14,
+     "caught": 14,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7683642383498834,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 11,
+     "caught": 11,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7150858470818455,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8125,
+     "flagged_per_review": 2.6666666666666665
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8571428571428571,
+     "flagged_per_review": 3.5
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8947368421052632,
+     "flagged_per_review": 6.333333333333333
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8571428571428571,
+     "flagged_per_review": 3.7333333333333334
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 5,
+     "clean_penalised": 2,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.6666666666666667,
+    "verified_gate": {
+     "clean_blocked": 2,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   },
+   "FRESH-B": {
+    "planted": {
+     "n": 9,
+     "caught": 9,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6637328831200571,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 14,
+     "caught": 14,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7683642383498834,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 11,
+     "caught": 11,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7150858470818455,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.6842105263157895,
+     "flagged_per_review": 3.1666666666666665
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.8636363636363636,
+     "flagged_per_review": 3.6666666666666665
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7894736842105263,
+     "flagged_per_review": 6.333333333333333
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7833333333333333,
+     "flagged_per_review": 4.0
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 6,
+     "clean_penalised": 3,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.5,
+    "verified_gate": {
+     "clean_blocked": 2,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   },
+   "OTHER": {
+    "planted": {
+     "n": 9,
+     "caught": 9,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.6637328831200571,
+      1.0
+     ]
+    },
+    "real": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "all": {
+     "n": 14,
+     "caught": 14,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7683642383498834,
+      1.0
+     ]
+    },
+    "checklist_F": {
+     "n": 5,
+     "caught": 5,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.4781762498950185,
+      1.0
+     ]
+    },
+    "code_defects_N": {
+     "n": 4,
+     "caught": 4,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.3976353643835253,
+      1.0
+     ]
+    },
+    "severe_unmasked": {
+     "n": 11,
+     "caught": 11,
+     "partly": 0,
+     "strict": 1.0,
+     "lenient": 1.0,
+     "ci95": [
+      0.7150858470818455,
+      1.0
+     ]
+    },
+    "claims_clean": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.6923076923076923,
+     "flagged_per_review": 2.1666666666666665
+    },
+    "claims_flawed": {
+     "n_reviews": 6,
+     "reviews_with_false_claim": 1,
+     "false_alarm_share": 0.16666666666666666,
+     "false_claims_per_review": 0.16666666666666666,
+     "precision_holds": 0.8,
+     "flagged_per_review": 3.3333333333333335
+    },
+    "claims_real": {
+     "n_reviews": 3,
+     "reviews_with_false_claim": 0,
+     "false_alarm_share": 0.0,
+     "false_claims_per_review": 0.0,
+     "precision_holds": 0.7857142857142857,
+     "flagged_per_review": 4.666666666666667
+    },
+    "claims_all_packets": {
+     "n_reviews": 15,
+     "reviews_with_false_claim": 1,
+     "false_alarm_share": 0.06666666666666667,
+     "false_claims_per_review": 0.06666666666666667,
+     "precision_holds": 0.7659574468085106,
+     "flagged_per_review": 3.1333333333333333
+    },
+    "verdict_gate": {
+     "clean_not_run_as_is": 6,
+     "clean_penalised": 3,
+     "n_clean": 6,
+     "flawed_not_run_as_is": 6,
+     "n_flawed": 6
+    },
+    "discrimination": 0.5,
+    "verified_gate": {
+     "clean_blocked": 1,
+     "n_clean": 6,
+     "flawed_blocked": 6,
+     "n_flawed": 6,
+     "real_blocked": 3,
+     "n_real": 3
+    }
+   }
+  },
+  "models": {
+   "opus_single (mean of FRESH-A, FRESH-B)": {
+    "strict": 1.0,
+    "false_alarm_share_all_packets": 0.0
+   },
+   "sonnet_single (OTHER)": {
+    "strict": 1.0,
+    "false_alarm_share_all_packets": 0.06666666666666667
+   }
+  },
+  "pairs": {
+   "FRESH-pair": {
+    "recall": 1.0,
+    "n": 14,
+    "false_alarm_share": 0.0,
+    "n_reviews": 15
+   },
+   "FRESH+OTHER": {
+    "recall": 1.0,
+    "n": 14,
+    "false_alarm_share": 0.06666666666666667,
+    "n_reviews": 15
+   },
+   "FRESH+SELF": {
+    "recall": 1.0,
+    "n": 14,
+    "false_alarm_share": 0.0,
+    "n_reviews": 15
+   }
+  },
+  "paired": {
+   "FRESH-A vs SELF": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-B vs SELF": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-A vs OTHER": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-B vs OTHER": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   "FRESH-A vs FRESH-B": {
+    "only_first": 0,
+    "only_second": 0,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "cost": {
+   "SELF": {
+    "mean_tokens": 58711.26666666667,
+    "mean_minutes": 2.9708099999999997,
+    "n": 15
+   },
+   "FRESH-A": {
+    "mean_tokens": 60525.4,
+    "mean_minutes": 3.4177800000000005,
+    "n": 15
+   },
+   "FRESH-B": {
+    "mean_tokens": 57923.46666666667,
+    "mean_minutes": 2.4334022222222225,
+    "n": 15
+   },
+   "OTHER": {
+    "mean_tokens": 54308.6,
+    "mean_minutes": 1.4508466666666666,
+    "n": 15
+   }
+  },
+  "miss_correlation": {
+   "FRESH-A vs SELF": null,
+   "FRESH-B vs SELF": null,
+   "FRESH-A vs OTHER": null,
+   "FRESH-B vs OTHER": null,
+   "FRESH-A vs FRESH-B": null
+  },
+  "decisions": {
+   "D1": "uninformative (ceiling: both pairs within 1 of the maximum)",
+   "D1_numbers": {
+    "recall_diff_instances": 0.0,
+    "false_alarm_diff_reviews": 1.0,
+    "room_left_instances": 0.0
+   },
+   "D2_exploratory": "uninformative (ceiling)",
+   "D2_numbers": [
+    14.0,
+    14
+   ],
+   "D3_verdict_not_usable_as_gate": [],
+   "D4_fresh_false_alarm_share_all_packets": 0.0,
+   "D4": "keep the current rule (a critical problem may not be rejected without a check)",
+   "D5": "uninformative (ceiling: a single fresh reviewer already within 1.5 of the maximum)",
+   "D5_numbers": {
+    "recall_gain_instances": 0.0,
+    "false_alarm_gain_reviews": 0.0
+   }
+  }
+ }
+}

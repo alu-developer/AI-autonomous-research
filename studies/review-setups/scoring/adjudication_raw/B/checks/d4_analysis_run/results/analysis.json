@@ -1,0 +1,146 @@
+{
+ "n_models": {
+  "AND": 20,
+  "MAJ": 20,
+  "XOR3": 20,
+  "MIX": 20
+ },
+ "n_excluded": {
+  "AND": 0,
+  "MAJ": 0,
+  "XOR3": 0,
+  "MIX": 0
+ },
+ "mean_auroc": {
+  "AND|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|gxi_signed": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|permute": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|gxi_signed": [
+   0.7047619047619047,
+   0.5619047619047619,
+   0.8357142857142857
+  ],
+  "MAJ|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|permute": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|gxi_signed": [
+   0.8738095238095237,
+   0.7904761904761906,
+   0.9428571428571428
+  ],
+  "XOR3|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|permute": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|gxi_signed": [
+   0.9916666666666666,
+   0.98125,
+   1.0
+  ],
+  "MIX|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|permute": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "top_k_exact": {
+  "AND|gxi_abs": 1.0,
+  "AND|gxi_signed": 1.0,
+  "AND|ig_abs": 1.0,
+  "AND|ablate0": 1.0,
+  "AND|permute": 1.0,
+  "MAJ|gxi_abs": 1.0,
+  "MAJ|gxi_signed": 0.3,
+  "MAJ|ig_abs": 1.0,
+  "MAJ|ablate0": 1.0,
+  "MAJ|permute": 1.0,
+  "XOR3|gxi_abs": 1.0,
+  "XOR3|gxi_signed": 0.4,
+  "XOR3|ig_abs": 1.0,
+  "XOR3|ablate0": 1.0,
+  "XOR3|permute": 1.0,
+  "MIX|gxi_abs": 1.0,
+  "MIX|gxi_signed": 0.85,
+  "MIX|ig_abs": 1.0,
+  "MIX|ablate0": 1.0,
+  "MIX|permute": 1.0
+ },
+ "H1": "not supported",
+ "H2": "not supported",
+ "H3_spread_diff": [
+  -0.22797619047619044,
+  -0.3775409226190476,
+  -0.0921800595238096
+ ],
+ "H3": "not supported"
+}

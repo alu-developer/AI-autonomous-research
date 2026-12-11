@@ -1,0 +1,320 @@
+{
+ "n_targets": {
+  "D": 144,
+  "L": 144
+ },
+ "n_excluded": {
+  "D": 0,
+  "L": 0
+ },
+ "means": {
+  "D|rare(p<1e-4)": {
+   "naive": 2.106766809982058,
+   "gld": 1.8435246976788169,
+   "ce_is": 3.346388582662517,
+   "grad_is": 0.2290053062494114,
+   "const": 0.4386719716562245,
+   "naive_w2": 0.20582524271844665,
+   "gld_w2": 0.06601941747572815,
+   "ce_is_w2": 0.037864077669902914,
+   "grad_is_w2": 0.6893203883495147,
+   "n": 103
+  },
+  "D|all": {
+   "naive": 1.548222665973367,
+   "gld": 1.6738541236816518,
+   "ce_is": 2.6604677913188723,
+   "grad_is": 0.18679937464078927,
+   "const": 0.5543894772691697,
+   "naive_w2": 0.38958333333333334,
+   "gld_w2": 0.04722222222222223,
+   "ce_is_w2": 0.1284722222222222,
+   "grad_is_w2": 0.7479166666666667,
+   "n": 144
+  },
+  "D|moderate(p>=1e-4)": {
+   "naive": 0.14505079200031493,
+   "gld": 1.2476085353473103,
+   "ce_is": 0.9373009252604456,
+   "grad_is": 0.08076983913620207,
+   "const": 0.8450944303943735,
+   "naive_w2": 0.851219512195122,
+   "gld_w2": 0.0,
+   "ce_is_w2": 0.35609756097560974,
+   "grad_is_w2": 0.8951219512195119,
+   "n": 41
+  },
+  "L|rare(p<1e-4)": {
+   "naive": 1.1144880149183396,
+   "gld": 1.7666188437645418,
+   "ce_is": 1.8229677401257116,
+   "grad_is": 0.020309819115351863,
+   "const": 0.43867197165622446,
+   "naive_w2": 0.2650485436893204,
+   "gld_w2": 0.0,
+   "ce_is_w2": 0.18932038834951465,
+   "grad_is_w2": 1.0,
+   "n": 103
+  },
+  "L|all": {
+   "naive": 0.83998602243272,
+   "gld": 1.5746041317497819,
+   "ce_is": 1.3997262205803944,
+   "grad_is": 0.018226064303261277,
+   "const": 0.5543894772691697,
+   "naive_w2": 0.4375,
+   "gld_w2": 0.0,
+   "ce_is_w2": 0.3055555555555556,
+   "grad_is_w2": 1.0,
+   "n": 144
+  },
+  "L|moderate(p>=1e-4)": {
+   "naive": 0.15038345594445646,
+   "gld": 1.092225708883434,
+   "ce_is": 0.3364609397714264,
+   "grad_is": 0.012991265628984923,
+   "const": 0.8450944303943735,
+   "naive_w2": 0.8707317073170733,
+   "gld_w2": 0.0,
+   "ce_is_w2": 0.5975609756097562,
+   "grad_is_w2": 1.0,
+   "n": 41
+  }
+ },
+ "tests": {
+  "H1a naive-grad_is (D, rare)": [
+   1.8777615037326458,
+   1.289982709340879,
+   2.6535126013725483
+  ],
+  "H1b gld-grad_is (D, rare)": [
+   1.6145193914294056,
+   1.2127219721728189,
+   1.9851765396727092
+  ],
+  "H1c naive-ce_is (D, rare)": [
+   -1.2396217726804597,
+   -1.6987389243824822,
+   -0.8269624293344527
+  ],
+  "H2 const-gld (D, rare)": [
+   -1.404852726022593,
+   -1.789979385317556,
+   -0.9729041656796215
+  ],
+  "H3 interaction (gld-grad_is)_D - (gld-grad_is)_L (rare)": [
+   -0.13178963321978387,
+   -0.5678289776150967,
+   0.26462361211956
+  ]
+ },
+ "per_model_rare": {
+  "D": {
+   "0": {
+    "rare": 2,
+    "distinct_rare": 2
+   },
+   "1": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "2": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "3": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "4": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "5": {
+    "rare": 6,
+    "distinct_rare": 6
+   },
+   "6": {
+    "rare": 6,
+    "distinct_rare": 6
+   },
+   "7": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "8": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "9": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "10": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "11": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "12": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "13": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "14": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "15": {
+    "rare": 6,
+    "distinct_rare": 6
+   },
+   "16": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "17": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "18": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "19": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "20": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "21": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "22": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "23": {
+    "rare": 5,
+    "distinct_rare": 5
+   }
+  },
+  "L": {
+   "0": {
+    "rare": 2,
+    "distinct_rare": 2
+   },
+   "1": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "2": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "3": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "4": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "5": {
+    "rare": 6,
+    "distinct_rare": 6
+   },
+   "6": {
+    "rare": 6,
+    "distinct_rare": 6
+   },
+   "7": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "8": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "9": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "10": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "11": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "12": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "13": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "14": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "15": {
+    "rare": 6,
+    "distinct_rare": 6
+   },
+   "16": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "17": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "18": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "19": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "20": {
+    "rare": 3,
+    "distinct_rare": 3
+   },
+   "21": {
+    "rare": 5,
+    "distinct_rare": 5
+   },
+   "22": {
+    "rare": 4,
+    "distinct_rare": 4
+   },
+   "23": {
+    "rare": 5,
+    "distinct_rare": 5
+   }
+  }
+ },
+ "n_at_bracket": {
+  "D": 0,
+  "L": 0
+ },
+ "frozen_rule_output": {
+  "H1": "not supported",
+  "H2": "GLD not clearly better than constant (upper bound below margin)",
+  "H3": "no verdict (descriptive interaction only: premise P1 false, so it does not test Gaussianity)",
+  "H2_label": "GLD worse than constant (upper bound of const - gld below 0)",
+  "H1_note": "H1c (naive - ce_is) is a result about this CE implementation; H1a and H1b are the informative parts"
+ }
+}

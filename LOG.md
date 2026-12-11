@@ -1,5 +1,15 @@
 # Decision log (newest first)
 
+## 2026-12-11 (framework changes approved by the author)
+- Author approved proposals 1-4, 6-8, 11 (without drafting messages) and the known-limits update; rejected 12 (paid other-family reviewer); 5 and 9 asked about, pending. Applied: verified-critical gate instead of the reviewer's verdict, one fresh reviewer by default (`docs/design-review.md`); parallel-work check (step 1); validated controls (step 3); `sanity.required_inputs` (step 4); calibrated planted flaws for framework tests; outcome step names an outlet; PRs always against main (my own rule, no action for the author).
+- Later the same day the author approved 5 (tests cover glue code), 9 (a new design-review round only after a verified critical problem) and skipping the second scorer/adjudicator for internal method studies; applied.
+- Results-audit validation (`studies/results-audit-validation/`): 5/5 planted bugs caught, 0 false alarms on the clean copy. Known limits updated.
+
+## 2026-12-11 (review-setups study done; Q1/Q2 cross-check)
+- Review-setups study (`studies/review-setups/`): 60 blind reviews (SELF proxy, 2 fresh Opus, Sonnet; 15 packets), blind scorer, 3 blind adjudicators, frozen analysis, blind results audit ("results stand after corrections"; parser bug fixed, 3 verdicts). All arms caught 15/15, so D1, D2, D5 are uninformative (ceiling); D4 keeps the current rule (0/30 false FRESH claims); D3 not measurable because 5 of 6 "clean" controls had real defects. Verified-critical gate separated sound from defective designs; the verdict line did not. Cost 0 EUR. Second scorer/adjudicator not run (deviation).
+- Independent Q1/Q2 recompute (parallel to PR 6) matches `amendment-2/` exactly; kept as a cross-check (`studies/zero-cost-loop/independent-recompute-check.md`).
+- Framework revision proposals written (no changes made, as the author asked): `docs/proposals/2026-12-11-framework-revision.md`.
+
 ## 2026-12-10 (framework v1: one version, no human gate, new checks)
 - Author's decisions (chat 2026-12-10), after the read-only audit of 2026-12-03 (`/mnt/project-files/framework-audit/report.md` in the Claude project): "make one version of framework"; the human gate is "dumb ... I already said I will not review it, so make it accordingly"; add the missing checks only "if there is a way to implement this reliably".
 - One version: the newer copies that lived only in the Claude project's files (revised blueprint, research-question-criteria, framework-research, framework-evaluation, topic-candidates) are now in `docs/`. New one-page rulebook `docs/rules.md`; `blueprint.md` is now background only; the V0-V5 ladder moved to `docs/reproduction-appendix.md` (never run beyond V0-V1 partial). Literature fixes: Kirgis et al. does not show lenient self-review; the "21% of no-signal worlds" figure (arXiv:2611.04070) could not be confirmed and was replaced by the NeurIPS 2026 "Placebo Improvement" stress test; the matched-token evolutionary-search result is model-dependent (0% to about 30%). G1 written down as relaxed (REQ 1 allowed, labelled indirect value).

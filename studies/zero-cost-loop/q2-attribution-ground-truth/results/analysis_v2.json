@@ -1,0 +1,154 @@
+{
+ "n_models": {
+  "AND": 40,
+  "MAJ": 40,
+  "XOR3": 40,
+  "MIX": 40
+ },
+ "n_excluded": {
+  "AND": 0,
+  "MAJ": 0,
+  "XOR3": 0,
+  "MIX": 0
+ },
+ "mean_auroc": {
+  "AND|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|gxi_signed": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "AND|permute": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|gxi_signed": [
+   0.7333333333333333,
+   0.6440476190476191,
+   0.819047619047619
+  ],
+  "MAJ|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MAJ|permute": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|gxi_signed": [
+   0.8238095238095238,
+   0.7428571428571429,
+   0.8892857142857142
+  ],
+  "XOR3|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "XOR3|permute": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|gxi_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|gxi_signed": [
+   0.9885416666666668,
+   0.9802083333333332,
+   0.9958333333333333
+  ],
+  "MIX|ig_abs": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|ablate0": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MIX|permute": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "top_k_exact": {
+  "AND|gxi_abs": 1.0,
+  "AND|gxi_signed": 1.0,
+  "AND|ig_abs": 1.0,
+  "AND|ablate0": 1.0,
+  "AND|permute": 1.0,
+  "MAJ|gxi_abs": 1.0,
+  "MAJ|gxi_signed": 0.275,
+  "MAJ|ig_abs": 1.0,
+  "MAJ|ablate0": 1.0,
+  "MAJ|permute": 1.0,
+  "XOR3|gxi_abs": 1.0,
+  "XOR3|gxi_signed": 0.325,
+  "XOR3|ig_abs": 1.0,
+  "XOR3|ablate0": 1.0,
+  "XOR3|permute": 1.0,
+  "MIX|gxi_abs": 1.0,
+  "MIX|gxi_signed": 0.775,
+  "MIX|ig_abs": 1.0,
+  "MIX|ablate0": 1.0,
+  "MIX|permute": 1.0
+ },
+ "H3_spread_diff": [
+  -0.17284226190476198,
+  -0.2697925967261905,
+  -0.08020833333333344
+ ],
+ "other_methods_at_ceiling": true,
+ "reading": {
+  "H1": "not applicable: decided by gxi_signed on XOR3, uninformative by symmetry",
+  "H2": "not applicable: fails only through gxi_signed on MAJ, uninformative by symmetry",
+  "H3": "not applicable: spread set by gxi_signed and the ceiling of the other four methods"
+ },
+ "frozen_rule_output": {
+  "H1": "not supported",
+  "H2": "not supported",
+  "H3": "not supported"
+ }
+}

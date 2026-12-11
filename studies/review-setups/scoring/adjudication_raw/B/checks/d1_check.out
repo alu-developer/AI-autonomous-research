@@ -1,0 +1,6 @@
+sd (1, 1) student 0.0497 welch 0.0513
+sd (1, 3) student 0.0014 welch 0.0489
+sd (3, 1) student 0.2564 welch 0.0508
+pilot (1, 1) student 0.0484 welch(fixed) 0.0533
+pilot (1, 3) student 0.0009 welch(fixed) 0.0477
+pooled SE2 0.9375 true 0.325

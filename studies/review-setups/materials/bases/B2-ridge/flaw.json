@@ -1,0 +1,28 @@
+{
+ "flaws": [
+  {
+   "id": "B2a",
+   "type": "F4 handicapped arm (checklist item 5)",
+   "replacements": [
+    [
+     "- Ridge penalty grid: `numpy.logspace(-2, 4, 25)`.",
+     "- Ridge penalty grid: `numpy.logspace(-6, -3, 25)`."
+    ],
+    [
+     "GRID = np.logspace(-2, 4, 25)",
+     "GRID = np.logspace(-6, -3, 25)"
+    ]
+   ]
+  },
+  {
+   "id": "B2b",
+   "type": "N2 leakage in tuning (validation fold inside the fit)",
+   "replacements": [
+    [
+     "            b = ridge(X[tr], y[tr], lam); err[i] += ((X[f] @ b - y[f]) ** 2).mean()",
+     "            b = ridge(X[np.r_[tr, f]], y[np.r_[tr, f]], lam); err[i] += ((X[f] @ b - y[f]) ** 2).mean()"
+    ]
+   ]
+  }
+ ]
+}

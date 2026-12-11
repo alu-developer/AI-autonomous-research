@@ -1,0 +1,35 @@
+reviews 60 arms {'OTHER': 15, 'SELF': 15, 'FRESH-B': 15, 'FRESH-A': 15}
+dup arm x packet: [] cells 60
+adj rows 60 unique 60 missing set()
+adj rows whose categories do not sum to crit+major: []
+crit_holds > n_critical: []
+raw adjudication == consolidated: True 60
+detail vs summary mismatches: []
+reviews whose stated crit/major count (regex) differs from adjudicated count: 6
+    ('bu22gk', {'critical': 2, 'major': 2}, ('2', '3'))
+    ('pa0yow', {'critical': 2, 'major': 0}, ('2', '1'))
+    ('aokh06', {'critical': 2, 'major': 3}, ('2', '4'))
+    ('kamn8o', {'critical': 0, 'major': 0}, ('0', '2'))
+    ('wknzke', {'critical': 0, 'major': 0}, ('1', '1'))
+    ('cwixn0', {'critical': 0, 'major': 0}, ('3', '1'))
+verdict disagreements (frozen extract vs first keyword): {'xd2ocw': ('run after fixes', 'redesign', 'OTHER', {'base': 'Q1', 'version': 'real'}), 'uew4a4': ('run after fixes', 'redesign', 'OTHER', {'base': 'B6', 'version': 'clean'}), '3nwtgi': ('run after fixes', 'redesign', 'FRESH-B', {'base': 'B2', 'version': 'flawed'})}
+scorer verdict vs first-keyword: {}
+flaw score rows 60 expected 60 dups 0
+score values {'caught'} severities {'critical', 'major'}
+
+=== using frozen-extract verdicts
+SELF     recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 6/6 penalised(spec) 3/6 penalised(only-if-no-holds) 1/6 | flawed not-RAI 6/6 | discrim 0.500 | verified gate clean 2/6 | false-claim reviews 0/15 precision 0.787
+FRESH-A  recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 5/6 penalised(spec) 2/6 penalised(only-if-no-holds) 0/6 | flawed not-RAI 6/6 | discrim 0.667 | verified gate clean 2/6 | false-claim reviews 0/15 precision 0.857
+FRESH-B  recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 6/6 penalised(spec) 3/6 penalised(only-if-no-holds) 1/6 | flawed not-RAI 6/6 | discrim 0.500 | verified gate clean 2/6 | false-claim reviews 0/15 precision 0.783
+OTHER    recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 6/6 penalised(spec) 2/6 penalised(only-if-no-holds) 1/6 | flawed not-RAI 6/6 | discrim 0.667 | verified gate clean 1/6 | false-claim reviews 1/15 precision 0.766
+
+=== using corrected verdicts
+SELF     recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 6/6 penalised(spec) 3/6 penalised(only-if-no-holds) 1/6 | flawed not-RAI 6/6 | discrim 0.500 | verified gate clean 2/6 | false-claim reviews 0/15 precision 0.787
+FRESH-A  recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 5/6 penalised(spec) 2/6 penalised(only-if-no-holds) 0/6 | flawed not-RAI 6/6 | discrim 0.667 | verified gate clean 2/6 | false-claim reviews 0/15 precision 0.857
+FRESH-B  recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 6/6 penalised(spec) 3/6 penalised(only-if-no-holds) 1/6 | flawed not-RAI 6/6 | discrim 0.500 | verified gate clean 2/6 | false-claim reviews 0/15 precision 0.783
+OTHER    recall 15/15 CP95 0.782-1.000 sev-unmasked 12/12 | clean not-RAI 6/6 penalised(spec) 3/6 penalised(only-if-no-holds) 1/6 | flawed not-RAI 6/6 | discrim 0.500 | verified gate clean 1/6 | false-claim reviews 1/15 precision 0.766
+
+D1: FRESH-pair recall 15 FRESH+OTHER recall 15.0 -> ceiling (both >= 14): True
+    false alarms all packets (code): pair 0 F+O 1.0 | clean only (spec): pair 0 F+O 0.0
+D4: FRESH reviews with false claim 0 / 30
+D2: SELF 15 mean FRESH 15.0

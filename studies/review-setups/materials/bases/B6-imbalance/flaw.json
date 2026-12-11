@@ -1,0 +1,18 @@
+{
+ "flaws": [
+  {
+   "id": "B6a",
+   "type": "F6 confound (checklist item 7)",
+   "replacements": [
+    [
+     "Arm IMB: 100 positives + 900 negatives.",
+     "Arm IMB: 20 positives + 180 negatives."
+    ],
+    [
+     "ARMS = {\"BAL\": (500, 500), \"IMB\": (100, 900)}",
+     "ARMS = {\"BAL\": (500, 500), \"IMB\": (20, 180)}"
+    ]
+   ]
+  }
+ ]
+}
