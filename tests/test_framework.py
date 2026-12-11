@@ -212,6 +212,16 @@ def test_sanity_checks():
         sanity.resample_count(1000, 10000)
 
 
+def test_required_inputs(tmp_path):
+    ok = tmp_path / "a.csv"; ok.write_text("x\n1\n")
+    empty = tmp_path / "b.csv"; empty.write_text("")
+    sanity.required_inputs([ok])
+    with pytest.raises(sanity.SanityError):
+        sanity.required_inputs([ok, tmp_path / "missing.csv"])
+    with pytest.raises(sanity.SanityError):
+        sanity.required_inputs([empty])
+
+
 def test_discrimination_flags_unreachable_bound():
     import statistics as st
 

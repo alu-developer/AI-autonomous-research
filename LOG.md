@@ -1,5 +1,9 @@
 # Decision log (newest first)
 
+## 2026-12-11 (framework changes approved by the author)
+- Author approved proposals 1-4, 6-8, 11 (without drafting messages) and the known-limits update; rejected 12 (paid other-family reviewer); 5 and 9 asked about, pending. Applied: verified-critical gate instead of the reviewer's verdict, one fresh reviewer by default (`docs/design-review.md`); parallel-work check (step 1); validated controls (step 3); `sanity.required_inputs` (step 4); calibrated planted flaws for framework tests; outcome step names an outlet; PRs always against main (my own rule, no action for the author).
+- Results-audit validation (`studies/results-audit-validation/`): 5/5 planted bugs caught, 0 false alarms on the clean copy. Known limits updated.
+
 ## 2026-12-11 (review-setups study done; Q1/Q2 cross-check)
 - Review-setups study (`studies/review-setups/`): 60 blind reviews (SELF proxy, 2 fresh Opus, Sonnet; 15 packets), blind scorer, 3 blind adjudicators, frozen analysis, blind results audit ("results stand after corrections"; parser bug fixed, 3 verdicts). All arms caught 15/15, so D1, D2, D5 are uninformative (ceiling); D4 keeps the current rule (0/30 false FRESH claims); D3 not measurable because 5 of 6 "clean" controls had real defects. Verified-critical gate separated sound from defective designs; the verdict line did not. Cost 0 EUR. Second scorer/adjudicator not run (deviation).
 - Independent Q1/Q2 recompute (parallel to PR 6) matches `amendment-2/` exactly; kept as a cross-check (`studies/zero-cost-loop/independent-recompute-check.md`).

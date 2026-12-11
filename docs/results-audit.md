@@ -14,4 +14,4 @@ In the zero-cost loop every result-changing error was in the code or the analysi
 
 ## What it does not do
 - It is AI checking AI; it lowers, not removes, the chance of a wrong result.
-- Not yet validated on planted bugs. A cheap validation: copy a finished study, plant 3-5 code bugs, audit the bugged and the clean copy, and count catches and false alarms.
+- Validated once on planted bugs (2026-12-11, `studies/results-audit-validation/`): 5 of 5 caught (sign error, wrong cell, resample count, asymmetric interval, duplicated records), 0 false alarms on the clean copy, which also found every known real issue of that study. n = 1 audit per copy on a toy study; subtle bugs are untested.

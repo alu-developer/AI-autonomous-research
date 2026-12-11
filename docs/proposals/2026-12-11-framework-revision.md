@@ -2,6 +2,9 @@
 
 Status: machine-checked, not reviewed by a human expert. Desk review of framework v1 (`docs/rules.md`, merged 2026-12-10) using the evidence from the review-setups study, the design-review retro test, amendment 2 and the branch sweep. Nothing in the framework was changed; each item below is a proposal for the author to accept or reject. Cost: 0 EUR.
 
+## Author's decisions (2026-12-11)
+Approved and applied: 1, 2, 3, 4, 6, 7 (run: 5 of 5 planted bugs caught), 8, 10, 11 (name an outlet, no drafted message), the known-limits update. Rejected: 12. Open: 5, 9, and dropping the second scorer/adjudicator for internal method studies.
+
 ## Short answer
 - **Does it work?** Mostly yes, for catching design and code errors. Blind design review caught every planted and every known real flaw in 60 of 60 reviews, and fewer than 1% of the problems reviewers raised were false. The review step found the bugs that reversed Q1. In its first real use, the results audit found a real bug (the verdict parser) that tests had missed.
 - **What it cannot yet show** is where it stops working. Every reviewer setup was at 100% on my test material, so we do not know how subtle a flaw must be to slip through. Everything is also checked by Anthropic models only.
