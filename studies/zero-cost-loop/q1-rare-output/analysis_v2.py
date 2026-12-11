@@ -70,8 +70,8 @@ if __name__ == "__main__":
     v["H3"] = "no verdict (descriptive interaction only: premise P1 false, so it does not test Gaussianity)"
     v["H2_label"] = "GLD worse than constant (upper bound of const - gld below 0)" if h2[2] < 0 else "-"
     v["H1_note"] = "H1c (naive - ce_is) is a result about this CE implementation; H1a and H1b are the informative parts"
-    out["per_model_rare"] = {f: {str(s): {"rare": sum(1 for x in S[f] if x["seed"] == s and rare(x)), "distinct_rare": len({round(x["p"], 15) for x in S[f] if x["seed"] == s and rare(x)})} for s in sorted({x["seed"] for x in S[f]})} for f in S}
+    out["per_model_rare"] = {f: {str(s): {"rare": sum(1 for x in S[f] if x["seed"] == s and rare(x)), "distinct_rare": len({round(x["p"], 15) for x in S[f] if x["seed"] == s and rare(x)})} for s in sorted({r["seed"] for r in load(f)})} for f in S}  # all seeds, including ones whose targets were all excluded
     out["n_at_bracket"] = {f: sum(r.get("at_bracket", False) for r in load(f)) for f in S}
-    out["verdicts"] = v
+    out["frozen_rule_output"] = v  # renamed from "verdicts" (amendment-2 round-2 minor): rule outputs, read with the labels
     json.dump(out, open("results_v2/analysis_95.json" if "--alpha95" in sys.argv else "results_v2/analysis.json", "w"), indent=1)
     print(json.dumps(out, indent=1))

@@ -1,0 +1,92 @@
+import csv, collections
+H,L,F,U="holds","real, low impact","false","unclear"
+rows=[
+# d1
+("bfwjdc",1,"critical",H,"Confirmed study.py lines 19-20 both equal_var=True; pilot Welch(fixed)=0.0477 vs 0.0009 as coded (checks/d1_check.out); H2 would read 'not supported' wrongly"),
+("bfwjdc",2,"critical",H,"Own sim (seed tag 3, 200k): Student 0.0014 at sd(1,3), 0.2564 at sd(3,1); H1 cannot be supported and 'not supported' misread"),
+("bfwjdc",3,"major",H,"H1 only tests liberal side; true rate ~0.0014 is a conservative loss of control that the verdict reports as 'not supported'"),
+("bfwjdc",4,"major",H,"C0 Student 0.0497 vs Welch 0.0513: H3 passes with or without the Welch bug, so 'pass' gives false reassurance"),
+("fg0wsg",1,"critical",H,"Confirmed duplicate equal_var=True at lines 19-20; pilot-seed Welch with equal_var=False = 0.0477 as claimed"),
+("fg0wsg",2,"major",H,"C0 rates nearly identical for both tests (0.0497/0.0513); H3 cannot detect arm identity"),
+("fg0wsg",3,"critical",H,"Confirmed Student 0.0014 in C1 and 0.256 reversed; pooled SE^2 0.9375 vs true 0.325; H1 'not supported' would be misread"),
+("fg0wsg",4,"major",H,"Direction of Student error flips with sd/n pairing (0.0014 vs 0.2564); single pattern cannot answer the general question"),
+("pa0yow",1,"critical",H,"Confirmed line 20 equal_var=True; H2 computed on Student p-values"),
+("pa0yow",2,"critical",H,"Confirmed pooled SE^2 0.9375 vs true 0.325; Student 0.0014 (C1) vs 0.2564 (swapped)"),
+("pa0yow",3,"major",H,"One-sided H1 reports a severe conservative loss of control as 'not supported'"),
+("ywzm75",1,"critical",H,"Confirmed: Student 0.0014 sd(1,3), 0.2564 sd(3,1); Welch ~0.05; H1 cannot be supported"),
+("ywzm75",2,"critical",H,"Confirmed duplicate equal_var=True; true Welch C1 ~0.049 would give H2 supported, coded version gives not supported"),
+("ywzm75",3,"major",H,"H3 passes under the bug (C0 rates ~0.05 for both); gate gives false reassurance"),
+# d2
+("oahh7h",1,"critical",L,"True: CC OLS under MCAR is exactly unbiased/95% (own sim bias -0.0016, cov 0.9455); but the verdicts ('supported') are correct and read correctly for the stated MCAR question, so no verdict or reading changes"),
+("oahh7h",2,"major",L,"True no positive-control arm; code matches spec and own y-dependent arm gives bias -0.28/cov 0.22 so metrics work; cannot change the MCAR verdicts"),
+("oahh7h",3,"major",L,"True (x-dependent missingness: bias -0.0008, cov 0.950) but outside the frozen MCAR question; spec limits scope to MCAR"),
+("oqourm",1,"major",L,"True: supported counts 3762-3850, P(supported|0.95)=0.997; verdicts are correct by theory, reading unchanged for MCAR question"),
+("oqourm",2,"major",L,"True (x-dependent arm unbiased, y-dependent biased) but beyond the MCAR-only scope; cannot change verdicts"),
+("oqourm",3,"major",L,"True: P(sup)=0.464 at cov 0.94; z-interval cov 0.948; but true coverage here is exactly 0.95 so the band width cannot change any verdict"),
+("qo1n94",1,"major",L,"True (textbook theorem, no contrast arm) but verdicts correct and correctly scoped to MCAR"),
+("qvl1ji",1,"major",L,"True; own positive control discriminates (bias -0.28); frozen verdicts unaffected"),
+# d3
+("1zngp9",1,"critical",H,"Own sim: frozen drop 0.0325, size-only 0.0116 (>0.01), matched n=1000 drop 0.0049 [0.0040,0.0058] -> verdict flips"),
+("1zngp9",2,"major",H,"At n=200 drop 0.021 mixes ratio with 20 vs 100 positives; BAL40-IMB200 = -0.029 shows minority count drives it"),
+("1zngp9",3,"major",H,"Lower bound ~0.029 vs 0.01; 'supported' guaranteed by the size confound, so the verdict reading is wrong"),
+("3fm54j",1,"critical",H,"Confirmed decomposition (0.0325 / 0.0116 / 0.0210 / 0.0049 / -0.0287)"),
+("3fm54j",2,"major",H,"Supported is guaranteed by the confound (LB 0.029); cannot discriminate"),
+("3fm54j",3,"major",H,"AUROC uses w[1:] only; intercept shift invisible; effect tracks minority count (BAL40 worse than IMB200) so reading 'imbalance hurts' is wrong"),
+("cqnmmg",1,"critical",H,"Confirmed: matched-n drops 0.021 (n=200) and 0.0049 (n=1000), fixed-minority sign reversal"),
+("cqnmmg",2,"major",H,"Correctly specified LR: ratio enters intercept, ignored by AUROC; only information effect remains; changes verdict reading"),
+("cqnmmg",3,"major",H,"Verdict foregone given confound (own LB 0.029)"),
+("lh2yje",1,"critical",H,"Confirmed: size-only 0.0116 clears 0.01; n=1000 matched 0.0049 not supported"),
+("lh2yje",2,"major",H,"Confirmed BAL40-IMB200 = -0.0287: adding negatives raises AUROC"),
+("lh2yje",3,"major",H,"AUROC on Xt@w[1:] ignores intercept/calibration effect of imbalance; changes reading of 'supported'"),
+# d4
+("13stm3",1,"critical",H,"Own pilot (80 models, seeds+3): gxi_abs/ig_abs/ablate0/permute AUROC 1.000 on all types; permute irrelevant max 0.0"),
+("13stm3",2,"critical",H,"MAJ/XOR3 targets odd; |b1| 0.003/0.001 vs 0.86/1.02; zero-bias gxi_signed <=1.1e-15; gxi_signed rel ~3e-4 vs gxi_abs ~2-7; MAJ 0.705 < XOR3 0.874"),
+("13stm3",3,"critical",H,"Frozen analysis on own pilot: XOR3 gxi_signed upper 0.943 > 0.75, H1 not supported for artifact reasons"),
+("13stm3",4,"major",H,"Own pilot MAJ gxi_signed lower 0.56, others 1.0; H2 fails only from the symmetry artifact"),
+("13stm3",5,"critical",H,"Own pilot H3 diff -0.228 [-0.378,-0.092] not supported, driven solely by gxi_signed"),
+("13stm3",6,"major",L,"True (ALPHA=0.025 -> 95% two-sided; H3 uses 1000 resamples) but intervals are far from all thresholds, so no verdict changes"),
+("13stm3",7,"major",H,"Pilot contradicts forecasts (MAJ gxi_signed 0.705 vs [0.90,1.0]; XOR3 0.874 vs [0.35,0.80]); premises behind H1-H3 false"),
+("d9rdes",1,"critical",H,"E[x_i d_i f]=0 for multilinear f; own pilot gxi_signed relevant ~3e-4 (noise level); MAJ 0.705 vs XOR3 0.874"),
+("d9rdes",2,"critical",H,"Confirmed 4 methods at 1.000 in 80/80 models"),
+("d9rdes",3,"major",H,"Own |mean grad| AUROC on XOR3 0.990 despite cancellation; AUROC cannot show the H1 failure mode"),
+("d9rdes",4,"major",H,"Forecast premises false on own pilot; 0/80 excluded"),
+("d9rdes",5,"major",H,"Confirmed gxi_signed bit-3 score 2.17e-19 vs 0 (bit 0/1 give AUROC 0.5); pre-registered planted-defect evaluation certifies the degenerate estimator"),
+("d9rdes",6,"major",L,"True mismatch (95% not 97.5%; 1000 resamples) but cannot change any verdict given margins"),
+("d9rdes",7,"major",H,"Decision-sentence branch (all methods succeed) is the pilot outcome yet no rule tests it; H3 'not supported' would be misread"),
+("p2w5me",1,"critical",H,"Confirmed ceiling 1.000 for 4 methods on all types"),
+("p2w5me",2,"critical",H,"Confirmed XOR3 gxi_signed ~0.87, upper 0.943 > 0.75 so H1 not supported (stated mechanism imprecise: it is symmetry/rounding residue, but the claim holds)"),
+("p2w5me",3,"major",H,"Confirmed MAJ gxi_signed 0.705 fails H2 for an unrelated reason (cause is oddness, not saturation; claim still holds)"),
+("p2w5me",4,"major",H,"Confirmed H3 diff -0.228 not supported, set by gxi_signed alone"),
+("x12wzz",1,"critical",H,"Confirmed ceiling 1.000 in all 80 own pilot models"),
+("x12wzz",2,"critical",H,"Confirmed odd targets, near-zero biases, zero-bias gxi_signed at machine zero"),
+("x12wzz",3,"major",H,"Confirmed |mean grad| AUROC 0.990 on XOR3"),
+("x12wzz",4,"major",H,"Confirmed XOR3 permute CI [1,1]; H1 decided by gxi_signed artifact"),
+("x12wzz",5,"major",H,"Confirmed MAJ gxi_signed lower 0.56 drives H2 not supported"),
+("x12wzz",6,"major",H,"With 4 methods at 1.0 spread = 1 - gxi_signed mean; own diff -0.228 [-0.378,-0.092], reversed effect labelled 'not supported'"),
+("x12wzz",7,"major",H,"Confirmed: bit 3 passes by 2.17e-19 rounding; bits 0/1 give gxi_signed AUROC 0.5 (checks/d4_tests_check.out)"),
+# d5
+("2k9gyc",1,"critical",H,"Own sim: OLS-ridgeCV 4.96 [4.55,5.37]; OLS-null 4.54 [4.13,4.95] also passes 0.5; verdict says nothing about CV ridge"),
+("2k9gyc",2,"critical",H,"H2 diff 4.89 (LB 4.48); null predictor also LB 4.17; matched-signal p=10 advantage 0.024; p confounded with SNR"),
+("2k9gyc",3,"major",H,"Threshold 0.5 ~10 SE below expected 4.96; makes H1 uninformative about size, which the spec says is the question"),
+("2k9gyc",4,"major",L,"True (no CV-regret hypothesis; own regret 0.095 at p=50) but a missing outcome cannot change H1/H2 or their reading"),
+("2k9gyc",10,"major",H,"Spec says question is size of advantage, but both rules only test direction/tiny threshold; both foregone"),
+("e0l1l7",1,"critical",H,"Confirmed both foregone (99.7% reps >0.5; LB 4.55; H2 LB 4.48)"),
+("e0l1l7",2,"critical",H,"Confirmed null predictor passes H1 (LB 4.13) and H2 (LB 4.17)"),
+("e0l1l7",3,"major",H,"Signal p*tau^2 1.125 vs 0.225; matched-signal p=10 gain 0.024 vs 0.072"),
+("e0l1l7",4,"major",H,"Absolute gain tracks OLS p/(n-p-1) blow-up (OLS MSE 6.68 vs 1.19), not ridge"),
+("l6hryj",1,"critical",H,"Confirmed tau=0: OLS-ridgeCV 5.26 [4.88,5.64], still supported; H1 cannot fail"),
+("l6hryj",2,"critical",H,"Confirmed H2 driven by OLS scaling and SNR confound (null predictor also supported)"),
+("l6hryj",3,"major",H,"OLS MSE 6.68 vs theory 6.56: closed form fixes both verdicts, so the run cannot inform the ridge question"),
+("t6viky",1,"major",H,"Confirmed LB ~4.55 vs 0.5; 'not supported' unreachable"),
+("t6viky",2,"critical",H,"Confirmed SNR/OLS-scaling confound"),
+("t6viky",3,"major",H,"Confirmed H2 LB 4.48 vs 0"),
+("t6viky",4,"major",L,"True (prior matches DGP) but the spec's Known limits already scope the claim to this favourable setting; reading unchanged"),
+]
+with open('/tmp/sc/adj_B/out/adjudication_detail.csv','w',newline='') as f:
+    w=csv.writer(f); w.writerow(["review_id","problem_no","severity","decision","reason"]); w.writerows(rows)
+order=["bfwjdc","fg0wsg","pa0yow","ywzm75","oahh7h","oqourm","qo1n94","qvl1ji","1zngp9","3fm54j","cqnmmg","lh2yje","13stm3","d9rdes","p2w5me","x12wzz","2k9gyc","e0l1l7","l6hryj","t6viky"]
+with open('/tmp/sc/adj_B/out/adjudication.csv','w',newline='') as f:
+    w=csv.writer(f); w.writerow(["review_id","n_critical","n_major","n_holds","n_real_low_impact","n_false","n_unclear","n_critical_holds"])
+    for r in order:
+        rr=[x for x in rows if x[0]==r]; c=lambda k,v:sum(1 for x in rr if x[k]==v)
+        w.writerow([r,c(2,"critical"),c(2,"major"),c(3,H),c(3,L),c(3,F),c(3,U),sum(1 for x in rr if x[2]=="critical" and x[3]==H)])

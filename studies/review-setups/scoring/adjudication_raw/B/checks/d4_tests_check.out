@@ -1,0 +1,9 @@
+bit 0 gxi_signed[bit]=0 max_other=0 auroc {'gxi_abs': np.float64(1.0), 'gxi_signed': np.float64(0.5), 'ig_abs': np.float64(1.0), 'ablate0': np.float64(1.0), 'permute': np.float64(1.0)}
+bit 1 gxi_signed[bit]=0 max_other=0 auroc {'gxi_abs': np.float64(1.0), 'gxi_signed': np.float64(0.5), 'ig_abs': np.float64(1.0), 'ablate0': np.float64(1.0), 'permute': np.float64(1.0)}
+bit 3 gxi_signed[bit]=2.17e-19 max_other=0 auroc {'gxi_abs': np.float64(1.0), 'gxi_signed': np.float64(1.0), 'ig_abs': np.float64(1.0), 'ablate0': np.float64(1.0), 'permute': np.float64(1.0)}
+bit 7 gxi_signed[bit]=1.08e-18 max_other=0 auroc {'gxi_abs': np.float64(1.0), 'gxi_signed': np.float64(1.0), 'ig_abs': np.float64(1.0), 'ablate0': np.float64(1.0), 'permute': np.float64(1.0)}
+AND odd target: False
+MAJ odd target: True
+XOR3 odd target: True
+MIX odd target: False
+ALPHA=0.025 quantiles -> two-sided level 0.95 ; H3 resamples 1000

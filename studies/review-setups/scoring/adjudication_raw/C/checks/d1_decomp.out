@@ -1,0 +1,4 @@
+corr 0.0 co-pair mean 0.608 other mean -0.361 D 0.969
+corr 0.01 co-pair mean 0.951 other mean -0.336 D 1.288
+anti 0.0 co-pair mean -0.65 other mean -0.079 D -0.57
+anti 0.01 co-pair mean -0.929 other mean -0.005 D -0.924

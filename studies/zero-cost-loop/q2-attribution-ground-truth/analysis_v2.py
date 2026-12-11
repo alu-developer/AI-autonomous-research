@@ -28,7 +28,15 @@ for _ in range(BOOT):
 pt = 0.5 * (spread("XOR3", {t: range(len(ok[t])) for t in TYPES}) + spread("MIX", {t: range(len(ok[t])) for t in TYPES})) - spread("MAJ", {t: range(len(ok[t])) for t in TYPES})
 out["H3_spread_diff"] = [float(pt), float(np.quantile(ds, ALPHA)), float(np.quantile(ds, 1 - ALPHA))]
 out["H3"] = "supported" if out["H3_spread_diff"][1] > 0.2 else ("not supported" if out["H3_spread_diff"][2] < 0.2 else "inconclusive")
-out["reading"] = {"H1": "not applicable: depends on gxi_signed on XOR3, which is uninformative by symmetry (odd function)",
-                  "H2": "not applicable: fails only through gxi_signed on MAJ, uninformative by symmetry (odd function)",
-                  "H3": "not applicable: the spread is set by gxi_signed on odd functions and the ceiling of the other four methods"}
+# Reading labels computed from the numbers (amendment-2 round-2 minor 4). gxi_signed is zero by symmetry on odd functions (MAJ, XOR3), so its
+# AUROC there ranks numerical residue; the other four methods are "at ceiling" if every type's lower bound is above 0.98.
+OTHERS = [m for m in METHODS if m != "gxi_signed"]
+ceiling = all(out["mean_auroc"][f"{t}|{m}"][1] > 0.98 for t in TYPES for m in OTHERS)
+h1_via_signed = not (out["mean_auroc"]["XOR3|gxi_signed"][2] < 0.75) and out["mean_auroc"]["XOR3|permute"][1] > 0.9
+h2_via_signed = all(out["mean_auroc"][f"MAJ|{m}"][1] > 0.9 for m in OTHERS) and not out["mean_auroc"]["MAJ|gxi_signed"][1] > 0.9
+out["other_methods_at_ceiling"] = ceiling
+out["reading"] = {"H1": "not applicable: decided by gxi_signed on XOR3, uninformative by symmetry" if h1_via_signed else "decided by permute or by a non-degenerate gxi_signed result; read with care",
+                  "H2": "not applicable: fails only through gxi_signed on MAJ, uninformative by symmetry" if h2_via_signed else "not set by gxi_signed alone; read with care",
+                  "H3": "not applicable: spread set by gxi_signed and the ceiling of the other four methods" if ceiling else "other methods not all at ceiling; read with care"}
+out["frozen_rule_output"] = {k: out.pop(k) for k in ("H1", "H2", "H3")}
 json.dump(out, open("results/analysis_v2.json", "w"), indent=1); print(json.dumps(out, indent=1))
