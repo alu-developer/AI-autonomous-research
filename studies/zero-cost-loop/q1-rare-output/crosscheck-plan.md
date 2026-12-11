@@ -1,3 +1,5 @@
+> **Note (2026-12-11):** this is an independent cross-check, written in a parallel thread at the same time as the canonical recomputation in `amendment-2/`. Cite `amendment-2/results.md`, not this file. The cross-check reproduces the canonical numbers exactly: `../independent-recompute-check.md`.
+
 # Q1 Amendment 2 (2026-12-03): recomputation after the blind design review (written before any recomputed number exists)
 
 Requested by the author ("recompute q1 and q2"). Status: machine-produced, not human-reviewed. The original results and verdicts stay in `results.md` and `results/analysis.json`; the recomputation is reported next to them, never in place of them.
@@ -21,9 +23,9 @@ Requested by the author ("recompute q1 and q2"). Status: machine-produced, not h
 - grad_is v2 beats naive in D (lower bound of naive - grad_is above 0): 0.6.
 
 ## Design review of this amendment
-Required by `docs/design-review.md` before the rerun: `design-review-amendment-2.md`.
+Required by `docs/design-review.md` before the rerun: `crosscheck-design-review.md`.
 
-## Revision after the amendment's design review (2026-12-03, before any recomputed number; review in `design-review-amendment/round1-review.md`)
+## Revision after the amendment's design review (2026-12-03, before any recomputed number; review in `crosscheck-design-review/round1-review.md`)
 The reviewer (fresh Opus subagent, packet = both amendments, code, specs and the retro-review findings) found the N1 fix correct and raised 8 problems for Q1 (3 major). Responses:
 1. (major) Keeping the stored targets leaves the real N2 damage: targets collapse at the bracket, some models lose all rare targets, others count one rare target several times. **Fixed:** full recomputation, `run_main_v2.py`: bracket [-400, 400] (inside the histogram range), all four estimators rerun with their frozen seeds (grad_is v2 with its own stream), same models and target draws. Results in `results_v2/`. The analysis reports rare and distinct rare targets per model and any target still at the bracket. Change 2 above (reuse stored targets, `--no-clipped`) is withdrawn.
 2. (major) H1 is decided by ce_is. **Accepted:** H1 is reported by its frozen rule with the note that H1c is a result about this CE implementation; H1a and H1b are reported as the informative part. The H1 forecast is not scored.
@@ -34,7 +36,7 @@ The reviewer (fresh Opus subagent, packet = both amendments, code, specs and the
 7. (minor) H3 still prints a verdict. **Fixed:** H3 is reported as a descriptive interaction, no verdict.
 8. (minor) Forecasts are not blind. **Accepted:** the forecasts above are not scored.
 
-## Round-2 review of the revised amendment (verdict: run as is, 6 minors; `design-review-amendment/round2-review.md`)
+## Round-2 review of the revised amendment (verdict: run as is, 6 minors; `crosscheck-design-review/round2-review.md`)
 1. Reproduction check: on targets not clipped in v1, the unchanged estimators (naive, gld, ce_is) must reproduce the stored v1 values (rel. tol 1e-9) if their seeds match. **Added:** `compare_v1_v2.py`.
 2. Targets change for clipped draws, so v1 and v2 numbers differ beyond grad_is. **Added:** `compare_v1_v2.py` reports v1 vs v2 means on unclipped targets.
 3. The constant baseline has a design-implied error (about 0.545 in log10 units on rare D targets). **Noted** in the results.

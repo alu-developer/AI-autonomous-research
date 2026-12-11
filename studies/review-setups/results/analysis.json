@@ -450,12 +450,12 @@
     },
     "verdict_gate": {
      "clean_not_run_as_is": 6,
-     "clean_penalised": 2,
+     "clean_penalised": 3,
      "n_clean": 6,
      "flawed_not_run_as_is": 6,
      "n_flawed": 6
     },
-    "discrimination": 0.6666666666666667,
+    "discrimination": 0.5,
     "verified_gate": {
      "clean_blocked": 1,
      "n_clean": 6,
@@ -1025,12 +1025,12 @@
     },
     "verdict_gate": {
      "clean_not_run_as_is": 6,
-     "clean_penalised": 2,
+     "clean_penalised": 3,
      "n_clean": 6,
      "flawed_not_run_as_is": 6,
      "n_flawed": 6
     },
-    "discrimination": 0.6666666666666667,
+    "discrimination": 0.5,
     "verified_gate": {
      "clean_blocked": 1,
      "n_clean": 6,

@@ -1,3 +1,5 @@
+> **Note (2026-12-11):** this is an independent cross-check, written in a parallel thread at the same time as the canonical recomputation in `amendment-2/`. Cite `amendment-2/results.md`, not this file. The cross-check reproduces the canonical numbers exactly: `../independent-recompute-check.md`.
+
 # Q2 Amendment 1 (2026-12-03): recomputation after the blind design review (written before any recomputed number exists)
 
 Requested by the author ("recompute q1 and q2"). Status: machine-produced, not human-reviewed. Original results stay in `results.md` and `results/analysis.json`; the recomputation is reported next to them.

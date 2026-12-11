@@ -12,9 +12,9 @@ def section(text, name):
 
 def verdict_of(text):
     v = section(text, "Verdict").lower()
-    for k in ("run as is", "run after fixes", "redesign"):
-        if k in v[:200]: return k
-    return "unparsed"
+    # Audit fix (2026-12-11): take the verdict keyword that appears first, not the first in a fixed list.
+    hits = [(v[:200].find(k), k) for k in ("run as is", "run after fixes", "redesign") if k in v[:200]]
+    return min(hits)[1] if hits else "unparsed"
 
 
 def main():

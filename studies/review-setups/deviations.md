@@ -1,2 +1,11 @@
 # Deviations and my own errors (dated, appended as they happen)
 - 2026-12-03: three design-review rounds before any review of a study packet (v1 redesign, v2 redesign, v3 run after fixes); all changes logged in `design-review.md`. The paid other-provider arm was offered to the author (decision card, about 4 USD, cap 8 USD) and not run while unanswered.
+- 2026-12-10: prompts were delivered as `instructions.txt` in each review folder (the subagent was told to read it), not inline. Same text for every arm.
+- 2026-12-10: a 5-hour rate limit stopped batch 2; seven reviews (2my8bj, cqnmmg, bu22gk, ey1rjf, 7mpp0x, sdsyzo, d9rdes) were resumed in the same agent context. Their token and time figures cover only the resumed part.
+- 2026-12-10: review qopkri wrote only a stub `review.md`; its full review text from the agent's hand-back was used (marked in the file).
+- 2026-12-10: the primary scorer recorded 3 hedged verdicts as "redesign" in `verdicts_scorer.csv`; the scorer noted that some reviews mention an "AI-strength evaluation". Neither changes a score.
+- 2026-12-10: the author paused the session while adjudicator A ran; adjudicator A was rerun from scratch on 2026-12-11 (partial output discarded). Adjudicators B and C were unaffected.
+- 2026-12-11: second scorer and second adjudicator (me) were **not run**. Planned as an agreement check; kappa would have been undefined anyway (all 60 primary scores "caught"), and the three blind adjudicators independently confirmed every planted-flaw claim. All holds/false judgements therefore rest on one adjudicator per review.
+- 2026-12-11: verdict extraction (my step) was mechanical but not blind to arm.
+- 2026-12-11: results audit found the verdict parser bug (3 rows); fixed by position and analysis rerun, see `results-audit.md`. Pair cost and forecast scoring were not in `analysis.py`; computed in `results.md`.
+- 2026-12-11: Steps 3-4 of framework v1 (discrimination and sanity checks) did not exist when this study was frozen; the round-2 operating-characteristics simulation served as the discrimination check.

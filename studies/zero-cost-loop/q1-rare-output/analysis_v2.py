@@ -4,7 +4,7 @@ FLOOR = 1e-12; BOOT = 10000; SEED = 20261202; ALPHA = 0.0125; RARE = 1e-4; H2_MA
 EST = ["naive", "gld", "ce_is", "grad_is"]
 
 import sys
-if "--alpha95" in sys.argv: ALPHA = 0.025   # report both widths (amendment 2, revised)
+if "--alpha95" in sys.argv: ALPHA = 0.025   # report both widths (crosscheck plan)
 
 def load(fam):
     return [json.loads(l) for l in open(f"results_v2/{fam}.jsonl")]
@@ -72,6 +72,6 @@ if __name__ == "__main__":
     v["H1_note"] = "H1c (naive - ce_is) is a result about this CE implementation; H1a and H1b are the informative parts"
     out["per_model_rare"] = {f: {str(s): {"rare": sum(1 for x in S[f] if x["seed"] == s and rare(x)), "distinct_rare": len({round(x["p"], 15) for x in S[f] if x["seed"] == s and rare(x)})} for s in sorted({r["seed"] for r in load(f)})} for f in S}  # all seeds, including ones whose targets were all excluded
     out["n_at_bracket"] = {f: sum(r.get("at_bracket", False) for r in load(f)) for f in S}
-    out["frozen_rule_output"] = v  # renamed from "verdicts" (amendment-2 round-2 minor): rule outputs, read with the labels
+    out["frozen_rule_output"] = v  # renamed from "verdicts" (crosscheck round-2 minor): rule outputs, read with the labels
     json.dump(out, open("results_v2/analysis_95.json" if "--alpha95" in sys.argv else "results_v2/analysis.json", "w"), indent=1)
     print(json.dumps(out, indent=1))

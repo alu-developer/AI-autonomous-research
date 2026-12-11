@@ -1,4 +1,4 @@
-"""Amendment 1 analysis for Q2: frozen analysis.py with 97.5% intervals and 10,000 H3 resamples (as the spec says). Verdicts by the frozen rules plus a reading label per hypothesis (amendment-1.md, revised). Writes results/analysis_v2.json."""
+"""Amendment 1 analysis for Q2: frozen analysis.py with 97.5% intervals and 10,000 H3 resamples (as the spec says). Verdicts by the frozen rules plus a reading label per hypothesis (crosscheck-plan.md, revised). Writes results/analysis_v2.json."""
 import json, numpy as np
 SEED = 20261202; BOOT = 10000; ALPHA = 0.0125
 recs = [json.loads(l) for l in open("results/q2.jsonl")]

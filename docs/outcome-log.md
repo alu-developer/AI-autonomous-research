@@ -4,6 +4,7 @@ One entry per finished study (step 11 in `rules.md`). Purpose: the project's goa
 
 | Date | Study | Who should read it | Where it went | Cost | Checks reached | Changed anything? |
 |---|---|---|---|---|---|---|
+| 2026-12-11 | Review-setups study (`studies/review-setups/`) and Q1/Q2 cross-check | this project; builders of AI-scientist pipelines | nowhere | 0 EUR | design review 3 rounds; script verdicts; blind results audit | not yet; framework proposals await the author's choice |
 | 2026-12-03 | Zero-cost loop Q1-Q3 + amendment 2 (`studies/zero-cost-loop/`) | interpretability researchers (toy-scale, modest) | nowhere | 0 EUR | frozen specs; design review retro and for amendment 2; script verdicts | not known; nothing sent |
 | 2026-12-03 | Blind design-review test (`studies/zero-cost-loop/design-review-test/`) | this project; builders of AI-scientist pipelines | nowhere | 0 EUR | frozen plan; no control design | yes, internally: the design review became mandatory |
 | 2026-12-02 | Meta-study: which open questions fit AI (`studies/open-questions-ai-fit/`) | this project (topic choice) | nowhere | 0 EUR | frozen spec, single rater | yes, internally: direction moved to AI-safety experiments |
