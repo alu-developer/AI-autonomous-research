@@ -2,6 +2,7 @@
 
 ## 2026-12-11 (framework changes approved by the author)
 - Author approved proposals 1-4, 6-8, 11 (without drafting messages) and the known-limits update; rejected 12 (paid other-family reviewer); 5 and 9 asked about, pending. Applied: verified-critical gate instead of the reviewer's verdict, one fresh reviewer by default (`docs/design-review.md`); parallel-work check (step 1); validated controls (step 3); `sanity.required_inputs` (step 4); calibrated planted flaws for framework tests; outcome step names an outlet; PRs always against main (my own rule, no action for the author).
+- Later the same day the author approved 5 (tests cover glue code), 9 (a new design-review round only after a verified critical problem) and skipping the second scorer/adjudicator for internal method studies; applied.
 - Results-audit validation (`studies/results-audit-validation/`): 5/5 planted bugs caught, 0 false alarms on the clean copy. Known limits updated.
 
 ## 2026-12-11 (review-setups study done; Q1/Q2 cross-check)
