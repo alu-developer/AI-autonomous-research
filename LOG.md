@@ -1,5 +1,10 @@
 # Decision log (newest first)
 
+## 2026-12-14 (pre-run go/no-go gate added and retested)
+- Author approved one small framework change and a retest ("you can change and test it"). Gap found: `discrimination.check` existed, but both recent studies passed it and still ended undecided, which their pilots and design reviews had predicted; the problem was "accepted as limit" and the study ran. Change: rules step 3 now requires an expected world from the pilot at the safeguard effect (planted into resampled pilot records where possible), and each primary hypothesis decisive in >= 80% of its runs (`discrimination.gate`, `decisive_rate`, `safeguard`); otherwise more data, a redesign, or "estimate only" before the freeze. Tests added.
+- Retest (`studies/pre-run-gate-retest/`, spec frozen in 7a1c20d before computing, 0 EUR): the gate flagged 4 of 4 primary decisions that ended undecided (sandbagging H2 x2, review-setups D1, D5) and wrongly blocked 1 of 2 that ended decisive (zero_accuracy_explicit H1). No money would have been saved; the seed-dependent H2 verdict that the audit withdrew would not have existed. Not human-reviewed.
+- Coordination: a duplicate thread did the same work in parallel and was stopped; nothing of it was pushed.
+
 ## 2026-12-14 (sandbagging study: main run, verdicts, audit, report)
 - Main run on the author's PC (author approved pushing the data, decision card): 400 questions entered, 12,000 responses, 0 failed calls; study total 4.86 USD.
 - Frozen verdicts: zero_accuracy_explicit H1 supported (neutral recall 0.895 [0.676, 0.983]), H2 printed not_cue_dependent; off_by_one H1 not_supported (0.157), H2 inconclusive. Both prompts passed the manipulation check.

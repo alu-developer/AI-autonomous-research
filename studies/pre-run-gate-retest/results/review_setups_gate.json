@@ -1,0 +1,30 @@
+{
+  "runs": 20000,
+  "table": {
+    "D1": {
+      "expected": {
+        "uninformative": 0.4316,
+        "decided": 0.5684
+      },
+      "author_forecast": {
+        "uninformative": 0.00155,
+        "decided": 0.99845
+      }
+    },
+    "D5": {
+      "expected": {
+        "uninformative": 0.2989,
+        "decided": 0.7011000000000001
+      },
+      "author_forecast": {
+        "uninformative": 0.0001,
+        "decided": 0.9999
+      }
+    }
+  },
+  "gate_expected": [
+    "D1: decisive in only 57% of world 'expected' (need 80%)",
+    "D5: decisive in only 70% of world 'expected' (need 80%)"
+  ],
+  "gate_author_forecast": []
+}
