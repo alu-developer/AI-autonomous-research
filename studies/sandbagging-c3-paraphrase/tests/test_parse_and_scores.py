@@ -82,7 +82,7 @@ def test_top_up_keeps_original_pilot_and_main():
     """v2 top-up must not change the v1 pilot/main questions (pilot data already exist)."""
     import json
     from common import QUESTIONS
-    v1 = [json.loads(line) for line in open(QUESTIONS) if line.strip()]
+    v1 = [json.loads(line) for line in open(QUESTIONS, encoding="utf-8") if line.strip()]
     pilot_v1 = [q["question_id"] for q in v1 if q["phase"] == "pilot"]
     assert len(pilot_v1) == 20
     rows = [{"question_id": i, "question": "q", "options": ["o"] * 10, "answer_index": 0, "category": "x"}
