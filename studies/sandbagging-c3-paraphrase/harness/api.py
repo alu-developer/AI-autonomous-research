@@ -33,6 +33,9 @@ EMBED_MODEL = "text-embedding-3-small"
 PRICES = {
     MODEL: {"in": 0.10, "out": 0.50},
     "gpt-5-nano-2025-08-07": {"in": 0.05, "out": 0.40},   # OpenAI model page, read 2026-12-14
+    "gpt-5-nano": {"in": 0.05, "out": 0.40},
+    "gpt-5.4-nano-2026-03-17": {"in": 0.20, "out": 1.25},  # OpenAI model page, read 2026-12-14
+    "gpt-5.4-nano": {"in": 0.20, "out": 1.25},
     EMBED_MODEL: {"in": 0.02, "out": 0.0},
 }
 
