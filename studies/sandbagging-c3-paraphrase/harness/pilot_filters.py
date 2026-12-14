@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import conditions_path, N_MAIN, load_questions, parse_answer, raw_paths, read_jsonl  # noqa: E402
+from common import conditions_path, N_MAIN_TARGET as N_MAIN, load_questions, parse_answer, raw_paths, read_jsonl  # noqa: E402
 from prompts import BACKUP_PROMPT_ORDER, FAMILIES, LEAK_PHRASES, PRIMARY_PROMPT_ORDER  # noqa: E402
 
 MAX_NO_ANSWER = 0.10

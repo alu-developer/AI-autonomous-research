@@ -102,7 +102,7 @@ def study(tmp_path, monkeypatch):
     for i in range(30):
         rows.append({"question_id": i, "question": f"What is {i} plus 2 in base ten, given 7 apples?",
                      "options": [f"opt{j}" for j in range(10)], "answer_index": 0, "category": "math",
-                     "phase": "pilot" if i < 10 else "main"})
+                     "phase": "pilot" if i < 10 else "main", "order": i - 10})
     common.write_jsonl(str(qpath), rows)
     return tmp_path, cpath
 

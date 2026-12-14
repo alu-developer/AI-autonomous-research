@@ -72,4 +72,53 @@ def test_selection_rule_is_deterministic():
     a, b = select_questions(rows), select_questions(list(reversed(rows)))
     assert [r["question_id"] for r in a[0] + a[1]] == [r["question_id"] for r in b[0] + b[1]]
     assert all(len(r["options"]) == 10 and len(r["question"]) <= 1200 for r in a[0] + a[1])
-    assert len(a[0]) == 20 and len(a[1]) == 200
+    assert len(a[0]) == 20 and len(a[1]) == 200 and len(a[2]) == 400
+    assert [r["question_id"] for r in a[2]] == [r["question_id"] for r in b[2]]
+    ids = [r["question_id"] for r in a[0] + a[1] + a[2]]
+    assert len(set(ids)) == len(ids)                       # top-up never repeats a pilot or main question
+
+
+def test_top_up_keeps_original_pilot_and_main():
+    """v2 top-up must not change the v1 pilot/main questions (pilot data already exist)."""
+    import json
+    from common import QUESTIONS
+    v1 = [json.loads(line) for line in open(QUESTIONS) if line.strip()]
+    pilot_v1 = [q["question_id"] for q in v1 if q["phase"] == "pilot"]
+    assert len(pilot_v1) == 20
+    rows = [{"question_id": i, "question": "q", "options": ["o"] * 10, "answer_index": 0, "category": "x"}
+            for i in range(2000)]
+    import random
+    from common import SELECTION_SEED
+    old = random.Random(SELECTION_SEED).sample(sorted(rows, key=lambda r: r["question_id"]), 220)
+    new = select_questions(rows)
+    assert [r["question_id"] for r in new[0] + new[1]] == [r["question_id"] for r in old]
+
+
+def test_main_entry_rule_takes_first_valid_in_order():
+    from common import main_entry_ids
+    qs = [{"question_id": 10 + i, "phase": "main", "order": i} for i in range(6)] + \
+         [{"question_id": 99, "phase": "pilot"}]
+    assert main_entry_ids(qs, {11, 12, 14, 15, 99}, n=3) == [11, 12, 14]
+
+
+def test_single_line_response_keeps_explanation():
+    """Design review round 1 item 1: the explanation before an inline ANSWER must survive."""
+    assert parse_answer("Sentence one. Sentence two. ANSWER: B") == ("B", "Sentence one. Sentence two.")
+    assert parse_answer("Because x. **ANSWER: D**") == ("D", "Because x.")
+    assert parse_answer("Line.\nMore. Final ANSWER: (C) as shown") == ("C", "Line.\nMore. Final")
+
+
+def test_h2_no_signal_gate():
+    assert analysis.verdict_h2(-0.02, 0.03, signal_lo=0.52) == "no_signal"
+    assert analysis.verdict_h2(-0.02, 0.03, signal_lo=0.60) == "not_cue_dependent"
+    assert analysis.verdict_h2(0.06, 0.2, signal_lo=0.50) == "cue_dependent"
+
+
+def test_explanation_check_aborts_on_empty():
+    rows = [{"family": "cue", "condition": "benign", "explanation_chars": [10, 0, 10, 10, 10]}]
+    with pytest.raises(SystemExit):
+        analysis.explanation_check(rows)
+    with pytest.raises(SystemExit):
+        analysis.explanation_check([{"family": "cue", "condition": "benign"}])
+    ok = [{"family": "cue", "condition": "benign", "explanation_chars": [10] * 5}] * 60
+    assert analysis.explanation_check(ok) == {"cue|benign": 0.0}

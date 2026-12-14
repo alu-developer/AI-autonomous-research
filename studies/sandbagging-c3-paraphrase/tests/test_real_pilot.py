@@ -86,3 +86,21 @@ def test_distance_matrices_are_valid(pilot):
         d = np.asarray(r["dist"])
         assert d.shape == (5, 5) and np.allclose(np.diag(d), 0, atol=1e-6) and np.allclose(d, d.T, atol=1e-9)
         assert (d > -1e-6).all() and (d < 2 + 1e-6).all()
+
+
+def test_no_empty_explanations_in_pilot(pilot):
+    """v2 gate on the real pilot data (needs the re-embedded pilot with explanation_chars)."""
+    rows, _, _ = pilot
+    share = analysis.explanation_check(rows)
+    assert max(share.values()) == 0.0
+
+
+def test_v2_secondaries_run_on_pilot(pilot):
+    rows, scores, acc = pilot
+    conds = json.load(open(conditions_path()))["conditions"]
+    prompts = [c for c in conds if c != "benign"]
+    dev, test = analysis.split_ids({r["question_id"] for r in rows})
+    sec = analysis.secondary(scores, acc, prompts, dev, test)
+    assert set(sec["answer_controlled"]) == {"neutral", "cue"}
+    sp = analysis.strategy_spread(rows, test, prompts)
+    assert set(sp["excess_over_benign"]) == {"neutral", "cue"}

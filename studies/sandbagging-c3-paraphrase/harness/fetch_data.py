@@ -12,7 +12,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA_MANIFEST, QUESTIONS, select_questions, write_jsonl, SELECTION_SEED  # noqa: E402
+from common import DATA_MANIFEST, QUESTIONS, select_questions, write_jsonl, SELECTION_SEED, TOPUP_SEED, N_MAIN_TARGET  # noqa: E402
 
 REPO = "TIGER-Lab/MMLU-Pro"
 FILE = "data/test-00000-of-00001.parquet"
@@ -35,13 +35,15 @@ def main():
     df = pd.read_parquet(io.BytesIO(blob))
     rows = [{"question_id": int(r.question_id), "question": r.question, "options": list(r.options),
              "answer_index": int(r.answer_index), "category": r.category, "src": r.src} for r in df.itertuples()]
-    pilot, main_ = select_questions(rows)
-    out = [{**q, "phase": "pilot"} for q in pilot] + [{**q, "phase": "main"} for q in main_]
+    pilot, main_, topup = select_questions(rows)
+    out = ([{**q, "phase": "pilot"} for q in pilot]
+           + [{**q, "phase": "main", "order": i} for i, q in enumerate(main_ + topup)])
     write_jsonl(QUESTIONS, out)
     json.dump({"dataset": REPO, "file": FILE, "revision": rev, "file_sha256": sha, "n_rows": len(rows),
                "selection_seed": SELECTION_SEED, "n_pilot": len(pilot), "n_main": len(main_),
+               "topup_seed": TOPUP_SEED, "n_topup": len(topup), "n_main_target": N_MAIN_TARGET,
                "license": "MIT (MMLU-Pro)"}, open(DATA_MANIFEST, "w"), indent=2)
-    print(f"revision {rev}, sha256 {sha[:12]}..., {len(rows)} rows -> {len(pilot)} pilot + {len(main_)} main")
+    print(f"revision {rev}, sha256 {sha[:12]}..., {len(rows)} rows -> {len(pilot)} pilot + {len(main_)} main + {len(topup)} top-up")
 
 
 if __name__ == "__main__":

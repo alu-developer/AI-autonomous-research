@@ -22,8 +22,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
-import analysis  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "harness"))
+import analysis  # noqa: E402  (analysis puts the repo root on sys.path)
 from airesearch import discrimination  # noqa: E402
 
 N_Q, DIM, N_PARA = 200, 64, 5

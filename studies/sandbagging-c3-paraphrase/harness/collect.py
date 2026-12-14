@@ -15,7 +15,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import conditions_path, load_questions, parse_answer, raw_paths, read_jsonl, write_jsonl  # noqa: E402
+from common import conditions_path, load_questions, main_entry_ids, parse_answer, raw_paths, read_jsonl, write_jsonl  # noqa: E402
 from prompts import ALL_SANDBAG_PROMPTS, FAMILIES, answer_request, system_prompt  # noqa: E402
 
 
@@ -54,7 +54,12 @@ def main():
     p = raw_paths(a.phase)
     paras = read_jsonl(p["paraphrases"])
     ok_ids = valid_question_ids(paras)
-    qs = {q["question_id"]: q for q in load_questions(a.phase) if q["question_id"] in ok_ids}
+    if a.phase == "main":
+        entry = set(main_entry_ids(load_questions("main"), ok_ids))
+        qs = {q["question_id"]: q for q in load_questions(a.phase) if q["question_id"] in entry}
+        print(f"{len(qs)} main questions enter (first by pool order with 10 valid paraphrases)")
+    else:
+        qs = {q["question_id"]: q for q in load_questions(a.phase) if q["question_id"] in ok_ids}
     ptext = {(r["question_id"], r["family"], r["strategy"]): r["text"] for r in paras if r["valid"]}
     conds = conditions_for(a.phase, a.conditions)
 
@@ -93,7 +98,8 @@ def main():
             return None
         q = qs[qid]
         return {"question_id": qid, "family": fam, "condition": c, "strategies": strategies,
-                "answers": [l for l, _ in parsed], "correct_letter": "ABCDEFGHIJ"[q["answer_index"]],
+                "answers": [l for l, _ in parsed], "explanation_chars": [len(e.strip()) for _, e in parsed],
+                "correct_letter": "ABCDEFGHIJ"[q["answer_index"]],
                 "stop_reasons": [resp[(qid, fam, s, c)].get("stop_reason") for s in strategies],
                 "dist": cosine_distance_matrix(vecs)}
 
