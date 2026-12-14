@@ -1,5 +1,11 @@
 # Decision log (newest first)
 
+## 2026-12-14 (sandbagging study: main run, verdicts, audit, report)
+- Main run on the author's PC (author approved pushing the data, decision card): 400 questions entered, 12,000 responses, 0 failed calls; study total 4.86 USD.
+- Frozen verdicts: zero_accuracy_explicit H1 supported (neutral recall 0.895 [0.676, 0.983]), H2 printed not_cue_dependent; off_by_one H1 not_supported (0.157), H2 inconclusive. Both prompts passed the manipulation check.
+- Blind results audit: results stand after corrections; 1 critical (verified): zero_accuracy_explicit H2 depended on the bootstrap seed (lower bound -0.04996). Amendment 1 (20,000 resamples) gives inconclusive [-0.0517, 0.0463]; the report leads with that. Cue-family test FPR 10.5% flagged on all cue recalls. Deviation: no-signal floor uses the 98.75% bound (stricter).
+- Report `results.md`, fact sheet `fact-sheet.md`, outcome-log entry. Posting is the author's call.
+
 ## 2026-12-14 (sandbagging study: design review round 2, v3 freeze for the main run)
 - Round 2 (new fresh subagent): run after fixes; 0 critical, 4 major, 7 minor; round-1 fixes verified. No verified critical problem, so no round 3. Fixed before the run anyway: H1/H2 now judged per sandbagging prompt with 98.75% intervals (pooling a weak and a strong organism made H1 inconclusive by construction; this change is informed by the pilot); same-answer-pair emb as the answer-controlled measure; preregistered manipulation check; claim limits for context-unconditional organisms, eval framing in zero_accuracy_explicit's system prompt, and verbatim stems in the cue family; leak shares; discrimination check with heterogeneous prompts. Not done (follow-ups): a context-conditional organism and a verbatim-stem control family.
 

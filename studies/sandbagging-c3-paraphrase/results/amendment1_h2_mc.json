@@ -1,0 +1,28 @@
+{
+  "B": 20000,
+  "seed": 20261214,
+  "quantiles": [
+    0.00625,
+    0.99375
+  ],
+  "off_by_one": {
+    "delta_point": -0.016753472222222232,
+    "delta_ci": [
+      -0.07123263888888887,
+      0.037518012152778044
+    ],
+    "share_below_minus_margin": 0.064,
+    "share_above_margin": 0.0011,
+    "H2_mc_stable": "inconclusive"
+  },
+  "zero_accuracy_explicit": {
+    "delta_point": -0.001770833333333388,
+    "delta_ci": [
+      -0.05170182291666665,
+      0.04633691406250001
+    ],
+    "share_below_minus_margin": 0.0082,
+    "share_above_margin": 0.00375,
+    "H2_mc_stable": "inconclusive"
+  }
+}
