@@ -1,5 +1,13 @@
 # Decision log (newest first)
 
+## 2026-12-14 (rerun of the free inconclusive studies through the full framework with the gate)
+- Author asked to actually rerun (the PR 12 retest had only simulated the gate). Branch rerun-with-gate, based on pre-run-gate (PR 12, unmerged), PR against main. 0 EUR; free subagents only. Paid candidates: none (all three were free).
+- Q3: gate fired on H3a (6,000 seeds). Design review round 1 (critical, verified): E[D] = 0 by exchangeability, so H3a is a code check, not a verdict; the gate had sized the study for an impossible world. Round 2: 0 critical. Main run 1,100 models: H1, H2 supported, H3b negative, check passes (99.17% intervals). Results audit: results stand, 4 minor.
+- Q2: gate fired (ceiling). v1 calibration chose m_train 32 (gate: 160 per type). Design review (2 critical, verified): nets no longer compute the target; H2/H3 decided by gxi_signed. v2 calibration (nets must compute the target): no valid off-ceiling setting. Not run (rules step 3).
+- Review setups: gate fails on its own data (0% decisive); after calibration it would pass, but D1 gives a false "add Sonnet" in 32% of null worlds. Not run; a calibrated rerun (about 250-300 reviews) is the author's call.
+- Findings about the gate and proposals P1-P4 (not applied): `studies/gate-rerun/results.md`.
+- Mistakes of mine, caught before any main data: an import collision ran the original Q2 main run into scratch folders (deleted; original data untouched); module-name collisions broke the full test suite (renamed). Tests: all pass.
+
 ## 2026-12-14 (pre-run go/no-go gate added and retested)
 - Author approved one small framework change and a retest ("you can change and test it"). Gap found: `discrimination.check` existed, but both recent studies passed it and still ended undecided, which their pilots and design reviews had predicted; the problem was "accepted as limit" and the study ran. Change: rules step 3 now requires an expected world from the pilot at the safeguard effect (planted into resampled pilot records where possible), and each primary hypothesis decisive in >= 80% of its runs (`discrimination.gate`, `decisive_rate`, `safeguard`); otherwise more data, a redesign, or "estimate only" before the freeze. Tests added.
 - Retest (`studies/pre-run-gate-retest/`, spec frozen in 7a1c20d before computing, 0 EUR): the gate flagged 4 of 4 primary decisions that ended undecided (sandbagging H2 x2, review-setups D1, D5) and wrongly blocked 1 of 2 that ended decisive (zero_accuracy_explicit H1). No money would have been saved; the seed-dependent H2 verdict that the audit withdrew would not have existed. Not human-reviewed.

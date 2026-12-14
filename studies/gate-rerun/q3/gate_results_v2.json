@@ -1,0 +1,221 @@
+{
+ "pilot_means": {
+  "indep|0.0": -0.08942347291920336,
+  "indep|0.01": 0.12013183281314872,
+  "corr|0.0": 0.9478504270679141,
+  "corr|0.01": 1.2584820661761797,
+  "anti|0.0": -0.7441440087090779,
+  "anti|0.01": -0.8946788863924696
+ },
+ "pilot_sd": {
+  "indep|0.0": 0.5710888124948658,
+  "indep|0.01": 0.5237292976486831,
+  "corr|0.0": 0.1564110924032529,
+  "corr|0.01": 0.0796863457270492,
+  "anti|0.0": 0.18803048319376392,
+  "anti|0.01": 0.17252542755897246
+ },
+ "safeguard_shift": {
+  "indep|0.0": -0.0887375766551825,
+  "indep|0.01": 0.0,
+  "corr|0.0": -0.023793926364446105,
+  "corr|0.01": -0.0121026365105803,
+  "anti|0.0": 0.027516517789015205,
+  "anti|0.01": 0.0
+ },
+ "corr0_upper_safeguard": 0.9722133831192376,
+ "by_n": {
+  "30": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "expected_h2": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     },
+     "indep_mean0": {
+      "supported": 1.0
+     }
+    },
+    "H2": {
+     "expected": {
+      "supported": 1.0
+     },
+     "expected_h2": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     },
+     "indep_mean0": {
+      "supported": 1.0
+     }
+    },
+    "H3a_check": {
+     "expected": {
+      "inconclusive": 0.965,
+      "artifact": 0.035
+     },
+     "expected_h2": {
+      "inconclusive": 0.99,
+      "artifact": 0.01
+     },
+     "point": {
+      "inconclusive": 1.0
+     },
+     "indep_mean0": {
+      "inconclusive": 1.0
+     }
+    },
+    "H3b": {
+     "expected": {
+      "negative": 1.0
+     },
+     "expected_h2": {
+      "negative": 1.0
+     },
+     "point": {
+      "negative": 1.0
+     },
+     "indep_mean0": {
+      "negative": 1.0
+     }
+    }
+   },
+   "gate_problems": []
+  },
+  "100": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "expected_h2": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     },
+     "indep_mean0": {
+      "supported": 1.0
+     }
+    },
+    "H2": {
+     "expected": {
+      "supported": 1.0
+     },
+     "expected_h2": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     },
+     "indep_mean0": {
+      "supported": 1.0
+     }
+    },
+    "H3a_check": {
+     "expected": {
+      "inconclusive": 0.98,
+      "artifact": 0.02
+     },
+     "expected_h2": {
+      "inconclusive": 0.99,
+      "artifact": 0.01
+     },
+     "point": {
+      "inconclusive": 0.975,
+      "null": 0.025
+     },
+     "indep_mean0": {
+      "inconclusive": 0.905,
+      "null": 0.095
+     }
+    },
+    "H3b": {
+     "expected": {
+      "negative": 1.0
+     },
+     "expected_h2": {
+      "negative": 1.0
+     },
+     "point": {
+      "negative": 1.0
+     },
+     "indep_mean0": {
+      "negative": 1.0
+     }
+    }
+   },
+   "gate_problems": []
+  },
+  "600": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "expected_h2": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     },
+     "indep_mean0": {
+      "supported": 1.0
+     }
+    },
+    "H2": {
+     "expected": {
+      "supported": 1.0
+     },
+     "expected_h2": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     },
+     "indep_mean0": {
+      "supported": 1.0
+     }
+    },
+    "H3a_check": {
+     "expected": {
+      "inconclusive": 0.9,
+      "artifact": 0.1
+     },
+     "expected_h2": {
+      "inconclusive": 0.93,
+      "artifact": 0.07
+     },
+     "point": {
+      "null": 0.5,
+      "inconclusive": 0.5
+     },
+     "indep_mean0": {
+      "null": 1.0
+     }
+    },
+    "H3b": {
+     "expected": {
+      "negative": 1.0
+     },
+     "expected_h2": {
+      "negative": 1.0
+     },
+     "point": {
+      "negative": 1.0
+     },
+     "indep_mean0": {
+      "negative": 1.0
+     }
+    }
+   },
+   "gate_problems": []
+  }
+ }
+}

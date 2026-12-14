@@ -1,0 +1,189 @@
+{
+ "15": {
+  "table": {
+   "D1": {
+    "pilot": {
+     "uninformative": 1.0
+    },
+    "calibrated_0.5": {
+     "recommend Opus + Sonnet": 0.3371,
+     "recommend two fresh Opus": 0.0194,
+     "no detectable difference": 0.6417,
+     "uninformative": 0.0017
+    },
+    "calibrated_0.6": {
+     "no detectable difference": 0.6481,
+     "recommend Opus + Sonnet": 0.3198,
+     "recommend two fresh Opus": 0.0123,
+     "uninformative": 0.0197
+    },
+    "calibrated_0.7": {
+     "recommend Opus + Sonnet": 0.275,
+     "no detectable difference": 0.6071,
+     "uninformative": 0.112,
+     "recommend two fresh Opus": 0.0058
+    },
+    "calibrated_0.6_sonnet+0.15": {
+     "recommend Opus + Sonnet": 0.7013,
+     "no detectable difference": 0.261,
+     "uninformative": 0.0372,
+     "recommend two fresh Opus": 0.0005
+    }
+   },
+   "D5": {
+    "pilot": {
+     "uninformative": 1.0
+    },
+    "calibrated_0.5": {
+     "two fresh reviewers worth it": 0.5434,
+     "one suffices": 0.4564,
+     "uninformative": 0.0002
+    },
+    "calibrated_0.6": {
+     "two fresh reviewers worth it": 0.5018,
+     "one suffices": 0.4954,
+     "uninformative": 0.0028
+    },
+    "calibrated_0.7": {
+     "one suffices": 0.5848,
+     "two fresh reviewers worth it": 0.3892,
+     "uninformative": 0.026
+    },
+    "calibrated_0.6_sonnet+0.15": {
+     "one suffices": 0.4991,
+     "two fresh reviewers worth it": 0.498,
+     "uninformative": 0.0029
+    }
+   }
+  },
+  "gate": {
+   "pilot": [
+    "D1: decisive in only 0% of world 'pilot' (need 80%)",
+    "D5: decisive in only 0% of world 'pilot' (need 80%)"
+   ],
+   "calibrated_0.5": [],
+   "calibrated_0.6": [],
+   "calibrated_0.7": [],
+   "calibrated_0.6_sonnet+0.15": []
+  }
+ },
+ "30": {
+  "table": {
+   "D1": {
+    "pilot": {
+     "uninformative": 1.0
+    },
+    "calibrated_0.5": {
+     "no detectable difference": 0.7403,
+     "recommend Opus + Sonnet": 0.2586,
+     "recommend two fresh Opus": 0.0011
+    },
+    "calibrated_0.6": {
+     "no detectable difference": 0.7695,
+     "recommend Opus + Sonnet": 0.2301,
+     "recommend two fresh Opus": 0.0003,
+     "uninformative": 0.0001
+    },
+    "calibrated_0.7": {
+     "no detectable difference": 0.8261,
+     "recommend Opus + Sonnet": 0.1698,
+     "uninformative": 0.004,
+     "recommend two fresh Opus": 0.0001
+    },
+    "calibrated_0.6_sonnet+0.15": {
+     "recommend Opus + Sonnet": 0.7447,
+     "no detectable difference": 0.255,
+     "uninformative": 0.0003
+    }
+   },
+   "D5": {
+    "pilot": {
+     "uninformative": 1.0
+    },
+    "calibrated_0.5": {
+     "two fresh reviewers worth it": 0.4872,
+     "one suffices": 0.5127
+    },
+    "calibrated_0.6": {
+     "one suffices": 0.5654,
+     "two fresh reviewers worth it": 0.4346
+    },
+    "calibrated_0.7": {
+     "two fresh reviewers worth it": 0.2847,
+     "one suffices": 0.7125,
+     "uninformative": 0.0028
+    },
+    "calibrated_0.6_sonnet+0.15": {
+     "one suffices": 0.5671,
+     "two fresh reviewers worth it": 0.4329
+    }
+   }
+  },
+  "gate": {
+   "pilot": [
+    "D1: decisive in only 0% of world 'pilot' (need 80%)",
+    "D5: decisive in only 0% of world 'pilot' (need 80%)"
+   ],
+   "calibrated_0.5": [],
+   "calibrated_0.6": [],
+   "calibrated_0.7": [],
+   "calibrated_0.6_sonnet+0.15": []
+  }
+ },
+ "60": {
+  "table": {
+   "D1": {
+    "pilot": {
+     "uninformative": 1.0
+    },
+    "calibrated_0.5": {
+     "no detectable difference": 0.8394,
+     "recommend Opus + Sonnet": 0.1605
+    },
+    "calibrated_0.6": {
+     "no detectable difference": 0.8643,
+     "recommend Opus + Sonnet": 0.1356
+    },
+    "calibrated_0.7": {
+     "no detectable difference": 0.92,
+     "recommend Opus + Sonnet": 0.08
+    },
+    "calibrated_0.6_sonnet+0.15": {
+     "recommend Opus + Sonnet": 0.8157,
+     "no detectable difference": 0.1843
+    }
+   },
+   "D5": {
+    "pilot": {
+     "uninformative": 1.0
+    },
+    "calibrated_0.5": {
+     "two fresh reviewers worth it": 0.4359,
+     "one suffices": 0.564
+    },
+    "calibrated_0.6": {
+     "one suffices": 0.6458,
+     "two fresh reviewers worth it": 0.3541
+    },
+    "calibrated_0.7": {
+     "two fresh reviewers worth it": 0.1747,
+     "one suffices": 0.8253
+    },
+    "calibrated_0.6_sonnet+0.15": {
+     "one suffices": 0.6375,
+     "two fresh reviewers worth it": 0.3624
+    }
+   }
+  },
+  "gate": {
+   "pilot": [
+    "D1: decisive in only 0% of world 'pilot' (need 80%)",
+    "D5: decisive in only 0% of world 'pilot' (need 80%)"
+   ],
+   "calibrated_0.5": [],
+   "calibrated_0.6": [],
+   "calibrated_0.7": [],
+   "calibrated_0.6_sonnet+0.15": []
+  }
+ }
+}
