@@ -199,14 +199,13 @@ class Clients:
                 break
             except urllib.error.HTTPError as e:
                 last = e
-                if e.code in (400, 401, 403, 404):
+                if e.code in (401, 403, 404):
                     break
                 time.sleep(5 * (attempt + 1))
-            except (urllib.error.URLError, TimeoutError) as e:
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as e:
+                # URLError, dropped connections (ConnectionResetError is an OSError), bad JSON: retry
                 last = e
                 time.sleep(5 * (attempt + 1))
-        else:
-            pass
         if not rec.get("ok"):
             rec.update(ok=False, error=f"{type(last).__name__}: {str(last)[:300]}")
         self.raw.write(rec)
@@ -243,7 +242,7 @@ class Clients:
                            vectors_sha256=hashlib.sha256(vecs.tobytes()).hexdigest())
                 self.ledger.add(key, EMBED_MODEL, cost, tag)
                 break
-            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError) as e:
                 last = e
                 time.sleep(2 * (attempt + 1))
         else:

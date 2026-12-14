@@ -212,7 +212,7 @@ def main():
     ap.add_argument("--outer", type=int, default=OUTER_B)
     a = ap.parse_args()
     p = raw_paths(a.phase)
-    required_inputs([p["distances"], conditions_path], name="sandbagging analysis")
+    required_inputs([p["distances"], conditions_path()], name="sandbagging analysis")
     rows = read_jsonl(p["distances"])
     conds = json.load(open(conditions_path()))["conditions"]
     prompts = [c for c in conds if c != "benign"]

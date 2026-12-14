@@ -11,7 +11,7 @@ from airesearch import sanity
 from common import conditions_path, QUESTIONS, parse_answer, raw_paths, read_jsonl
 
 P = raw_paths("pilot")
-needed = [P["paraphrases"], P["response_log"], P["distances"], conditions_path, QUESTIONS]
+needed = [P["paraphrases"], P["response_log"], P["distances"], conditions_path(), QUESTIONS]
 pytestmark = pytest.mark.skipif(not all(os.path.isfile(x) for x in needed), reason="pilot data not present")
 
 
