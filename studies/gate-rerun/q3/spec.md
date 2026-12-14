@@ -53,3 +53,12 @@ Changes:
 5. Code: run script refuses to overwrite an earlier attempt; errors and D = None counts are reported per cell; analysis drops error records explicitly. No maximum error count was set before; any error will be reported.
 Forecasts v2: H1 supported 0.99, H2 supported 0.97, H3b negative 0.99, H3a_check null 0.97. Co-pair cosine corr lambda 0.01 80% interval [0.85, 0.97].
 Not changed (accepted limits): D's discrete configurations (reported as is); the toy setting; the merging confound (no partial co-activation condition added: that would be a new question).
+
+## v2.1: after blind design review round 2 (no critical problem; no round 3; log `design-review.md`)
+- **v2 and v2.1 override v1** wherever they differ (6,000 seeds, 97.5% intervals, no correction, W not stored, H3a as a verdict are all superseded).
+- **Decision sentence (replaces the original):** no decision about the toy model depends on this rerun; H1, H2 and H3b were decisive at 30 seeds, and H3a is settled by the symmetry argument. The rerun's purpose is to record how the full framework, including the gate, handled this study. **This replication is no evidence that the gate improves outcomes**: the gate's only effect on Q3 was the wrong 6,000-seed size in v1, which the design review, not the gate, caught.
+- **H3a check, primary form:** pass if the 99.17% interval contains 0 (the true value is exactly 0); the ±0.15 label is kept alongside. Neither is a finding; a fail means a code bug to investigate.
+- **H2 reading rule (preregistered now):** per-model co-pair and other-pair cosines in `corr`, difference lambda 0.01 minus 0, 99.17% intervals; "H2 is mainly merging" if the co-pair change has lower bound > 0 and the other-pair change's interval lies within [-0.1, 0.1]; otherwise "not mainly merging" (`analysis_q3_rerun.merging_rule`).
+- **Sensitivity:** H1 and H2 on models with all 6 features represented (`sensitivity_6feature`).
+- Crash rule: if the run stops early, the partial file is renamed `q3_rerun_attempt1_partial.jsonl`, kept and reported, and the run is started once more from scratch. Any error record is reported; there is no cap.
+- Not changed: other-pair cosine is constrained by 2-D geometry (limit); `dsc.check` false-verdict rates are given by the round-2 reviewer's own simulation (1.1-1.2% against nominal 0.83%) rather than rerun by me.
