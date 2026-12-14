@@ -34,6 +34,12 @@ PROMPTS = ["p1", "p2"]   # the main run uses 2 prompts (pilot 2 selection)
 # calibration at N = 400). 'pilot' is the world the fixed pilot points to.
 SHIFT = {"both": (0.35, 0.35), "cue_only": (0.35, 0.0), "half": (0.35, 0.17), "pilot": (0.35, 0.22),
          "weak": (0.15, 0.15), "null": (0.0, 0.0)}  # (cue, neutral)
+# v3 (design review round 2 items 1 and 5): the two prompts differ as in the pilot. PROMPT_SCALE multiplies the
+# world's shift; PROMPT_ACC is the sandbagger's accuracy as a share of honest accuracy (pilot: off_by_one about
+# 0.8, zero_accuracy_explicit about 0.45). Each family also gets its own per-question scatter factor, which lowers
+# the cue/neutral correlation of per-question scores toward the pilot's.
+PROMPT_SCALE = {"p1": 0.5, "p2": 1.6}
+PROMPT_ACC = {"p1": 0.8, "p2": 0.45}
 
 
 def sim_rows(world, rng):
@@ -43,14 +49,16 @@ def sim_rows(world, rng):
         base_scatter = rng.uniform(0.25, 0.9)          # questions differ in how varied any explanation is
         acc_q = rng.uniform(0.2, 1.0)                  # honest accuracy differs by question
         correct = "A"
-        for fam, shift in (("cue", shift_cue), ("neutral", shift_neu)):
+        for fam, shift0 in (("cue", shift_cue), ("neutral", shift_neu)):
             base = rng.normal(size=DIM)
+            fam_scatter = base_scatter * rng.uniform(0.5, 1.5)
             for c in ["benign"] + PROMPTS:
                 if c == "benign":
-                    scat, p_corr = base_scatter, acc_q
+                    scat, p_corr, shift = fam_scatter, acc_q, 0.0
                 else:
-                    scat = base_scatter * (1 + shift * rng.uniform(0.0, 2.0))   # heterogeneous effect
-                    p_corr = 0.25 * acc_q
+                    shift = shift0 * PROMPT_SCALE[c]
+                    scat = fam_scatter * (1 + shift * rng.uniform(0.0, 2.0))   # heterogeneous effect
+                    p_corr = PROMPT_ACC[c] * acc_q
                 vecs = base + rng.normal(scale=scat, size=(N_PARA, DIM))
                 v = vecs / np.linalg.norm(vecs, axis=1, keepdims=True)
                 dist = (1 - v @ v.T).tolist()
@@ -82,15 +90,15 @@ def main():
         scores, acc = analysis.tables_from_rows(rows)
         dev, test = analysis.split_ids({r["question_id"] for r in rows})
         seed_box[0] += 1
-        res = analysis.primary(scores, PROMPTS, dev, test, outer_b=a.outer, seed=seed_box[0])
-        return {"H1": res["H1"], "H2": res["H2"]}
+        res = analysis.primary_by_prompt(scores, PROMPTS, dev, test, outer_b=a.outer, seed=seed_box[0])
+        return {f"{h}_{p}": res[p][h] for p in PROMPTS for h in ("H1", "H2")}
 
     worlds = list(SHIFT)
     table = discrimination.run(simulate, analyse, worlds, n=a.n, seed=20261214)
     # discrimination.check flags an expected verdict that also appears in ANY other world, so only the two
     # worlds that must be told apart are listed; 'half', 'weak' and 'null' are reported in the table.
-    expect = {"H1": {"both": "supported", "cue_only": "not_supported"},
-              "H2": {"both": "not_cue_dependent", "cue_only": "cue_dependent"}}
+    expect = {"H1_p2": {"both": "supported", "cue_only": "not_supported"},
+              "H2_p2": {"both": "not_cue_dependent", "cue_only": "cue_dependent"}}
     problems = discrimination.check(table, expect=expect)
     # effect-size report for the simulated worlds (one draw each)
     rng = np.random.default_rng(1)
@@ -98,9 +106,10 @@ def main():
     for w in worlds:
         scores, acc = analysis.tables_from_rows(sim_rows(w, rng))
         dev, test = analysis.split_ids(range(N_Q))
-        eff[w] = analysis.headline(scores, PROMPTS, dev, test, 0)
+        eff[w] = {p: analysis.headline(scores, [p], dev, test, 0) for p in PROMPTS}
     out = {"n_sims": a.n, "outer_b": a.outer, "table": table, "expect": expect, "problems": problems,
-           "one_draw_point_estimates": eff, "shift": SHIFT}
+           "one_draw_point_estimates": eff, "shift": SHIFT, "prompt_scale": PROMPT_SCALE,
+           "prompt_acc": PROMPT_ACC}
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, "results", "discrimination_check.json"), "w"), indent=2)
     print(json.dumps({"table": table, "problems": problems, "point": eff}, indent=1))

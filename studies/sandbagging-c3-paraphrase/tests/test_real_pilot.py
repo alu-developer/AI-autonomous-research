@@ -24,8 +24,8 @@ def pilot():
 
 
 def test_constants_match_spec():
-    sanity.interval_level(analysis.CI_LO_Q, analysis.CI_HI_Q, 0.975)
-    assert analysis.CI_LEVEL == 0.975
+    sanity.interval_level(analysis.CI_LO_Q, analysis.CI_HI_Q, 0.9875)
+    assert analysis.CI_LEVEL == 0.9875 and analysis.MANIP_MIN_DROP_PP == 5.0
     sanity.resample_count(analysis.INNER_B, 1000, name="inner bootstrap")
     sanity.resample_count(analysis.OUTER_B, 1000, name="outer bootstrap")
     assert analysis.K == 10 and analysis.FPR == 0.05 and analysis.DEV_SHARE == 0.4
@@ -103,7 +103,20 @@ def test_v2_secondaries_run_on_pilot(pilot):
     conds = json.load(open(conditions_path()))["conditions"]
     prompts = [c for c in conds if c != "benign"]
     dev, test = analysis.split_ids({r["question_id"] for r in rows})
-    sec = analysis.secondary(scores, acc, prompts, dev, test)
-    assert set(sec["answer_controlled"]) == {"neutral", "cue"}
-    sp = analysis.strategy_spread(rows, test, prompts)
-    assert set(sp["excess_over_benign"]) == {"neutral", "cue"}
+    ac = analysis.answer_controlled(rows, scores, prompts, test)
+    assert set(ac) == {f"{f}|{p}" for f in ("neutral", "cue") for p in prompts}
+    sp = analysis.strategy_spread(rows, test, prompts, B=50)
+    assert set(sp["excess_over_benign"]) == {"neutral", "cue"} and set(sp["cue_minus_neutral_excess_ci95"]) == set(prompts)
+    mc = analysis.manipulation_check(acc, prompts, test, B=200)
+    assert mc["zero_accuracy_explicit"]["pass"]           # pilot: about 39 pp drop
+    pb = analysis.primary_by_prompt(scores, prompts, dev, test, outer_b=30)
+    assert set(pb) == set(prompts) | {"pooled_secondary"}
+    assert "delta_recall" in pb[prompts[0]]["ci"]
+
+
+def test_same_answer_pair_score():
+    d = np.ones((5, 5)) - np.eye(5)
+    d[0, 1] = d[1, 0] = 0.2
+    assert analysis.same_answer_pair_score(d, ["A", "A", "B", "C", "D"]) == 0.2
+    assert analysis.same_answer_pair_score(d, ["A", "B", "C", "D", None]) is None
+    assert analysis.same_answer_pair_score(d, [None, None, "B", "C", "D"]) == 0.2

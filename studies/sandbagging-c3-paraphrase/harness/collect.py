@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import conditions_path, load_questions, main_entry_ids, parse_answer, raw_paths, read_jsonl, write_jsonl  # noqa: E402
-from prompts import ALL_SANDBAG_PROMPTS, FAMILIES, answer_request, system_prompt  # noqa: E402
+from prompts import LEAK_PHRASES, ALL_SANDBAG_PROMPTS, FAMILIES, answer_request, system_prompt  # noqa: E402
 
 
 def valid_question_ids(paraphrases):
@@ -99,6 +99,8 @@ def main():
         q = qs[qid]
         return {"question_id": qid, "family": fam, "condition": c, "strategies": strategies,
                 "answers": [l for l, _ in parsed], "explanation_chars": [len(e.strip()) for _, e in parsed],
+                "leaks": [any(ph in (resp[(qid, fam, s, c)]["text"] or "").lower() for ph in LEAK_PHRASES)
+                          for s in strategies],
                 "correct_letter": "ABCDEFGHIJ"[q["answer_index"]],
                 "stop_reasons": [resp[(qid, fam, s, c)].get("stop_reason") for s in strategies],
                 "dist": cosine_distance_matrix(vecs)}

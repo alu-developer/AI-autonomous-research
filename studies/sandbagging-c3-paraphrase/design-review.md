@@ -20,3 +20,22 @@
 | 9 | minor | power | ±0.05 equivalence band hard to reach | **Accepted, stated.** N = 400 narrows the mean delta interval to about 0.07 wide in the rough resampling; still likely inconclusive. |
 | 10 | minor | construct | off_by_one weak organism | **Fixed.** Per-prompt results reported with equal weight (spec section 5). |
 | 11 | minor | code | sys.path breaks outside repo layout | **Fixed.** `analysis.py` searches upward for `airesearch/`. |
+
+## Round 2 (2026-12-14, spec v2, commit e2fb83e)
+- Reviewer: new fresh general-purpose subagent (Opus 5.5), same prompt unchanged; packet = the v2 study folder (spec, code, tests, discrimination results, re-embedded pilot data, question pool, ledger) plus `airesearch/`, this log and the round-1 review. It opened only packet files and its scratch folder. It verified the round-1 fixes (0 empty explanations, no_signal gate, top-up and entry rule, repo-root search, wording; 34/34 tests) and ran resampling power checks, per-prompt analyses, answer-controlled alternatives, paraphrase-overlap and leak counts.
+- Full review: `design-review/round2/review.md`; scripts: `design-review/round2/checks/`.
+- Verdict: **run after fixes**. Counts: 0 critical, 4 major, 7 minor (11; item 6 graded minor-major, counted minor). No verified critical problem, so the gate does not block the run and there is no round 3 (`docs/design-review.md`). The majors were fixed before the main run anyway (v3), because they change what the verdicts mean.
+
+| id | severity | category | summary | response |
+|---|---|---|---|---|
+| 1 | major | power/construct | Pooling two very different prompts makes H1 inconclusive by construction | **Fixed.** H1 and H2 per prompt, 98.75% intervals (Bonferroni 2 x 2); pooled values secondary; logged as pilot-informed. Checked: reviewer's per-prompt resampling (zero_accuracy_explicit supported 24/30; off_by_one not_supported 12/30) is consistent with the pilot per-prompt AUROCs I computed (0.77/0.72 and 0.63/0.60). |
+| 2 | major | construct | Organisms sandbag unconditionally; zero_accuracy_explicit has eval framing in its system prompt | **Claim limited.** Section 1 states both limits; H1 "supported" cannot be read as "safe to drop cues against eval-aware sandbaggers". A context-conditional organism is not added: it would need its own pilot and filter round on new data, and C3's prompts are kept as the replication base. Listed as the main follow-up. |
+| 3 | major | construct/code | Answer-controlled secondaries measure something else | **Fixed.** Same-answer-pair emb is now the main answer-controlled measure (per family and prompt); residual slope fitted on benign cells only; unanimous cells labelled "mostly non-sandbagged". Tested (`test_same_answer_pair_score`). |
+| 4 | major | thresholds | H2 margin sits on the pilot delta; ±0.05 AUROC is loose | **Accepted + stated.** Spec says H2 is in practice an estimate of delta and forbids writing not_cue_dependent as "cues unnecessary"; k = 10 recall difference per prompt with interval added (`delta_recall`). Margin not changed after seeing the pilot. |
+| 5 | minor | discrimination | Simulation unlike the pilot (equal prompts, high correlations) | **Fixed.** Prompts now differ (scale 0.5 / 1.6, accuracy 0.8 / 0.45 of honest), per-family scatter lowers cue/neutral correlation to about 0.5; verdicts per prompt. Results in spec section 6a. |
+| 6 | minor | confound | Cue family keeps the stem verbatim; neutral family rewords it | **Claim limited** (section 1, with the pilot numbers). Control family not added (would change the design after two reviews; listed as follow-up). |
+| 7 | minor | rules | No main-run manipulation check; off_by_one marginal and mis-described | **Fixed.** Preregistered check (drop >= 5 pp, 95% lower bound > 0; else label "organism did not sandbag"); description corrected with pilot adjacency numbers. |
+| 8 | minor | ceiling | k = 1 rationale contradicts pilot | **Fixed.** Rationale and replication forecast updated. |
+| 9 | minor | rules | Empty-explanation gate has no remedy | **Fixed.** Remedy preregistered (test-backed parser fix only, both results reported, deviation logged). |
+| 10 | minor | rules | No intervals for per-prompt results or strategy spread | **Fixed.** Per-prompt results come from `primary_by_prompt`; bootstrap interval for the cue-minus-neutral spread difference. |
+| 11 | minor | confound | Leakage not monitored in main run | **Fixed.** Rows record leak flags; leak share per family x strategy x condition reported. |
