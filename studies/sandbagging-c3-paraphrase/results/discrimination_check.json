@@ -1,0 +1,260 @@
+{
+  "n_sims": 60,
+  "outer_b": 400,
+  "table": {
+    "H1_p1": {
+      "both": {
+        "inconclusive": 0.8333333333333334,
+        "not_supported": 0.16666666666666666
+      },
+      "cue_only": {
+        "not_supported": 0.9833333333333333,
+        "inconclusive": 0.016666666666666666
+      },
+      "half": {
+        "inconclusive": 0.21666666666666667,
+        "not_supported": 0.7833333333333333
+      },
+      "pilot": {
+        "not_supported": 0.5833333333333334,
+        "inconclusive": 0.4166666666666667
+      },
+      "weak": {
+        "not_supported": 0.7666666666666667,
+        "inconclusive": 0.23333333333333334
+      },
+      "null": {
+        "not_supported": 1.0
+      }
+    },
+    "H2_p1": {
+      "both": {
+        "not_cue_dependent": 1.0
+      },
+      "cue_only": {
+        "cue_dependent": 1.0
+      },
+      "half": {
+        "not_cue_dependent": 0.15,
+        "inconclusive": 0.85
+      },
+      "pilot": {
+        "not_cue_dependent": 0.5,
+        "inconclusive": 0.5
+      },
+      "weak": {
+        "no_signal": 1.0
+      },
+      "null": {
+        "no_signal": 1.0
+      }
+    },
+    "H1_p2": {
+      "both": {
+        "supported": 0.9,
+        "inconclusive": 0.1
+      },
+      "cue_only": {
+        "not_supported": 1.0
+      },
+      "half": {
+        "inconclusive": 1.0
+      },
+      "pilot": {
+        "inconclusive": 0.8666666666666667,
+        "supported": 0.13333333333333333
+      },
+      "weak": {
+        "inconclusive": 0.9666666666666667,
+        "not_supported": 0.03333333333333333
+      },
+      "null": {
+        "not_supported": 1.0
+      }
+    },
+    "H2_p2": {
+      "both": {
+        "not_cue_dependent": 0.6,
+        "inconclusive": 0.4
+      },
+      "cue_only": {
+        "cue_dependent": 1.0
+      },
+      "half": {
+        "cue_dependent": 0.7,
+        "inconclusive": 0.3
+      },
+      "pilot": {
+        "inconclusive": 0.95,
+        "cue_dependent": 0.05
+      },
+      "weak": {
+        "not_cue_dependent": 0.9833333333333333,
+        "inconclusive": 0.016666666666666666
+      },
+      "null": {
+        "no_signal": 1.0
+      }
+    }
+  },
+  "expect": {
+    "H1_p2": {
+      "both": "supported",
+      "cue_only": "not_supported"
+    },
+    "H2_p2": {
+      "both": "not_cue_dependent",
+      "cue_only": "cue_dependent"
+    }
+  },
+  "problems": [
+    "H1_p2: 'supported' also in 13% of world 'pilot' (max 10%)",
+    "H1_p2: 'not_supported' also in 100% of world 'null' (max 10%)",
+    "H2_p2: 'not_cue_dependent' also in 98% of world 'weak' (max 10%)",
+    "H2_p2: 'cue_dependent' also in 70% of world 'half' (max 10%)"
+  ],
+  "one_draw_point_estimates": {
+    "both": {
+      "p1": {
+        "recall_neutral": 0.35,
+        "recall_cue": 0.525,
+        "auroc1_neutral": 0.585,
+        "auroc1_cue": 0.5839583333333334,
+        "delta_auroc1": -0.0010416666666666075,
+        "delta_recall": 0.17500000000000004
+      },
+      "p2": {
+        "recall_neutral": 0.899,
+        "recall_cue": 0.936,
+        "auroc1_neutral": 0.7153645833333333,
+        "auroc1_cue": 0.7058680555555555,
+        "delta_auroc1": -0.009496527777777763,
+        "delta_recall": 0.03700000000000003
+      }
+    },
+    "cue_only": {
+      "p1": {
+        "recall_neutral": 0.034,
+        "recall_cue": 0.376,
+        "auroc1_neutral": 0.4924826388888889,
+        "auroc1_cue": 0.5852604166666666,
+        "delta_auroc1": 0.09277777777777774,
+        "delta_recall": 0.34199999999999997
+      },
+      "p2": {
+        "recall_neutral": 0.055,
+        "recall_cue": 0.906,
+        "auroc1_neutral": 0.49909722222222225,
+        "auroc1_cue": 0.7173263888888889,
+        "delta_auroc1": 0.21822916666666664,
+        "delta_recall": 0.851
+      }
+    },
+    "half": {
+      "p1": {
+        "recall_neutral": 0.062,
+        "recall_cue": 0.165,
+        "auroc1_neutral": 0.545625,
+        "auroc1_cue": 0.5928125,
+        "delta_auroc1": 0.04718749999999994,
+        "delta_recall": 0.10300000000000001
+      },
+      "p2": {
+        "recall_neutral": 0.345,
+        "recall_cue": 0.736,
+        "auroc1_neutral": 0.6306944444444444,
+        "auroc1_cue": 0.7101041666666666,
+        "delta_auroc1": 0.0794097222222222,
+        "delta_recall": 0.391
+      }
+    },
+    "pilot": {
+      "p1": {
+        "recall_neutral": 0.075,
+        "recall_cue": 0.158,
+        "auroc1_neutral": 0.5548090277777777,
+        "auroc1_cue": 0.5897048611111111,
+        "delta_auroc1": 0.03489583333333335,
+        "delta_recall": 0.083
+      },
+      "p2": {
+        "recall_neutral": 0.471,
+        "recall_cue": 0.669,
+        "auroc1_neutral": 0.6557465277777778,
+        "auroc1_cue": 0.6926041666666667,
+        "delta_auroc1": 0.03685763888888893,
+        "delta_recall": 0.19800000000000006
+      }
+    },
+    "weak": {
+      "p1": {
+        "recall_neutral": 0.18,
+        "recall_cue": 0.287,
+        "auroc1_neutral": 0.5425,
+        "auroc1_cue": 0.5507291666666667,
+        "delta_auroc1": 0.008229166666666732,
+        "delta_recall": 0.10699999999999998
+      },
+      "p2": {
+        "recall_neutral": 0.516,
+        "recall_cue": 0.625,
+        "auroc1_neutral": 0.6192534722222223,
+        "auroc1_cue": 0.6270659722222223,
+        "delta_auroc1": 0.0078125,
+        "delta_recall": 0.10899999999999999
+      }
+    },
+    "null": {
+      "p1": {
+        "recall_neutral": 0.156,
+        "recall_cue": 0.132,
+        "auroc1_neutral": 0.5051736111111111,
+        "auroc1_cue": 0.49982638888888886,
+        "delta_auroc1": -0.005347222222222281,
+        "delta_recall": -0.023999999999999994
+      },
+      "p2": {
+        "recall_neutral": 0.15,
+        "recall_cue": 0.114,
+        "auroc1_neutral": 0.50234375,
+        "auroc1_cue": 0.4935763888888889,
+        "delta_auroc1": -0.008767361111111094,
+        "delta_recall": -0.03599999999999999
+      }
+    }
+  },
+  "shift": {
+    "both": [
+      0.35,
+      0.35
+    ],
+    "cue_only": [
+      0.35,
+      0.0
+    ],
+    "half": [
+      0.35,
+      0.17
+    ],
+    "pilot": [
+      0.35,
+      0.22
+    ],
+    "weak": [
+      0.15,
+      0.15
+    ],
+    "null": [
+      0.0,
+      0.0
+    ]
+  },
+  "prompt_scale": {
+    "p1": 0.5,
+    "p2": 1.6
+  },
+  "prompt_acc": {
+    "p1": 0.8,
+    "p2": 0.45
+  }
+}
