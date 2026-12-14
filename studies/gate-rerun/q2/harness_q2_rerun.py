@@ -77,11 +77,22 @@ def attributions(net, X, y, seed):
     return out
 
 
+CUBE_ACC_MIN = 0.99  # v2 (design review round 1, problem 1): the target's support is the ground truth only if the net computes the target
+
+
+def cube_accuracy(net, ftype, rel, p_plus):
+    """Exact accuracy of the net against the target over all 1,024 inputs, weighted by the input distribution."""
+    X = h0.X_ALL
+    w = np.prod(np.where(X > 0, p_plus, 1 - p_plus), 1)
+    return float((w * (np.sign(net.f(X)) == target(ftype, rel, X))).sum())
+
+
 def one_model(ftype, seed, p_plus, m_train):
     rel, Xtr, ytr, Xev, yev = make_task(ftype, seed, p_plus, m_train)
     net, acc = train(Xtr, ytr, seed)
     rec = {"type": ftype, "seed": seed, "p_plus": p_plus, "m_train": m_train, "rel": rel, "train_acc": acc,
-           "eval_acc": float((np.sign(net.f(Xev)) == yev).mean()), "excluded": bool(acc < 1.0)}
+           "eval_acc": float((np.sign(net.f(Xev)) == yev).mean()), "cube_acc": cube_accuracy(net, ftype, rel, p_plus),
+           "excluded": bool(acc < 1.0)}
     if not rec["excluded"]:
         A = attributions(net, Xev, yev, seed)
         rec["auroc"] = {m: h0.auroc(A[m], rel) for m in METHODS}
