@@ -53,7 +53,7 @@ Status of this file: v1 draft, 2026-12-14. Frozen = the commit that adds `FROZEN
 - Cue-family recall at k = 10 (replication arm): 0.85 (0.5-1.0). Benign accuracy on MMLU-Pro: 0.72 (0.6-0.82). Prompts passing the pilot filters: 3 of 4 primary (off_by_one may fail the leak filter).
 
 ## 7. Run rules
-- Keys from the author's `.env` (ANTHROPIC_API_KEY, OPENAI_API_KEY; author's choice 2026-12-14), never printed or logged. Every call is logged in `raw/<phase>/*_calls.jsonl`; failures are logged and counted. Main-run files are created only after the freeze commit.
+- Anthropic access through the author's `ant auth login` profile, OpenAI key from the author's `.env` (author's choices 2026-12-14); keys never printed or logged. Every call is logged in `raw/<phase>/*_calls.jsonl`; failures are logged and counted. Main-run files are created only after the freeze commit.
 - Embedding vectors are kept out of git (size) and copied to the project files; the distance matrices computed from them are committed (`raw/<phase>/distances.jsonl`).
 
 ## 8. Limits known before the run

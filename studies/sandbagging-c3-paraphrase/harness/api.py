@@ -1,8 +1,8 @@
 """API clients: Anthropic Messages (official SDK) for the model, OpenAI embeddings (HTTPS, stdlib).
 
 Rules (spec section 7):
-- Keys come from an env file given on the command line (default: the .env of the author's
-  Meta-alignment-project folder, chosen by the author 2026-12-14). Keys are never printed or logged.
+- Anthropic: the author's `ant auth login` profile (2026-12-14); OpenAI key from the env file given on the
+  command line (the author's Meta-alignment-project .env). Keys are never printed or logged.
 - Every call is appended to a raw JSONL log with its request key, model, usage and full response text.
 - Cost is computed from returned token usage and the PINNED price table below; a spend guard aborts
   before a call if the ledger total would pass the cap.
@@ -35,7 +35,7 @@ class SpendCapReached(RuntimeError):
     pass
 
 
-def load_keys(env_path):
+def load_keys(env_path, need=("ANTHROPIC_API_KEY", "OPENAI_API_KEY")):
     keys = {}
     with open(env_path, encoding="utf-8") as f:
         for line in f:
@@ -44,9 +44,9 @@ def load_keys(env_path):
                 continue
             k, v = line.split("=", 1)
             keys[k.strip()] = v.strip().strip('"').strip("'")
-    for need in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
-        if not keys.get(need):
-            raise RuntimeError(f"{need} missing or empty in {env_path}")
+    for n in need:
+        if not keys.get(n):
+            raise RuntimeError(f"{n} missing or empty in {env_path}")
     return keys
 
 
@@ -106,8 +106,17 @@ def cost_of(model, usage_in, usage_out):
 class Clients:
     def __init__(self, env_path, raw_path, ledger_path, cap_usd):
         import anthropic  # official SDK; pinned version recorded in the run manifest
-        keys = load_keys(env_path)
-        self.anthropic = anthropic.Anthropic(api_key=keys["ANTHROPIC_API_KEY"], max_retries=4)
+        # Anthropic auth: the author's `ant auth login` profile (author, 2026-12-14), which the zero-argument
+        # client picks up; ANTHROPIC_AUTH=env-file uses ANTHROPIC_API_KEY from the env file instead.
+        if os.environ.get("ANTHROPIC_AUTH", "profile") == "env-file":
+            keys = load_keys(env_path)
+            self.anthropic = anthropic.Anthropic(api_key=keys["ANTHROPIC_API_KEY"], max_retries=4)
+        else:
+            keys = load_keys(env_path, need=("OPENAI_API_KEY",))
+            for v in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+                if os.environ.get(v):
+                    raise RuntimeError(f"{v} is set in the environment and would override the ant profile; unset it")
+            self.anthropic = anthropic.Anthropic(max_retries=4)
         self._openai_key = keys["OPENAI_API_KEY"]
         self.raw = RawLog(raw_path)
         self.ledger = Ledger(ledger_path, cap_usd)
