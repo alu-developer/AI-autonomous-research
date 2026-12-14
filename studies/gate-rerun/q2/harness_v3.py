@@ -8,8 +8,11 @@ The relevant bits are still known by construction (the function's support). Excl
 import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "zero-cost-loop", "q2-attribution-ground-truth"))
-import harness as h0  # frozen original: Net, auroc, constants
+import importlib.util
+_spec = importlib.util.spec_from_file_location(
+    "q2_original_harness", os.path.join(HERE, "..", "..", "zero-cost-loop", "q2-attribution-ground-truth", "harness.py"))
+h0 = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(h0)  # frozen original: Net, auroc, constants
+# loaded by file path, not via sys.path: the original folder has a run_main.py that runs its whole study on import
 
 N_BITS, HID, TYPES, METHODS = h0.N_BITS, h0.HID, h0.TYPES, h0.METHODS
 MASTER_SEED = 20261214

@@ -1,0 +1,149 @@
+{
+ "m_train": 32,
+ "pilot_margins": {
+  "H1": 0.09999999999999998,
+  "H2": -0.1952380952380951,
+  "H3": -0.13563988095238078
+ },
+ "expected_margins": {
+  "H1": 0.09999999999999998,
+  "H2": -0.15000000000000002,
+  "H3": -0.080952380952381
+ },
+ "by_n": {
+  "20": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 0.98,
+      "inconclusive": 0.02
+     }
+    },
+    "H2": {
+     "expected": {
+      "not supported": 0.76,
+      "inconclusive": 0.24
+     },
+     "point": {
+      "not supported": 0.98,
+      "inconclusive": 0.02
+     }
+    },
+    "H3": {
+     "expected": {
+      "not supported": 0.28,
+      "inconclusive": 0.72
+     },
+     "point": {
+      "inconclusive": 0.53,
+      "not supported": 0.47
+     }
+    }
+   },
+   "gate_problems": [
+    "H2: decisive in only 76% of world 'expected' (need 80%)",
+    "H3: decisive in only 28% of world 'expected' (need 80%)"
+   ]
+  },
+  "40": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     }
+    },
+    "H2": {
+     "expected": {
+      "not supported": 0.975,
+      "inconclusive": 0.025
+     },
+     "point": {
+      "not supported": 1.0
+     }
+    },
+    "H3": {
+     "expected": {
+      "not supported": 0.465,
+      "inconclusive": 0.535
+     },
+     "point": {
+      "not supported": 0.83,
+      "inconclusive": 0.17
+     }
+    }
+   },
+   "gate_problems": [
+    "H3: decisive in only 46% of world 'expected' (need 80%)"
+   ]
+  },
+  "80": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     }
+    },
+    "H2": {
+     "expected": {
+      "not supported": 1.0
+     },
+     "point": {
+      "not supported": 1.0
+     }
+    },
+    "H3": {
+     "expected": {
+      "not supported": 0.755,
+      "inconclusive": 0.245
+     },
+     "point": {
+      "not supported": 0.985,
+      "inconclusive": 0.015
+     }
+    }
+   },
+   "gate_problems": [
+    "H3: decisive in only 76% of world 'expected' (need 80%)"
+   ]
+  },
+  "160": {
+   "table": {
+    "H1": {
+     "expected": {
+      "supported": 1.0
+     },
+     "point": {
+      "supported": 1.0
+     }
+    },
+    "H2": {
+     "expected": {
+      "not supported": 1.0
+     },
+     "point": {
+      "not supported": 1.0
+     }
+    },
+    "H3": {
+     "expected": {
+      "not supported": 0.985,
+      "inconclusive": 0.015
+     },
+     "point": {
+      "not supported": 1.0
+     }
+    }
+   },
+   "gate_problems": []
+  }
+ }
+}

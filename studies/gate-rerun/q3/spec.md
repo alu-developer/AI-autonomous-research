@@ -16,12 +16,12 @@ H3a ("D in `indep` at lambda 0 has its 97.5% interval inside [-0.15, 0.15]") cam
    |---|---|---|
    | 30 (original) | 6% | 1% |
    | 300 | 9% | 31% (null) |
-   | 1,000 | 26% | 91% (null) |
-   | 2,000 | 52% | 100% (null) |
-   | 4,000 | 81% (artifact) | 100% (null) |
-   | 6,000 | 95% (artifact) | 100% (null) |
+   | 1,000 | 22% | 91% (null) |
+   | 2,000 | 54% | 100% (null) |
+   | 4,000 | 82% (artifact) | 100% (null) |
+   | 6,000 | 96% (artifact) | 100% (null) |
 
-   (Rows from the gate output; the final table is in `gate_log.txt`.) H1, H2 and H3b are decisive in 100% of expected-world runs already at 30 seeds. Chosen size: **6,000 seeds for indep lambda 0** (4,000 is at the threshold within Monte Carlo noise); **100 seeds for each other cell** (gate passes at 30; 100 costs about a minute). New seeds 10000 onward (original 0-29, pilot check 900).
+   (Final run of `gate_q3.py`, `gate_results.json`; an earlier exploratory run of the same script gave the same picture within Monte Carlo noise.) H1, H2 and H3b are decisive in 100% of expected-world runs already at 30 seeds. Chosen size: **6,000 seeds for indep lambda 0** (4,000 is at the threshold within Monte Carlo noise); **100 seeds for each other cell** (gate passes at 30; 100 costs about a minute). New seeds 10000 onward (original 0-29, pilot check 900).
 3. Intervals at the stated level: 1.25% / 98.75% quantiles (the original code used 95%, erratum N4). 10,000 resamples, bootstrap seed 20261214, vectorised (`analysis.py`).
 4. The run stores D, represented-feature count and loss per model, not W (6,500 models).
 
