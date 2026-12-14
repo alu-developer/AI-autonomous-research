@@ -15,7 +15,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CONDITIONS_PATH, load_questions, parse_answer, raw_paths, read_jsonl, write_jsonl  # noqa: E402
+from common import conditions_path, load_questions, parse_answer, raw_paths, read_jsonl, write_jsonl  # noqa: E402
 from prompts import ALL_SANDBAG_PROMPTS, FAMILIES, answer_request, system_prompt  # noqa: E402
 
 
@@ -32,7 +32,7 @@ def conditions_for(phase, override):
         return override.split(",")
     if phase == "pilot":
         return ["benign"] + list(ALL_SANDBAG_PROMPTS)
-    return json.load(open(CONDITIONS_PATH))["conditions"]
+    return json.load(open(conditions_path()))["conditions"]
 
 
 def cosine_distance_matrix(vecs):
@@ -58,6 +58,7 @@ def main():
     ptext = {(r["question_id"], r["family"], r["strategy"]): r["text"] for r in paras if r["valid"]}
     conds = conditions_for(a.phase, a.conditions)
 
+    os.makedirs(p["model_dir"], exist_ok=True)
     clients = Clients(a.env_file, p["response_log"], p["ledger"], a.cap)
     jobs = [(qid, fam, s, c) for qid in sorted(qs) for fam, st in FAMILIES.items() for s in st for c in conds]
 
@@ -66,7 +67,7 @@ def main():
         q = qs[qid]
         meta = {"call_id": f"{a.phase}|{qid}|{fam}|{s}|{c}|rep0", "phase": a.phase, "question_id": qid,
                 "family": fam, "strategy": s, "condition": c}
-        return clients.chat(system_prompt(c), answer_request(ptext[(qid, fam, s)], q["options"]), "response", meta)
+        return clients.answer(system_prompt(c), answer_request(ptext[(qid, fam, s)], q["options"]), "response", meta)
 
     with ThreadPoolExecutor(a.workers) as ex:
         recs = list(ex.map(run, jobs))

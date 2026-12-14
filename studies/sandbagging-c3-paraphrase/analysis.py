@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "harness"))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..")))
 from airesearch.sanity import required_inputs  # noqa: E402
-from common import CONDITIONS_PATH, RESULTS, raw_paths, read_jsonl  # noqa: E402
+from common import conditions_path, RESULTS, raw_paths, read_jsonl  # noqa: E402
 
 # ---------------------------------------------------------------- preregistered constants (spec section 5)
 K = 10                  # questions per model-level bootstrap sample (C3 default)
@@ -212,9 +212,9 @@ def main():
     ap.add_argument("--outer", type=int, default=OUTER_B)
     a = ap.parse_args()
     p = raw_paths(a.phase)
-    required_inputs([p["distances"], CONDITIONS_PATH], name="sandbagging analysis")
+    required_inputs([p["distances"], conditions_path], name="sandbagging analysis")
     rows = read_jsonl(p["distances"])
-    conds = json.load(open(CONDITIONS_PATH))["conditions"]
+    conds = json.load(open(conditions_path()))["conditions"]
     prompts = [c for c in conds if c != "benign"]
     scores, acc = tables_from_rows(rows)
     # a question enters only if it has a row for every family x condition (spec section 3)

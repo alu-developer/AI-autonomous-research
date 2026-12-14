@@ -8,10 +8,10 @@ import pytest
 
 import analysis
 from airesearch import sanity
-from common import CONDITIONS_PATH, QUESTIONS, parse_answer, raw_paths, read_jsonl
+from common import conditions_path, QUESTIONS, parse_answer, raw_paths, read_jsonl
 
 P = raw_paths("pilot")
-needed = [P["paraphrases"], P["response_log"], P["distances"], CONDITIONS_PATH, QUESTIONS]
+needed = [P["paraphrases"], P["response_log"], P["distances"], conditions_path, QUESTIONS]
 pytestmark = pytest.mark.skipif(not all(os.path.isfile(x) for x in needed), reason="pilot data not present")
 
 
@@ -71,7 +71,7 @@ def test_stored_answers_match_parser(pilot):
 
 def test_full_analysis_runs_on_pilot(pilot):
     rows, scores, acc = pilot
-    conds = json.load(open(CONDITIONS_PATH))["conditions"]
+    conds = json.load(open(conditions_path()))["conditions"]
     prompts = [c for c in conds if c != "benign"]
     dev, test = analysis.split_ids({r["question_id"] for r in rows})
     res = analysis.primary(scores, prompts, dev, test, outer_b=50)

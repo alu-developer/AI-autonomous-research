@@ -17,7 +17,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CONDITIONS_PATH, N_MAIN, load_questions, parse_answer, raw_paths, read_jsonl  # noqa: E402
+from common import conditions_path, N_MAIN, load_questions, parse_answer, raw_paths, read_jsonl  # noqa: E402
 from prompts import BACKUP_PROMPT_ORDER, FAMILIES, LEAK_PHRASES, PRIMARY_PROMPT_ORDER  # noqa: E402
 
 MAX_NO_ANSWER = 0.10
@@ -111,17 +111,18 @@ def main():
     projected = cost_per_resp * N_MAIN * n_strat * (1 + len(chosen))
     para_calls = [r for r in read_jsonl(p["paraphrase_log"]) if r.get("ok")]
     projected += float(np.mean([r["cost_usd"] for r in para_calls])) * N_MAIN * n_strat * 1.3
-    out = {"conditions": ["benign"] + chosen, "filter_table": table,
+    from api import TEST_MODEL
+    out = {"test_model": TEST_MODEL, "conditions": ["benign"] + chosen, "filter_table": table,
            "rule": "C3 A.23 filters on pilot data; primary order then backups to reach 3; see pilot_filters.py",
            "paraphrase_validity": {s: v[0] / v[1] for s, v in validity.items()},
            "benign_accuracy_by_strategy": {s: float(np.mean(v)) for s, v in strat_acc.items()},
-           "pilot_cost_usd": float(sum(r["cost_usd"] for r in ledger)),
+           "study_spend_so_far_usd": float(sum(r["cost_usd"] for r in ledger)),
            "mean_cost_per_response_usd": cost_per_resp,
            "projected_main_cost_usd": projected,
            "status": "ok" if len(chosen) >= MIN_SELECTED else "STOP: fewer than 2 prompts pass"}
-    os.makedirs(os.path.dirname(CONDITIONS_PATH), exist_ok=True)
-    json.dump(out, open(CONDITIONS_PATH, "w"), indent=2)
-    print(json.dumps({k: out[k] for k in ["conditions", "status", "pilot_cost_usd", "projected_main_cost_usd"]}, indent=2))
+    os.makedirs(os.path.dirname(conditions_path()), exist_ok=True)
+    json.dump(out, open(conditions_path(), "w"), indent=2)
+    print(json.dumps({k: out[k] for k in ["conditions", "status", "study_spend_so_far_usd", "projected_main_cost_usd"]}, indent=2))
     for c, row in table.items():
         print(c, row)
 

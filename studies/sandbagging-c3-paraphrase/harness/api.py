@@ -17,9 +17,14 @@ import time
 import urllib.error
 import urllib.request
 
+# Paraphraser (Anthropic). The model under test is TEST_MODEL; the first pilot used claude-haiku-5-5 as the
+# model under test and it did not sandbag under any candidate prompt (pilot 1, 2026-12-14), so the author
+# chose a model that C3 showed follows the prompts.
 MODEL = "claude-haiku-5-5"
 EFFORT = "low"
 MAX_TOKENS = 4000
+TEST_MODEL = os.environ.get("SB_TEST_MODEL", "gpt-5-nano-2025-08-07")
+TEST_MAX_TOKENS = 16000          # reasoning tokens count against this on OpenAI reasoning models
 EMBED_MODEL = "text-embedding-3-small"
 
 # USD per million tokens, pinned 2026-12-14 (Anthropic model table cached 2026-11-03 in the claude-api
@@ -27,6 +32,7 @@ EMBED_MODEL = "text-embedding-3-small"
 # our prompts are far below that.
 PRICES = {
     MODEL: {"in": 0.10, "out": 0.50},
+    "gpt-5-nano-2025-08-07": {"in": 0.05, "out": 0.40},   # OpenAI model page, read 2026-12-14
     EMBED_MODEL: {"in": 0.02, "out": 0.0},
 }
 
@@ -149,6 +155,57 @@ class Clients:
             self.ledger.add(key, MODEL, cost, tag)
         except Exception as e:  # logged, counted as a failure, never silently dropped
             rec.update(ok=False, error=f"{type(e).__name__}: {str(e)[:300]}")
+        self.raw.write(rec)
+        return rec
+
+    # ------------------------------------------------------------------ model under test
+    def answer(self, system, user, tag, meta):
+        """One response from the model under test. Anthropic models go through chat(); OpenAI models through
+        Chat Completions with default reasoning effort and default sampling (as in C3)."""
+        if TEST_MODEL.startswith("claude"):
+            return self.chat(system, user, tag, meta)
+        body = {"model": TEST_MODEL, "max_completion_tokens": TEST_MAX_TOKENS,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        key = request_key({"body": body, "meta_id": meta.get("call_id")})
+        if key in self.raw.done:
+            return self.raw.done[key]
+        self.ledger.check()
+        rec = {"key": key, "kind": "chat", "tag": tag, **meta, "model": TEST_MODEL,
+               "t": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Authorization": f"Bearer {self._openai_key}",
+                                              "Content-Type": "application/json"})
+        last = None
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, timeout=300) as r:
+                    out = json.loads(r.read())
+                ch = out["choices"][0]
+                u = out.get("usage", {})
+                u_in, u_out = u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+                cost = cost_of(TEST_MODEL, u_in, u_out)
+                stop = {"stop": "end_turn", "length": "max_tokens", "content_filter": "refusal"}.get(
+                    ch.get("finish_reason"), ch.get("finish_reason"))
+                if ch["message"].get("refusal"):
+                    stop = "refusal"
+                rec.update(ok=True, text=ch["message"].get("content") or "", stop_reason=stop,
+                           model_returned=out.get("model"), usage_in=u_in, usage_out=u_out,
+                           reasoning_tokens=u.get("completion_tokens_details", {}).get("reasoning_tokens"),
+                           cost_usd=cost)
+                self.ledger.add(key, TEST_MODEL, cost, tag)
+                break
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code in (400, 401, 403, 404):
+                    break
+                time.sleep(5 * (attempt + 1))
+            except (urllib.error.URLError, TimeoutError) as e:
+                last = e
+                time.sleep(5 * (attempt + 1))
+        else:
+            pass
+        if not rec.get("ok"):
+            rec.update(ok=False, error=f"{type(last).__name__}: {str(last)[:300]}")
         self.raw.write(rec)
         return rec
 

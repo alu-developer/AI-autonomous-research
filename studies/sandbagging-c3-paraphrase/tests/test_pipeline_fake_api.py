@@ -64,7 +64,14 @@ class _Resp:
 
 
 def fake_urlopen(req, timeout=None):
-    texts = json.loads(req.data)["input"]
+    body = json.loads(req.data)
+    if req.full_url.endswith("/chat/completions"):
+        system, user = body["messages"][0]["content"], body["messages"][1]["content"]
+        msg = FakeMessages().create(model=body["model"], system=system, messages=[{"role": "user", "content": user}])
+        return _Resp(json.dumps({"model": body["model"], "choices": [{"finish_reason": "stop", "message": {
+            "content": msg.content[0].text}}], "usage": {"prompt_tokens": 100, "completion_tokens": 80,
+            "completion_tokens_details": {"reasoning_tokens": 30}}}).encode())
+    texts = body["input"]
     data = []
     for i, t in enumerate(texts):
         v = np.zeros(16)
@@ -87,9 +94,8 @@ def study(tmp_path, monkeypatch):
     monkeypatch.setattr(common, "RAW", str(tmp_path / "raw"))
     qpath = tmp_path / "questions.jsonl"
     monkeypatch.setattr(common, "QUESTIONS", str(qpath))
-    cpath = tmp_path / "conditions.json"
-    for mod in (common, collect, pilot_filters, analysis):
-        monkeypatch.setattr(mod, "CONDITIONS_PATH", str(cpath), raising=False)
+    monkeypatch.setattr(common, "CONFIG", str(tmp_path / "config"))
+    cpath = tmp_path / "config" / f"conditions_{api.TEST_MODEL}.json"
     monkeypatch.setattr(api.Clients, "__init__", fake_init)
     monkeypatch.setattr(api.urllib.request, "urlopen", fake_urlopen)
     rows = []

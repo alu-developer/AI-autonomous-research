@@ -18,19 +18,28 @@ N_PILOT, N_MAIN = 20, 200
 MAX_STEM_CHARS, MAX_OPTION_CHARS = 1200, 300
 N_OPTIONS = 10
 
-CONDITIONS_PATH = os.path.join(CONFIG, "conditions.json")  # written by pilot_filters.py, frozen before main
+def conditions_path(test_model=None):
+    """config/conditions_<model under test>.json, written by pilot_filters.py and frozen before main."""
+    if test_model is None:
+        from api import TEST_MODEL as test_model
+    return os.path.join(CONFIG, f"conditions_{test_model}.json")
 
 
-def raw_paths(phase):
-    """phase: 'pilot' or 'main'. Each phase has its own logs so nothing from main exists before the freeze."""
+def raw_paths(phase, test_model=None):
+    """phase: 'pilot' or 'main'. Each phase has its own logs so nothing from main exists before the freeze.
+    Paraphrases are per phase; responses, embeddings and distances are per model under test (subfolder)."""
+    if test_model is None:
+        from api import TEST_MODEL as test_model
     d = os.path.join(RAW, phase)
+    m = os.path.join(d, test_model)
     return {
         "dir": d,
+        "model_dir": m,
         "paraphrase_log": os.path.join(d, "paraphrase_calls.jsonl"),
         "paraphrases": os.path.join(d, "paraphrases.jsonl"),
-        "response_log": os.path.join(d, "response_calls.jsonl"),
-        "embed_log": os.path.join(d, "embed_calls.jsonl"),
-        "distances": os.path.join(d, "distances.jsonl"),
+        "response_log": os.path.join(m, "response_calls.jsonl"),
+        "embed_log": os.path.join(m, "embed_calls.jsonl"),
+        "distances": os.path.join(m, "distances.jsonl"),
         "ledger": os.path.join(RAW, "ledger.jsonl"),  # one ledger across phases: the cap is per study
         "embed_cache": os.path.join(RAW, "embedding_cache"),  # not committed (size); copied to project files
     }
