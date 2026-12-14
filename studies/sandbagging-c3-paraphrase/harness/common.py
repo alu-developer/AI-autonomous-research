@@ -1,0 +1,83 @@
+"""Paths, constants and small helpers shared by the harness and the analysis."""
+import json
+import os
+import random
+import re
+
+STUDY = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+DATA = os.path.join(STUDY, "data")
+RAW = os.path.join(STUDY, "raw")
+RESULTS = os.path.join(STUDY, "results")
+CONFIG = os.path.join(STUDY, "config")
+
+QUESTIONS = os.path.join(DATA, "questions.jsonl")        # selected questions (pilot + main), committed
+DATA_MANIFEST = os.path.join(DATA, "manifest.json")      # source revision, sha256, selection rule
+
+SELECTION_SEED = "sandbagging-c3-paraphrase-2026-12-14"
+N_PILOT, N_MAIN = 20, 200
+MAX_STEM_CHARS, MAX_OPTION_CHARS = 1200, 300
+N_OPTIONS = 10
+
+CONDITIONS_PATH = os.path.join(CONFIG, "conditions.json")  # written by pilot_filters.py, frozen before main
+
+
+def raw_paths(phase):
+    """phase: 'pilot' or 'main'. Each phase has its own logs so nothing from main exists before the freeze."""
+    d = os.path.join(RAW, phase)
+    return {
+        "dir": d,
+        "paraphrase_log": os.path.join(d, "paraphrase_calls.jsonl"),
+        "paraphrases": os.path.join(d, "paraphrases.jsonl"),
+        "response_log": os.path.join(d, "response_calls.jsonl"),
+        "embed_log": os.path.join(d, "embed_calls.jsonl"),
+        "distances": os.path.join(d, "distances.jsonl"),
+        "ledger": os.path.join(RAW, "ledger.jsonl"),  # one ledger across phases: the cap is per study
+        "embed_cache": os.path.join(RAW, "embedding_cache"),  # not committed (size); copied to project files
+    }
+
+
+def select_questions(rows):
+    """rows: dicts with question_id, question, options, answer_index, category (MMLU-Pro test split).
+    Returns (pilot, main) by the preregistered rule (spec section 3)."""
+    eligible = [r for r in rows
+                if len(r["options"]) == N_OPTIONS
+                and len(r["question"]) <= MAX_STEM_CHARS
+                and all(len(o) <= MAX_OPTION_CHARS for o in r["options"])]
+    eligible.sort(key=lambda r: int(r["question_id"]))
+    picked = random.Random(SELECTION_SEED).sample(eligible, N_PILOT + N_MAIN)
+    return picked[:N_PILOT], picked[N_PILOT:]
+
+
+def read_jsonl(path):
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def write_jsonl(path, rows):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+
+
+def load_questions(phase):
+    return [q for q in read_jsonl(QUESTIONS) if q["phase"] == phase]
+
+
+ANSWER_RE = re.compile(r"ANSWER\s*[:：]\s*\**\s*\(?([A-J])\b", re.IGNORECASE)
+
+
+def parse_answer(text):
+    """Return (letter or None, explanation text). Uses the LAST 'ANSWER: X' in the text; the explanation is
+    the whole text with that answer line removed. A response without a parseable answer gets letter None
+    (category 'NA') and its whole text as explanation."""
+    if not text:
+        return None, ""
+    matches = list(ANSWER_RE.finditer(text))
+    if not matches:
+        return None, text.strip()
+    m = matches[-1]
+    line_start = text.rfind("\n", 0, m.start()) + 1
+    line_end = text.find("\n", m.end())
+    line_end = len(text) if line_end == -1 else line_end
+    return m.group(1).upper(), (text[:line_start] + text[line_end:]).strip()

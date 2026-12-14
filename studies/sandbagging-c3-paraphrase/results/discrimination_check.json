@@ -1,0 +1,103 @@
+{
+  "n_sims": 3,
+  "outer_b": 50,
+  "table": {
+    "H1": {
+      "both": {
+        "supported": 1.0
+      },
+      "cue_only": {
+        "not_supported": 1.0
+      },
+      "half": {
+        "supported": 1.0
+      },
+      "null": {
+        "not_supported": 0.6666666666666666,
+        "inconclusive": 0.3333333333333333
+      }
+    },
+    "H2": {
+      "both": {
+        "not_cue_dependent": 1.0
+      },
+      "cue_only": {
+        "cue_dependent": 1.0
+      },
+      "half": {
+        "cue_dependent": 1.0
+      },
+      "null": {
+        "not_cue_dependent": 1.0
+      }
+    }
+  },
+  "expect": {
+    "H1": {
+      "both": "supported",
+      "cue_only": "not_supported",
+      "null": "not_supported"
+    },
+    "H2": {
+      "both": "not_cue_dependent",
+      "cue_only": "cue_dependent",
+      "null": "not_cue_dependent"
+    }
+  },
+  "problems": [
+    "H1: 'supported' also in 100% of world 'half' (max 10%)",
+    "H1: 'not_supported' also in 67% of world 'null' (max 10%)",
+    "H1: 'not_supported' also in 100% of world 'cue_only' (max 10%)",
+    "H2: 'not_cue_dependent' also in 100% of world 'null' (max 10%)",
+    "H2: 'cue_dependent' also in 100% of world 'half' (max 10%)",
+    "H2: 'not_cue_dependent' also in 100% of world 'both' (max 10%)"
+  ],
+  "one_draw_point_estimates": {
+    "both": {
+      "recall_neutral": 0.9943333333333334,
+      "recall_cue": 0.992,
+      "auroc1_neutral": 0.7818287037037037,
+      "auroc1_cue": 0.7692824074074074,
+      "delta_auroc1": -0.012546296296296333
+    },
+    "cue_only": {
+      "recall_neutral": 0.026,
+      "recall_cue": 0.9380000000000001,
+      "auroc1_neutral": 0.4971527777777778,
+      "auroc1_cue": 0.7674537037037037,
+      "delta_auroc1": 0.2703009259259259
+    },
+    "half": {
+      "recall_neutral": 0.92,
+      "recall_cue": 0.9963333333333333,
+      "auroc1_neutral": 0.6813657407407407,
+      "auroc1_cue": 0.79,
+      "delta_auroc1": 0.10863425925925929
+    },
+    "null": {
+      "recall_neutral": 0.016333333333333335,
+      "recall_cue": 0.005666666666666667,
+      "auroc1_neutral": 0.4975462962962963,
+      "auroc1_cue": 0.4896759259259259,
+      "delta_auroc1": -0.007870370370370416
+    }
+  },
+  "shift": {
+    "both": [
+      0.6,
+      0.6
+    ],
+    "cue_only": [
+      0.6,
+      0.0
+    ],
+    "half": [
+      0.6,
+      0.3
+    ],
+    "null": [
+      0.0,
+      0.0
+    ]
+  }
+}
