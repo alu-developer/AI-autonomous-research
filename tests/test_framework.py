@@ -238,3 +238,31 @@ def test_discrimination_flags_unreachable_bound():
     problems = discrimination.check(t, expect={"H3a": {"null": "supported"}, "H1": {"effect": "supported"}})
     assert any(p.startswith("H3a") for p in problems)  # equivalence bound unreachable with 30 seeds
     assert not any(p.startswith("H1") for p in problems)  # a large effect is detected
+
+
+def test_gate_blocks_underpowered_primary_and_passes_powered_one():
+    import statistics as st
+
+    def sim(world, rng):
+        n, mu = {"small_n": (20, 0.2), "big_n": (400, 0.2)}[world]
+        return [rng.gauss(mu, 1.0) for _ in range(n)]
+
+    def ana(x):
+        m, h = st.mean(x), 1.96 * st.stdev(x) / len(x) ** 0.5
+        v = "supported" if m - h > 0 else "not_supported" if m + h < 0 else "inconclusive"
+        return {"H1": v}
+
+    t = discrimination.run(sim, ana, ["small_n", "big_n"], n=300)
+    assert discrimination.gate(t, ["H1"], world="small_n")       # d = 0.2, n = 20: power about 0.14
+    assert not discrimination.gate(t, ["H1"], world="big_n")     # n = 400: power about 0.98
+    assert "not simulated" in discrimination.gate(t, ["H1"], world="expected")[0]
+    assert discrimination.decisive_rate({"H": {"w": {"inconclusive": 0.3, "supported": 0.7}}}, "H", "w") == 0.7
+
+
+def test_safeguard_is_below_point_estimate_for_small_pilot():
+    import random as r
+    rng = r.Random(1)
+    pilot = [rng.gauss(0.5, 1.0) for _ in range(15)]
+    sg = discrimination.safeguard(pilot)
+    assert sg < sum(pilot) / len(pilot)
+    assert discrimination.safeguard(pilot, side="upper") > sum(pilot) / len(pilot)
