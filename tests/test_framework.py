@@ -266,3 +266,50 @@ def test_safeguard_is_below_point_estimate_for_small_pilot():
     sg = discrimination.safeguard(pilot)
     assert sg < sum(pilot) / len(pilot)
     assert discrimination.safeguard(pilot, side="upper") > sum(pilot) / len(pilot)
+
+
+# --- gate fixes P1-P4 (2026-12-14), replaying the cases of studies/gate-rerun/ ---------------------------------
+
+def test_p3_gate_fails_review_setups_d1_coin_flip():
+    """Review-setups D1 after calibration (recall 0.6, 15 instances): decisive 98%, but 'add Sonnet' in 32% of the
+    no-difference world (studies/gate-rerun/review-setups/gate_results.json)."""
+    import json, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "studies", "gate-rerun", "review-setups", "gate_results.json")))
+    t = d["15"]["table"]
+    assert not discrimination.gate(t, ["D1"], world="calibrated_0.6")            # old gate: passes
+    p = discrimination.gate(t, ["D1"], world="calibrated_0.6", null_world="calibrated_0.6",
+                            wrong={"D1": ["recommend Opus + Sonnet"]})
+    assert any("false verdict" in x for x in p)
+    # with a real Sonnet benefit the same rule is a hit, not a false verdict: power 70%
+    assert t["D1"]["calibrated_0.6_sonnet+0.15"]["recommend Opus + Sonnet"] > 0.6
+
+
+def test_p4_gate_flags_outcome_fixed_in_advance():
+    """Q2 v1 (proof plus ceiling) and Q3 H3a (symmetry): the same verdict in every world, the null included."""
+    t = {"H3": {"expected": {"not supported": 1.0}, "null": {"not supported": 1.0}},
+         "H1": {"expected": {"supported": 0.97, "inconclusive": 0.03}, "null": {"inconclusive": 0.95, "supported": 0.05}}}
+    p = discrimination.gate(t, ["H3", "H1"], world="expected", null_world="null")
+    assert any(x.startswith("H3: outcome fixed in advance") for x in p)
+    assert not any(x.startswith("H1") for x in p)
+    assert discrimination.fixed_verdict(t, "H1") is None
+
+
+def test_p1_band_curve_on_q3_h3a():
+    """Q3 H3a (band +-0.15, per-seed sd 0.57): at the theory value 0, 600 seeds are decisive; at the band edge no n is.
+    The old safeguard world (mean -0.178) had asked for 6,000 seeds."""
+    import statistics as st
+
+    def analyse(x):
+        m, h = st.fmean(x), 2.64 * st.stdev(x) / len(x) ** 0.5    # 99.17% normal interval
+        lo, hi = m - h, m + h
+        v = "null" if (lo > -0.15 and hi < 0.15) else "artifact" if (lo > 0.15 or hi < -0.15) else "inconclusive"
+        return {"H3a": v}
+
+    curve = discrimination.band_curve(lambda mu, rng: [rng.gauss(mu, 0.57) for _ in range(600)], analyse, "H3a",
+                                      [0.0, -0.15], n=200)
+    assert curve[0.0] > 0.95 and curve[-0.15] < 0.2
+
+
+def test_safeguard_docstring_warns_against_band_use():
+    assert "band" in discrimination.safeguard.__doc__

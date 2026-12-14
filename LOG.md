@@ -1,5 +1,10 @@
 # Decision log (newest first)
 
+## 2026-12-14 (gate fixes P1-P4, author's choice on the decision card)
+- Author chose "Apply gate fixes P1-P4 first" (decision card, 2026-12-14) instead of running the large review-setups rerun or stopping.
+- `airesearch/discrimination.py`: `gate` takes `null_world`, `wrong`, `max_false` (P3: fail above 10% false verdicts in a null world) and flags outcomes fixed in advance (P4, `fixed_verdict`); new `band_curve` for band/equivalence hypotheses (P1); `safeguard` docstring warns against band use. `docs/rules.md` step 3: P1-P4 text, including P2 (harder material needs a committed validity check); known limits updated; CLAUDE.md short version updated.
+- Tests replay the rerun's cases: review-setups D1 now fails the gate (32% false), a fixed outcome is flagged, Q3 H3a's band curve is decisive at 600 seeds at the theory value 0 and not at the band edge. Full suite passes. Evidence base is these 3 cases only (hindsight).
+
 ## 2026-12-14 (rerun of the free inconclusive studies through the full framework with the gate)
 - Author asked to actually rerun (the PR 12 retest had only simulated the gate). Branch rerun-with-gate, based on pre-run-gate (PR 12, unmerged), PR against main. 0 EUR; free subagents only. Paid candidates: none (all three were free).
 - Q3: gate fired on H3a (6,000 seeds). Design review round 1 (critical, verified): E[D] = 0 by exchangeability, so H3a is a code check, not a verdict; the gate had sized the study for an impossible world. Round 2: 0 critical. Main run 1,100 models: H1, H2 supported, H3b negative, check passes (99.17% intervals). Results audit: results stand, 4 minor.
