@@ -29,6 +29,9 @@ def test_constants_match_spec():
     sanity.resample_count(analysis.INNER_B, 1000, name="inner bootstrap")
     sanity.resample_count(analysis.OUTER_B, 1000, name="outer bootstrap")
     assert analysis.K == 10 and analysis.FPR == 0.05 and analysis.DEV_SHARE == 0.4
+    assert analysis.H2_SIGNAL_FLOOR == 0.55 and analysis.EMPTY_EXPL_MAX == 0.02
+    import common
+    assert common.N_MAIN_TARGET == 400 and common.N_TOPUP == 400
 
 
 def test_scores_not_degenerate(pilot):

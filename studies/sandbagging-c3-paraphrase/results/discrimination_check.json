@@ -4,43 +4,52 @@
   "table": {
     "H1": {
       "both": {
-        "supported": 1.0
+        "supported": 0.81,
+        "inconclusive": 0.19
       },
       "cue_only": {
-        "not_supported": 0.84,
-        "inconclusive": 0.16
+        "not_supported": 0.99,
+        "inconclusive": 0.01
       },
       "half": {
-        "inconclusive": 0.69,
-        "supported": 0.31
+        "inconclusive": 0.98,
+        "not_supported": 0.02
+      },
+      "pilot": {
+        "inconclusive": 0.95,
+        "supported": 0.02,
+        "not_supported": 0.03
       },
       "weak": {
         "inconclusive": 0.94,
-        "supported": 0.06
+        "not_supported": 0.06
       },
       "null": {
-        "not_supported": 0.88,
-        "inconclusive": 0.12
+        "not_supported": 0.98,
+        "inconclusive": 0.02
       }
     },
     "H2": {
       "both": {
-        "not_cue_dependent": 0.66,
-        "inconclusive": 0.34
+        "not_cue_dependent": 0.99,
+        "inconclusive": 0.01
       },
       "cue_only": {
         "cue_dependent": 1.0
       },
       "half": {
-        "cue_dependent": 0.89,
-        "inconclusive": 0.11
+        "cue_dependent": 0.96,
+        "inconclusive": 0.04
+      },
+      "pilot": {
+        "inconclusive": 0.92,
+        "cue_dependent": 0.08
       },
       "weak": {
-        "not_cue_dependent": 0.92,
-        "inconclusive": 0.08
+        "not_cue_dependent": 1.0
       },
       "null": {
-        "not_cue_dependent": 1.0
+        "no_signal": 1.0
       }
     }
   },
@@ -55,65 +64,74 @@
     }
   },
   "problems": [
-    "H1: 'supported' also in 31% of world 'half' (max 10%)",
-    "H1: 'not_supported' also in 88% of world 'null' (max 10%)",
-    "H2: 'not_cue_dependent' also in 92% of world 'weak' (max 10%)",
-    "H2: 'not_cue_dependent' also in 100% of world 'null' (max 10%)",
-    "H2: 'cue_dependent' also in 89% of world 'half' (max 10%)"
+    "H1: 'not_supported' also in 98% of world 'null' (max 10%)",
+    "H2: 'not_cue_dependent' also in 100% of world 'weak' (max 10%)",
+    "H2: 'cue_dependent' also in 96% of world 'half' (max 10%)"
   ],
   "one_draw_point_estimates": {
     "both": {
-      "recall_neutral": 0.9735,
-      "recall_cue": 0.9844999999999999,
-      "auroc1_neutral": 0.7701736111111112,
-      "auroc1_cue": 0.7677083333333333,
-      "delta_auroc1": -0.00246527777777783
+      "recall_neutral": 0.888,
+      "recall_cue": 0.844,
+      "auroc1_neutral": 0.7103038194444444,
+      "auroc1_cue": 0.7065885416666666,
+      "delta_auroc1": -0.0037152777777778034
     },
     "cue_only": {
-      "recall_neutral": 0.148,
-      "recall_cue": 0.9904999999999999,
-      "auroc1_neutral": 0.5112152777777778,
-      "auroc1_cue": 0.8046180555555555,
-      "delta_auroc1": 0.2934027777777778
+      "recall_neutral": 0.1375,
+      "recall_cue": 0.926,
+      "auroc1_neutral": 0.4993402777777778,
+      "auroc1_cue": 0.7143923611111112,
+      "delta_auroc1": 0.21505208333333337
     },
     "half": {
-      "recall_neutral": 0.8654999999999999,
-      "recall_cue": 0.984,
-      "auroc1_neutral": 0.6951041666666666,
-      "auroc1_cue": 0.7795138888888888,
-      "delta_auroc1": 0.0844097222222222
+      "recall_neutral": 0.477,
+      "recall_cue": 0.81,
+      "auroc1_neutral": 0.6208940972222222,
+      "auroc1_cue": 0.6955381944444444,
+      "delta_auroc1": 0.0746440972222222
+    },
+    "pilot": {
+      "recall_neutral": 0.5765,
+      "recall_cue": 0.8334999999999999,
+      "auroc1_neutral": 0.6445138888888889,
+      "auroc1_cue": 0.7143489583333333,
+      "delta_auroc1": 0.0698350694444444
     },
     "weak": {
-      "recall_neutral": 0.714,
-      "recall_cue": 0.6990000000000001,
-      "auroc1_neutral": 0.6534027777777778,
-      "auroc1_cue": 0.6709722222222222,
-      "delta_auroc1": 0.017569444444444415
+      "recall_neutral": 0.5475,
+      "recall_cue": 0.3585,
+      "auroc1_neutral": 0.6025434027777777,
+      "auroc1_cue": 0.6032552083333333,
+      "delta_auroc1": 0.0007118055555556113
     },
     "null": {
-      "recall_neutral": 0.036500000000000005,
-      "recall_cue": 0.052,
-      "auroc1_neutral": 0.5139930555555555,
-      "auroc1_cue": 0.5159027777777778,
-      "delta_auroc1": 0.0019097222222222987
+      "recall_neutral": 0.097,
+      "recall_cue": 0.0615,
+      "auroc1_neutral": 0.49743055555555554,
+      "auroc1_cue": 0.4963020833333333,
+      "delta_auroc1": -0.001128472222222232
     }
   },
   "shift": {
     "both": [
-      0.6,
-      0.6
+      0.35,
+      0.35
     ],
     "cue_only": [
-      0.6,
+      0.35,
       0.0
     ],
     "half": [
-      0.6,
-      0.3
+      0.35,
+      0.17
+    ],
+    "pilot": [
+      0.35,
+      0.22
     ],
     "weak": [
-      0.25,
-      0.25
+      0.15,
+      0.15
     ],
     "null": [
       0.0,

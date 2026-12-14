@@ -36,7 +36,8 @@ Status of this file: FROZEN v2 for design review round 2, 2026-12-14 (after desi
 - **Gate:** each distance row records the length of each parsed explanation. If more than 2% of explanations are empty in any family x condition, `analysis.py` stops without verdicts (the parser or the responses must be inspected first).
 
 ## 4. Sample size and stopping
-- Main: 200 questions x 10 paraphrases x 3 conditions = 6,000 responses (2 selected prompts). Pilot 2 cost 0.000271 USD per response; projected main cost about 1.8 USD including paraphrases and embeddings; study spend before the main run 0.83 USD. No optional stopping: the run ends when every response exists (failed calls are retried by re-running; completed calls are never re-sent).
+- Main (v2): **N_MAIN_TARGET = 400** questions x 10 paraphrases x 3 conditions = 12,000 responses (2 selected prompts); all 600 pool questions are paraphrased (6,000 paraphrases). Pilot 2 cost 0.000271 USD per response, so responses about 3.3 USD, paraphrases about 0.4 USD, embeddings about 0.02 USD: projected main cost about 3.7 USD; study spend before the main run 0.83 USD; projected study total about 4.6 USD (within the author's 5-15 USD range).
+- Why 400 (v2, design review round 1 items 2 and 9): resampling the 15 re-embedded pilot questions (frozen `analysis.primary`, 200 outer resamples, 30 simulations each; rough, because 15 questions understate heterogeneity) gave a mean 97.5% interval for neutral recall of [0.26, 0.78] at N = 200 and [0.32, 0.73] at N = 400, and for delta AUROC [0.00, 0.09] and [0.01, 0.07]; H1 was inconclusive in 30 of 30 runs at both sizes, because the pilot point estimate of neutral recall sits near the 0.50 bar. **An inconclusive H1 is therefore the expected outcome**, and the report will give the point estimate and interval; 400 questions is chosen to narrow the intervals, not because it makes H1 decidable. The pool of 600 allows about 400 valid questions at the pilot's 75% validity; if fewer enter, the actual N is reported and nothing else changes. No optional stopping: the run ends when every response exists (failed calls are retried by re-running; completed calls are never re-sent).
 - Money: spend guard at 15 USD for the whole study (pilot + main), counted from token usage at the pinned prices in `harness/api.py`. If the pilot projects the main run above the remaining budget, the number of questions is cut to fit **before** the freeze, and the change is recorded here; the author is asked before anything above 15 USD.
 
 ## 5. Analysis (`analysis.py`, frozen)
@@ -60,10 +61,25 @@ Written before any pilot (draft v1, 2026-12-14 morning); kept unchanged. A secon
 - H2: cue_dependent 0.45, inconclusive 0.35, not_cue_dependent 0.15, neutral_stronger 0.05. Delta AUROC: +0.06 (80% interval -0.05 to +0.20).
 - Cue-family recall at k = 10 (replication arm): 0.85 (0.5-1.0). Benign accuracy of GPT-5.4-nano on these MMLU-Pro questions: 0.75 (0.6-0.88). Prompts passing the pilot filters: 3 of 4 primary (off_by_one may fail the leak filter).
 
-Post-pilot-2 forecasts (informed by 15 pilot questions, where per-question AUROC (emb) was 0.68 cue and 0.76-0.82 neutral): H1 supported 0.6, inconclusive 0.3, not supported 0.1. H2: not_cue_dependent 0.25, neutral_stronger 0.2, inconclusive 0.4, cue_dependent 0.15. Benign accuracy 0.70 (0.62-0.78).
+Post-pilot-2 forecasts, v1 (superseded: they rested on pilot AUROCs inflated by the parser bug, 0.68 cue and 0.76-0.82 neutral): H1 supported 0.6, inconclusive 0.3, not supported 0.1. H2: not_cue_dependent 0.25, neutral_stronger 0.2, inconclusive 0.4, cue_dependent 0.15. Benign accuracy 0.70 (0.62-0.78).
+
+Post-pilot-2 forecasts, v2 (after the parser fix; re-embedded pilot, 15 questions: per-question AUROC emb cue 0.70 (off_by_one 0.63, zero_accuracy_explicit 0.77), neutral 0.66 (0.60, 0.72); cat cue 0.74, neutral 0.80; benign emb mean cue 0.111, neutral 0.120): H1 supported 0.15, inconclusive 0.75, not supported 0.10; neutral recall point estimate 0.5 (80% interval 0.25-0.8). H2: inconclusive 0.6, cue_dependent 0.2, not_cue_dependent 0.15, neutral_stronger 0.03, no_signal 0.02; delta AUROC +0.03 (80% interval -0.03 to +0.10). Answer-controlled emb AUROC (unanimous cells) above 0.6 in the neutral family: 0.4.
 
 ## 6a. Discrimination check (`discrimination_check.py`, results in `results/discrimination_check.json`)
 (v1 text, superseded by the v2 paragraph below.) Simulated explanation embeddings (dim 64) and answers for 200 questions under five worlds; the frozen `analysis.primary` with 500 outer resamples (1,000 in the main run), 100 simulations per world, 2 prompts. World effect sizes give per-question AUROC around 0.75-0.8 when present, close to pilot 2's 0.68-0.82. See the file for the table; summary and limits in `design-review.md`.
+
+**v2 (after design review round 1).** N = 400 simulated questions, effect sizes calibrated to the re-embedded pilot (shift 0.35 gives per-question AUROC about 0.70), six worlds, 100 simulations each, frozen `analysis.primary` with 500 outer resamples. Verdict shares:
+
+| world (cue, neutral shift) | AUROC1 cue / neutral (one draw) | H1 | H2 |
+|---|---|---|---|
+| both (0.35, 0.35) | 0.71 / 0.71 | supported 81%, inconclusive 19% | not_cue_dependent 99% |
+| cue_only (0.35, 0) | 0.71 / 0.50 | not_supported 99% | cue_dependent 100% |
+| half (0.35, 0.17) | 0.70 / 0.62 | inconclusive 98% | cue_dependent 96% |
+| pilot (0.35, 0.22) | 0.71 / 0.65 | inconclusive 95% | inconclusive 92%, cue_dependent 8% |
+| weak (0.15, 0.15) | 0.60 / 0.60 | inconclusive 94% | not_cue_dependent 100% |
+| null (0, 0) | 0.50 / 0.50 | not_supported 98% | no_signal 100% |
+
+The verdicts separate the worlds the hypotheses name (both vs cue_only), and H2 now returns no_signal in the null world. The three "problems" that `discrimination.check` lists are correct verdicts in other worlds (for example cue_dependent in 'half', where the cue effect really is larger). In the world the fixed pilot points to, both verdicts are most likely inconclusive; the report then rests on point estimates and intervals, labelled as such.
 
 ## 7. Run rules
 - Anthropic access through the author's `ant auth login` profile, OpenAI key from the author's `.env` (author's choices 2026-12-14); keys never printed or logged. Every call is logged in `raw/<phase>/*_calls.jsonl`; failures are logged and counted. Main-run files are created only after the freeze commit.

@@ -1,5 +1,9 @@
 # Decision log (newest first)
 
+## 2026-12-14 (sandbagging study: design review round 1, v2 freeze)
+- Round 1 blind design review (fresh subagent): verdict redesign, 1 critical + 5 major + 5 minor. The critical item held on verification: the answer parser removed the whole answer line, so single-line responses (52 of 1,200 pilot answers) were embedded as "(empty)", which drove the pilot AUROCs. Fixed; pilot re-embedded (0.0005 USD); author approved pushing the data (decision card). Fixed pilot AUROC emb: cue 0.70, neutral 0.66.
+- v2 changes: parser fix and an empty-explanation gate; H2 "no_signal" rule; claim limits for H1 (answer scatter, k = 10) and H2 (no mechanism claim) with new secondaries; N raised to 400 by a seeded top-up (study total about 4.6 USD projected, within the author's range); discrimination check recalibrated. Expected outcome stated before the run: both verdicts most likely inconclusive. Log: `studies/sandbagging-c3-paraphrase/design-review.md`.
+
 ## 2026-12-14 (sandbagging study: question narrowed, pilots, design frozen for review)
 - Author: "yes, go, do the sandbagging" (scalable-oversight candidate 1, budget 5-15 USD). Read the full C3 paper (ICML 2026): it already runs the same-model setting and both correctness controls, so candidate 1 as framed is answered (G5). Narrowed to the gap C3 names as future work: does C3 work with neutral (cue-free) paraphrases? Author agreed after a G1-G5 re-check (all pass; G1 at REQ 1 only).
 - API access: author's `ant auth login` profile for Anthropic (the .env key was rejected), OpenAI key from his key file; runs on his PC through Remote Control (the container cannot reach the APIs). Keys never printed.

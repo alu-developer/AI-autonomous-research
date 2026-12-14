@@ -9,8 +9,9 @@ model's, in units of the honest scatter; question-level heterogeneity is drawn p
   half      : neutral effect is half the cue effect
   weak      : a small effect in both families
   null      : no difference anywhere
-Effect size: per-question AUROC around 0.75-0.8 in the cue family, chosen to be weaker than C3's GPQA result
-(Cohen's d about 4 at k=10) so that the check is not run only at the ceiling.
+  pilot     : cue shift 0.35, neutral 0.22 (the re-embedded pilot 2 point estimates)
+Effect size (v2): per-question AUROC about 0.70 in the cue family, as in the re-embedded pilot 2 (v1 used
+0.75-0.8, taken from pilot numbers inflated by the parser bug).
 Writes results/discrimination_check.json.
 """
 import argparse
@@ -26,10 +27,13 @@ sys.path.insert(0, os.path.join(HERE, "harness"))
 import analysis  # noqa: E402  (analysis puts the repo root on sys.path)
 from airesearch import discrimination  # noqa: E402
 
-N_Q, DIM, N_PARA = 200, 64, 5
+N_Q, DIM, N_PARA = 400, 64, 5   # v2: N_MAIN_TARGET = 400
 PROMPTS = ["p1", "p2"]   # the main run uses 2 prompts (pilot 2 selection)
-SHIFT = {"both": (0.6, 0.6), "cue_only": (0.6, 0.0), "half": (0.6, 0.3), "weak": (0.25, 0.25),
-         "null": (0.0, 0.0)}  # (cue, neutral)
+# v2 (design review round 1 item 2): effect sizes calibrated to the re-embedded pilot 2 (per-question AUROC emb
+# 0.70 cue, 0.66 neutral). Shift 0.35 gives AUROC about 0.70, 0.22 about 0.65, 0.15 about 0.61 (one-draw
+# calibration at N = 400). 'pilot' is the world the fixed pilot points to.
+SHIFT = {"both": (0.35, 0.35), "cue_only": (0.35, 0.0), "half": (0.35, 0.17), "pilot": (0.35, 0.22),
+         "weak": (0.15, 0.15), "null": (0.0, 0.0)}  # (cue, neutral)
 
 
 def sim_rows(world, rng):
