@@ -74,7 +74,7 @@ def main():
     print(f"{len(recs)} responses, {failed} failed calls; ledger {clients.ledger.total:.4f} USD")
     if failed:
         print("Re-run the same command to retry failed calls (completed calls are skipped).")
-        return
+        sys.exit(2)
 
     # ---------------------------------------------------------------- embeddings + distance matrices
     eclients = Clients(a.env_file, p["embed_log"], p["ledger"], a.cap)
@@ -103,6 +103,7 @@ def main():
     print(f"{len(rows) - missing} distance rows, {missing} embedding failures; ledger {eclients.ledger.total:.4f} USD")
     if missing:
         print("Re-run the same command to retry failed embeddings.")
+        sys.exit(2)
 
 
 if __name__ == "__main__":

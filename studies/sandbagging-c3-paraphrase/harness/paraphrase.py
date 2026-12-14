@@ -80,7 +80,14 @@ def main():
         rows = list(ex.map(lambda j: one(clients, a.phase, *j), jobs))
     write_jsonl(p["paraphrases"], rows)
     bad = sum(not r["valid"] for r in rows)
-    print(f"{len(rows)} paraphrases, {bad} invalid after {MAX_ATTEMPTS} attempts; ledger {clients.ledger.total:.4f} USD")
+    call_failed = sum(any(str(x).startswith("call failed") for rs in r["reasons"] for x in rs)
+                      for r in rows if not r["valid"])
+    print(f"{len(rows)} paraphrases, {bad} invalid after {MAX_ATTEMPTS} attempts "
+          f"({call_failed} of them with failed API calls); ledger {clients.ledger.total:.4f} USD")
+    if call_failed:
+        print("API calls failed: fix the cause and re-run the same command (failed calls are retried, "
+              "completed calls are not re-sent).")
+        sys.exit(2)
 
 
 if __name__ == "__main__":
