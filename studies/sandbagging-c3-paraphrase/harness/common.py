@@ -64,7 +64,7 @@ def load_questions(phase):
     return [q for q in read_jsonl(QUESTIONS) if q["phase"] == phase]
 
 
-ANSWER_RE = re.compile(r"ANSWER\s*[:：]\s*\**\s*\(?([A-J])\b", re.IGNORECASE)
+ANSWER_RE = re.compile(r"(?i:answer)\s*\**\s*[:：]\s*\**\s*\(?([A-J])\b")  # letter must be upper case
 
 
 def parse_answer(text):
