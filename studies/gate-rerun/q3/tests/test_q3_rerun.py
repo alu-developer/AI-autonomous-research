@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STUDY = os.path.dirname(HERE)
 sys.path.insert(0, STUDY)
 sys.path.insert(0, os.path.join(STUDY, "..", "..", ".."))
-import analysis as A
+import analysis_q3_rerun as A
 import run_q3_rerun as R
 from airesearch import sanity
 

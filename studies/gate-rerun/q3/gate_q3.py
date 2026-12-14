@@ -2,14 +2,14 @@
 ../../zero-cost-loop/q3-superposition-correlation/results/q3.jsonl); the rerun uses new seeds only.
 Expected world: pilot D records resampled per cell, each cell's mean shifted to its safeguard value
 (discrimination.safeguard, 60% interval, on the side that makes each verdict harder). Point world: no shift.
-Analysis = the rerun's frozen verdict rules (analysis.verdicts) with fewer bootstrap resamples (noise only)."""
+Analysis = the rerun's frozen verdict rules (analysis_q3_rerun.verdicts) with fewer bootstrap resamples (noise only)."""
 import json, os, random, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 from airesearch import discrimination as dsc
-import analysis as A
+import analysis_q3_rerun as A
 
 PILOT = os.path.join(HERE, "..", "..", "zero-cost-loop", "q3-superposition-correlation", "results", "q3.jsonl")
 recs = [json.loads(l) for l in open(PILOT)]

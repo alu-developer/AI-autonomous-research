@@ -22,7 +22,7 @@ H3a ("D in `indep` at lambda 0 has its 97.5% interval inside [-0.15, 0.15]") cam
    | 6,000 | 96% (artifact) | 100% (null) |
 
    (Final run of `gate_q3.py`, `gate_results.json`; an earlier exploratory run of the same script gave the same picture within Monte Carlo noise.) H1, H2 and H3b are decisive in 100% of expected-world runs already at 30 seeds. Chosen size: **6,000 seeds for indep lambda 0** (4,000 is at the threshold within Monte Carlo noise); **100 seeds for each other cell** (gate passes at 30; 100 costs about a minute). New seeds 10000 onward (original 0-29, pilot check 900).
-3. Intervals at the stated level: 1.25% / 98.75% quantiles (the original code used 95%, erratum N4). 10,000 resamples, bootstrap seed 20261214, vectorised (`analysis.py`).
+3. Intervals at the stated level: 1.25% / 98.75% quantiles (the original code used 95%, erratum N4). 10,000 resamples, bootstrap seed 20261214, vectorised (`analysis_q3_rerun.py`).
 4. The run stores D, represented-feature count and loss per model, not W (6,500 models).
 
 ## Hypotheses and verdict rules (primary: H1, H2, H3a, H3b, as in the original; no correction, as in the original)

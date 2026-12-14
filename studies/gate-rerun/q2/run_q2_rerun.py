@@ -4,7 +4,7 @@ Writes results/main.jsonl; every model is written, including excluded and failed
 import json, os, sys, time
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import harness_v3 as H
+import harness_q2_rerun as H
 
 N_PER_TYPE, SEED0, P_PLUS = 160, 1000, 0.7
 M_TRAIN = json.load(open(os.path.join(HERE, "results", "calibration.json")))["chosen_m_train"]

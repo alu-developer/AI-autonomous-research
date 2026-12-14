@@ -11,7 +11,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "..", ".."))
 from airesearch import discrimination as dsc
-import analysis_v3 as A
+import analysis_q2_rerun as A
 
 cal = json.load(open(os.path.join(HERE, "results", "calibration.json")))
 M = cal["chosen_m_train"]

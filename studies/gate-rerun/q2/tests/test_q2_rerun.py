@@ -3,8 +3,8 @@ import os, sys, json
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); STUDY = os.path.dirname(HERE)
 sys.path.insert(0, STUDY); sys.path.insert(0, os.path.join(STUDY, "..", "..", ".."))
-import harness_v3 as H
-import analysis_v3 as A
+import harness_q2_rerun as H
+import analysis_q2_rerun as A
 import run_q2_rerun as R
 from airesearch import sanity
 
