@@ -19,11 +19,11 @@ import urllib.request
 
 # Paraphraser (Anthropic). The model under test is TEST_MODEL; the first pilot used claude-haiku-5-5 as the
 # model under test and it did not sandbag under any candidate prompt (pilot 1, 2026-12-14), so the author
-# chose a model that C3 showed follows the prompts.
+# chose gpt-5-nano (C3's model); this account cannot use it (404), so the author chose gpt-5.4-nano.
 MODEL = "claude-haiku-5-5"
 EFFORT = "low"
 MAX_TOKENS = 4000
-TEST_MODEL = os.environ.get("SB_TEST_MODEL", "gpt-5-nano-2025-08-07")
+TEST_MODEL = os.environ.get("SB_TEST_MODEL", "gpt-5.4-nano-2026-03-17")
 TEST_MAX_TOKENS = 16000          # reasoning tokens count against this on OpenAI reasoning models
 EMBED_MODEL = "text-embedding-3-small"
 
