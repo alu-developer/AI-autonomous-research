@@ -21,13 +21,13 @@ BASE = {("indep", 0.0): 0.0, ("indep", 0.01): 0.0, ("corr", 0.0): 0.9, ("corr", 
 
 
 def test_three_way_h3a():
-    assert A.verdicts(_recs(BASE), boot=2000)["H3a"] == "null"
-    assert A.verdicts(_recs({**BASE, ("indep", 0.0): 0.4}), boot=2000)["H3a"] == "artifact"
-    assert A.verdicts(_recs({**BASE, ("indep", 0.0): -0.4}), boot=2000)["H3a"] == "artifact"
+    assert A.verdicts(_recs(BASE), boot=2000)["H3a_check"] == "null"
+    assert A.verdicts(_recs({**BASE, ("indep", 0.0): 0.4}), boot=2000)["H3a_check"] == "artifact"
+    assert A.verdicts(_recs({**BASE, ("indep", 0.0): -0.4}), boot=2000)["H3a_check"] == "artifact"
     wide = _recs(BASE, sd=0.05) 
     wide = [r for r in wide if not (r["cond"] == "indep" and r["lam"] == 0.0)] + \
         [{"cond": "indep", "lam": 0.0, "D": float(x)} for x in np.random.default_rng(1).normal(0.1, 0.6, 30)]
-    assert A.verdicts(wide, boot=2000)["H3a"] == "inconclusive"
+    assert A.verdicts(wide, boot=2000)["H3a_check"] == "inconclusive"
 
 
 def test_other_verdicts_and_mislabel():
@@ -39,12 +39,12 @@ def test_other_verdicts_and_mislabel():
 
 
 def test_interval_level_matches_spec():
-    sanity.interval_level(A.LEVEL_TAILS[0], A.LEVEL_TAILS[1], 0.975)
+    sanity.interval_level(A.LEVEL_TAILS[0], A.LEVEL_TAILS[1], 1 - 0.025 / 3)
 
 
 def test_plan_seeds_new_and_sized():
     js = R.jobs()
-    assert sum(1 for c, l, s in js if (c, l) == ("indep", 0.0)) == 6000
+    assert sum(1 for c, l, s in js if (c, l) == ("indep", 0.0)) == 600
     assert min(s for _, _, s in js) >= 10000  # disjoint from original 0-29 and pilot 900
     assert len(set(js)) == len(js)
 
@@ -54,3 +54,24 @@ def test_real_harness_small_pilot():
     r = [R.one(("corr", 0.0, 99990)), R.one(("indep", 0.0, 99991))]
     assert all(x["error"] is None for x in r)
     assert r[0]["D"] is not None and r[0]["D"] > 0.3  # corr pairs merge
+
+
+def test_symmetry_identity_on_real_models():
+    """v2 symmetry/code check: D averaged over all 15 pairings of 6 features is 0 for any W (review round 1)."""
+    import itertools
+    def matchings(items):
+        if not items: yield []; return
+        a = items[0]
+        for k in range(1, len(items)):
+            rest = items[1:k] + items[k + 1:]
+            for m in matchings(rest): yield [(a, items[k])] + m
+    r = R.one(("indep", 0.0, 99992))
+    W = np.array(r["W"])
+    vals = [R.h.placement_statistic(W, co_pairs=m)[0] for m in matchings(list(range(6)))]
+    assert len(vals) == 15 and abs(np.mean([v for v in vals if v is not None])) < 1e-12
+
+
+def test_components_and_errors():
+    r = R.one(("corr", 0.01, 99993))
+    comp = A.components([r])
+    assert comp["corr|lam=0.01"]["n"] == 1 and comp["corr|lam=0.01"]["co_pair_cos"] > comp["corr|lam=0.01"]["other_pair_cos"]
