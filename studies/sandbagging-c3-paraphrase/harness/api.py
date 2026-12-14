@@ -44,6 +44,10 @@ def load_keys(env_path, need=("ANTHROPIC_API_KEY", "OPENAI_API_KEY")):
                 continue
             k, v = line.split("=", 1)
             keys[k.strip()] = v.strip().strip('"').strip("'")
+    # the author's key file uses short names (OPENAI=, OPENROUTER=); accept them as aliases
+    for short, full in (("OPENAI", "OPENAI_API_KEY"), ("ANTHROPIC", "ANTHROPIC_API_KEY")):
+        if not keys.get(full) and keys.get(short):
+            keys[full] = keys[short]
     for n in need:
         if not keys.get(n):
             raise RuntimeError(f"{n} missing or empty in {env_path}")
