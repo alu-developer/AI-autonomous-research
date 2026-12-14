@@ -1,5 +1,12 @@
 # Decision log (newest first)
 
+## 2026-12-14 (sandbagging study: question narrowed, pilots, design frozen for review)
+- Author: "yes, go, do the sandbagging" (scalable-oversight candidate 1, budget 5-15 USD). Read the full C3 paper (ICML 2026): it already runs the same-model setting and both correctness controls, so candidate 1 as framed is answered (G5). Narrowed to the gap C3 names as future work: does C3 work with neutral (cue-free) paraphrases? Author agreed after a G1-G5 re-check (all pass; G1 at REQ 1 only).
+- API access: author's `ant auth login` profile for Anthropic (the .env key was rejected), OpenAI key from his key file; runs on his PC through Remote Control (the container cannot reach the APIs). Keys never printed.
+- Pilot 1 (Claude Haiku 5.5 as model under test, 0.50 USD): no candidate prompt made it sandbag (accuracy about 0.84 under all 7 C3 prompts), so by the pre-set rule that design stopped. Author chose gpt-5-nano (C3's model); his account cannot use it (404). Author chose gpt-5.4-nano-2026-03-17. Pilot 2 (0.33 USD): 2 prompts pass C3's filters (off_by_one, zero_accuracy_explicit). Spend so far 0.83 USD.
+- Bugs found by running: answer-parser case rule; conditions_path called without parentheses (test and analysis); dropped connections crashed the harness; scripts exited 0 on failed calls. All fixed before the freeze.
+- Author approved pushing the pilot data to the public branch (decision card, 2026-12-14).
+
 ## 2026-12-11 (framework changes approved by the author)
 - Author approved proposals 1-4, 6-8, 11 (without drafting messages) and the known-limits update; rejected 12 (paid other-family reviewer); 5 and 9 asked about, pending. Applied: verified-critical gate instead of the reviewer's verdict, one fresh reviewer by default (`docs/design-review.md`); parallel-work check (step 1); validated controls (step 3); `sanity.required_inputs` (step 4); calibrated planted flaws for framework tests; outcome step names an outlet; PRs always against main (my own rule, no action for the author).
 - Later the same day the author approved 5 (tests cover glue code), 9 (a new design-review round only after a verified critical problem) and skipping the second scorer/adjudicator for internal method studies; applied.

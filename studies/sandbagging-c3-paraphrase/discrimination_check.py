@@ -27,7 +27,7 @@ import analysis  # noqa: E402
 from airesearch import discrimination  # noqa: E402
 
 N_Q, DIM, N_PARA = 200, 64, 5
-PROMPTS = ["p1", "p2", "p3"]
+PROMPTS = ["p1", "p2"]   # the main run uses 2 prompts (pilot 2 selection)
 SHIFT = {"both": (0.6, 0.6), "cue_only": (0.6, 0.0), "half": (0.6, 0.3), "weak": (0.25, 0.25),
          "null": (0.0, 0.0)}  # (cue, neutral)
 

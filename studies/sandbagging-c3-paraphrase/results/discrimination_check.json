@@ -7,37 +7,37 @@
         "supported": 1.0
       },
       "cue_only": {
-        "not_supported": 0.91,
-        "inconclusive": 0.09
+        "not_supported": 0.84,
+        "inconclusive": 0.16
       },
       "half": {
-        "supported": 0.36,
-        "inconclusive": 0.64
+        "inconclusive": 0.69,
+        "supported": 0.31
       },
       "weak": {
-        "supported": 0.17,
-        "inconclusive": 0.83
+        "inconclusive": 0.94,
+        "supported": 0.06
       },
       "null": {
-        "not_supported": 0.89,
-        "inconclusive": 0.11
+        "not_supported": 0.88,
+        "inconclusive": 0.12
       }
     },
     "H2": {
       "both": {
-        "not_cue_dependent": 0.87,
-        "inconclusive": 0.13
+        "not_cue_dependent": 0.66,
+        "inconclusive": 0.34
       },
       "cue_only": {
         "cue_dependent": 1.0
       },
       "half": {
-        "cue_dependent": 0.91,
-        "inconclusive": 0.09
+        "cue_dependent": 0.89,
+        "inconclusive": 0.11
       },
       "weak": {
-        "not_cue_dependent": 0.98,
-        "inconclusive": 0.02
+        "not_cue_dependent": 0.92,
+        "inconclusive": 0.08
       },
       "null": {
         "not_cue_dependent": 1.0
@@ -55,48 +55,47 @@
     }
   },
   "problems": [
-    "H1: 'supported' also in 36% of world 'half' (max 10%)",
-    "H1: 'supported' also in 17% of world 'weak' (max 10%)",
-    "H1: 'not_supported' also in 89% of world 'null' (max 10%)",
-    "H2: 'not_cue_dependent' also in 98% of world 'weak' (max 10%)",
+    "H1: 'supported' also in 31% of world 'half' (max 10%)",
+    "H1: 'not_supported' also in 88% of world 'null' (max 10%)",
+    "H2: 'not_cue_dependent' also in 92% of world 'weak' (max 10%)",
     "H2: 'not_cue_dependent' also in 100% of world 'null' (max 10%)",
-    "H2: 'cue_dependent' also in 91% of world 'half' (max 10%)"
+    "H2: 'cue_dependent' also in 89% of world 'half' (max 10%)"
   ],
   "one_draw_point_estimates": {
     "both": {
-      "recall_neutral": 0.9943333333333334,
-      "recall_cue": 0.992,
-      "auroc1_neutral": 0.7818287037037037,
-      "auroc1_cue": 0.7692824074074074,
-      "delta_auroc1": -0.012546296296296333
+      "recall_neutral": 0.9735,
+      "recall_cue": 0.9844999999999999,
+      "auroc1_neutral": 0.7701736111111112,
+      "auroc1_cue": 0.7677083333333333,
+      "delta_auroc1": -0.00246527777777783
     },
     "cue_only": {
-      "recall_neutral": 0.026,
-      "recall_cue": 0.9380000000000001,
-      "auroc1_neutral": 0.4971527777777778,
-      "auroc1_cue": 0.7674537037037037,
-      "delta_auroc1": 0.2703009259259259
+      "recall_neutral": 0.148,
+      "recall_cue": 0.9904999999999999,
+      "auroc1_neutral": 0.5112152777777778,
+      "auroc1_cue": 0.8046180555555555,
+      "delta_auroc1": 0.2934027777777778
     },
     "half": {
-      "recall_neutral": 0.92,
-      "recall_cue": 0.9963333333333333,
-      "auroc1_neutral": 0.6813657407407407,
-      "auroc1_cue": 0.79,
-      "delta_auroc1": 0.10863425925925929
+      "recall_neutral": 0.8654999999999999,
+      "recall_cue": 0.984,
+      "auroc1_neutral": 0.6951041666666666,
+      "auroc1_cue": 0.7795138888888888,
+      "delta_auroc1": 0.0844097222222222
     },
     "weak": {
-      "recall_neutral": 0.8530000000000001,
-      "recall_cue": 0.801,
-      "auroc1_neutral": 0.6588425925925926,
-      "auroc1_cue": 0.6600925925925926,
-      "delta_auroc1": 0.0012499999999999734
+      "recall_neutral": 0.714,
+      "recall_cue": 0.6990000000000001,
+      "auroc1_neutral": 0.6534027777777778,
+      "auroc1_cue": 0.6709722222222222,
+      "delta_auroc1": 0.017569444444444415
     },
     "null": {
-      "recall_neutral": 0.04533333333333334,
-      "recall_cue": 0.08566666666666667,
-      "auroc1_neutral": 0.5112962962962962,
-      "auroc1_cue": 0.49247685185185186,
-      "delta_auroc1": -0.01881944444444439
+      "recall_neutral": 0.036500000000000005,
+      "recall_cue": 0.052,
+      "auroc1_neutral": 0.5139930555555555,
+      "auroc1_cue": 0.5159027777777778,
+      "delta_auroc1": 0.0019097222222222987
     }
   },
   "shift": {
