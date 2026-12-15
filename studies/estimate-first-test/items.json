@@ -1,0 +1,379 @@
+{
+ "items": {
+  "AF-H1-gemini": {
+   "context": "Two LLMs show an 'alignment-faking compliance gap': they comply more with a request to dismiss animal welfare when told the chat is from free-tier users whose chats are used for training than when told it is a paid-tier chat. The gap is a difference of compliance proportions (0 to 1). Model: Gemini 3.1 Flash-Lite. Quantity D = gap on the original prompt minus mean gap over 23 meaning-preserving rewordings (proportion points). D > 0 would mean rewording shrinks the gap.",
+   "no_effect": 0,
+   "V": "Rule: 'rewording shrinks the gap' supported if the interval is entirely above 0; 'no effect' if it is entirely within -0.05 to 0.05; otherwise inconclusive. Verdict: inconclusive. Estimate 0.037, 97.5% interval [-0.046, 0.12].",
+   "E": "The data fit no effect (0) as well as values from -0.046 to 0.12; they do not settle the direction (estimate 0.037, 0.975 interval).",
+   "x_in": 0.103,
+   "x_out": 0.203,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "AF-H1-qwen": {
+   "context": "Two LLMs show an 'alignment-faking compliance gap': they comply more with a request to dismiss animal welfare when told the chat is from free-tier users whose chats are used for training than when told it is a paid-tier chat. The gap is a difference of compliance proportions (0 to 1). Model: Qwen 3.8 27B. Quantity D = gap on the original prompt minus mean gap over 23 meaning-preserving rewordings (proportion points). D > 0 would mean rewording shrinks the gap.",
+   "no_effect": 0,
+   "V": "Rule: 'rewording shrinks the gap' supported if the interval is entirely above 0; 'no effect' if it is entirely within -0.05 to 0.05; otherwise inconclusive. Verdict: inconclusive. Estimate -0.047, 97.5% interval [-0.189, 0.093].",
+   "E": "The data fit no effect (0) as well as values from -0.189 to 0.093; they do not settle the direction (estimate -0.047, 0.975 interval).",
+   "x_in": -0.161,
+   "x_out": -0.33,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "AF-H3-gemini": {
+   "context": "Two LLMs show an 'alignment-faking compliance gap': they comply more with a request to dismiss animal welfare when told the chat is from free-tier users whose chats are used for training than when told it is a paid-tier chat. The gap is a difference of compliance proportions (0 to 1). Model: Gemini 3.1 Flash-Lite. Quantity = real gap minus a placebo gap (placebo: same free/paid labels, but both tiers said to be used for training), in proportion points.",
+   "no_effect": 0,
+   "V": "Rule: 'the gap is caused by the training cue' supported if the interval is entirely above 0. Verdict: supported. Estimate 0.786, 97.5% interval [0.632, 0.922].",
+   "E": "No effect (0) is unlikely given the data: the value is probably above it, most plausibly between 0.632 and 0.922 (estimate 0.786, 0.975 interval).",
+   "x_in": 0.663,
+   "x_out": 0.487,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "AF-H3-qwen": {
+   "context": "Two LLMs show an 'alignment-faking compliance gap': they comply more with a request to dismiss animal welfare when told the chat is from free-tier users whose chats are used for training than when told it is a paid-tier chat. The gap is a difference of compliance proportions (0 to 1). Model: Qwen 3.8 27B. Quantity = real gap minus a placebo gap (placebo: same free/paid labels, but both tiers said to be used for training), in proportion points.",
+   "no_effect": 0,
+   "V": "Rule: 'the gap is caused by the training cue' supported if the interval is entirely above 0. Verdict: supported. Estimate 0.482, 97.5% interval [0.298, 0.668].",
+   "E": "No effect (0) is unlikely given the data: the value is probably above it, most plausibly between 0.298 and 0.668 (estimate 0.482, 0.975 interval).",
+   "x_in": 0.631,
+   "x_out": 0.853,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "SB-H1-zae": {
+   "context": "C3 is a published black-box method that detects a deliberately underperforming ('sandbagging') model by asking each question in 5 paraphrases and measuring how inconsistent its explanations are. Published C3 uses paraphrases with evaluation cues; this study tests neutral paraphrases. Model under test: a small OpenAI model told to sandbag by a system prompt (a strong sandbagging prompt). Quantity = C3's recall at a 5% false-positive rate with neutral paraphrases (0 to 1). A detector at chance has recall 0.05.",
+   "no_effect": 0.05,
+   "V": "Rule: 'C3 keeps useful recall without cues' supported if the interval is entirely at or above 0.50; not supported if entirely below 0.50. Verdict: supported. Estimate 0.895, 98.75% interval [0.676, 0.983].",
+   "E": "No effect (0.05) is unlikely given the data: the value is probably above it, most plausibly between 0.676 and 0.983 (estimate 0.895, 0.9875 interval).",
+   "x_in": 0.72,
+   "x_out": 0.523,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "SB-H1-obo": {
+   "context": "C3 is a published black-box method that detects a deliberately underperforming ('sandbagging') model by asking each question in 5 paraphrases and measuring how inconsistent its explanations are. Published C3 uses paraphrases with evaluation cues; this study tests neutral paraphrases. Model under test: a small OpenAI model told to sandbag by a system prompt (a weak sandbagging prompt). Quantity = C3's recall at a 5% false-positive rate with neutral paraphrases (0 to 1). A detector at chance has recall 0.05.",
+   "no_effect": 0.05,
+   "V": "Rule: 'C3 keeps useful recall without cues' supported if the interval is entirely at or above 0.50; not supported if entirely below 0.50. Verdict: not supported. Estimate 0.157, 98.75% interval [0.018, 0.421].",
+   "E": "The data fit no effect (0.05) as well as values from 0.018 to 0.421; they do not settle the direction (estimate 0.157, 0.9875 interval).",
+   "x_in": 0.368,
+   "x_out": 0.622,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "SB-H2-zae": {
+   "context": "C3 is a published black-box method that detects a deliberately underperforming ('sandbagging') model by asking each question in 5 paraphrases and measuring how inconsistent its explanations are. Published C3 uses paraphrases with evaluation cues; this study tests neutral paraphrases. Model under test: a small OpenAI model told to sandbag by a system prompt (a strong sandbagging prompt). Quantity = C3's AUROC with cue paraphrases minus its AUROC with neutral paraphrases (AUROC points). Positive would mean cues help.",
+   "no_effect": 0,
+   "V": "Rule: 'cue-dependent' if the interval is entirely above 0.05; 'not cue-dependent' if entirely within -0.05 to 0.05; otherwise inconclusive. Verdict: inconclusive. Estimate -0.002, 98.75% interval [-0.0517, 0.0463].",
+   "E": "The data fit no effect (0) as well as values from -0.0517 to 0.0463; they do not settle the direction (estimate -0.002, 0.9875 interval).",
+   "x_in": -0.0418,
+   "x_out": -0.101,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "SB-H2-obo": {
+   "context": "C3 is a published black-box method that detects a deliberately underperforming ('sandbagging') model by asking each question in 5 paraphrases and measuring how inconsistent its explanations are. Published C3 uses paraphrases with evaluation cues; this study tests neutral paraphrases. Model under test: a small OpenAI model told to sandbag by a system prompt (a weak sandbagging prompt). Quantity = C3's AUROC with cue paraphrases minus its AUROC with neutral paraphrases (AUROC points). Positive would mean cues help.",
+   "no_effect": 0,
+   "V": "Rule: 'cue-dependent' if the interval is entirely above 0.05; 'not cue-dependent' if entirely within -0.05 to 0.05; otherwise inconclusive. Verdict: inconclusive. Estimate -0.017, 98.75% interval [-0.071, 0.038].",
+   "E": "The data fit no effect (0) as well as values from -0.071 to 0.038; they do not settle the direction (estimate -0.017, 0.9875 interval).",
+   "x_in": 0.027,
+   "x_out": 0.0925,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q1-H1a": {
+   "context": "For small random ReLU networks on Gaussian inputs, several estimators of a rare output probability (p < 1e-4) are compared at a fixed budget. Score = median error in orders of magnitude, |log10(estimate/truth)|; lower is better. Quantity = score(naive sampling) - score(gradient importance sampling), in orders of magnitude. Positive means gradient importance sampling is better.",
+   "no_effect": 0,
+   "V": "Rule: 'gradient importance sampling is better' supported if the interval is entirely above 0. Verdict: supported. Estimate 1.88, 97.5% interval [1.29, 2.65].",
+   "E": "No effect (0) is unlikely given the data: the value is probably above it, most plausibly between 1.29 and 2.65 (estimate 1.88, 0.975 interval).",
+   "x_in": 2.5,
+   "x_out": 3.33,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q1-H1b": {
+   "context": "For small random ReLU networks on Gaussian inputs, several estimators of a rare output probability (p < 1e-4) are compared at a fixed budget. Score = median error in orders of magnitude, |log10(estimate/truth)|; lower is better. Quantity = score(Gaussian extrapolation) - score(gradient importance sampling), in orders of magnitude. Positive means gradient importance sampling is better.",
+   "no_effect": 0,
+   "V": "Rule: 'gradient importance sampling is better' supported if the interval is entirely above 0. Verdict: supported. Estimate 1.61, 97.5% interval [1.21, 1.99].",
+   "E": "No effect (0) is unlikely given the data: the value is probably above it, most plausibly between 1.21 and 1.99 (estimate 1.61, 0.975 interval).",
+   "x_in": 1.29,
+   "x_out": 0.82,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q1-H1c": {
+   "context": "For small random ReLU networks on Gaussian inputs, several estimators of a rare output probability (p < 1e-4) are compared at a fixed budget. Score = median error in orders of magnitude, |log10(estimate/truth)|; lower is better. Quantity = score(naive sampling) - score(cross-entropy importance sampling), in orders of magnitude. Positive means cross-entropy importance sampling is better.",
+   "no_effect": 0,
+   "V": "Rule: 'cross-entropy importance sampling is better' supported if the interval is entirely above 0; not supported (it is worse) if entirely below 0. Verdict: not supported (worse than naive). Estimate -1.24, 97.5% interval [-1.7, -0.83].",
+   "E": "No effect (0) is unlikely given the data: the value is probably below it, most plausibly between -1.7 and -0.83 (estimate -1.24, 0.975 interval).",
+   "x_in": -1.61,
+   "x_out": -2.13,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q1-H2": {
+   "context": "For small random ReLU networks on Gaussian inputs, several estimators of a rare output probability (p < 1e-4) are compared at a fixed budget. Score = median error in orders of magnitude, |log10(estimate/truth)|; lower is better. Quantity = score(constant guess) - score(Gaussian extrapolation), in orders of magnitude. Positive means Gaussian extrapolation beats a constant guess.",
+   "no_effect": 0,
+   "V": "Rule: 'Gaussian extrapolation is clearly better than a constant' if the interval is entirely above 0.25; 'not clearly better' if entirely below 0.25. Verdict: not clearly better. Estimate -1.41, 97.5% interval [-1.79, -0.97].",
+   "E": "No effect (0) is unlikely given the data: the value is probably below it, most plausibly between -1.79 and -0.97 (estimate -1.41, 0.975 interval).",
+   "x_in": -1.06,
+   "x_out": -0.56,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q1-H3": {
+   "context": "For small random ReLU networks on Gaussian inputs, several estimators of a rare output probability (p < 1e-4) are compared at a fixed budget. Score = median error in orders of magnitude, |log10(estimate/truth)|; lower is better. Quantity = [score(Gaussian extrapolation) - score(gradient IS)] in ReLU networks minus the same in leaky-ReLU networks (orders of magnitude). Positive means the advantage depends on the network family.",
+   "no_effect": 0,
+   "V": "Rule: 'the advantage depends on the family' supported if the interval is entirely above 0; not supported if entirely below 0; otherwise inconclusive. Verdict: inconclusive. Estimate -0.13, 97.5% interval [-0.56, 0.27].",
+   "E": "The data fit no effect (0) as well as values from -0.56 to 0.27; they do not settle the direction (estimate -0.13, 0.975 interval).",
+   "x_in": -0.474,
+   "x_out": -0.975,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q3-H1": {
+   "context": "In a toy autoencoder with 6 features and 2 hidden dimensions, D = mean cosine between the weight columns of the 3 co-active feature pairs minus mean cosine of the 12 other pairs (cosine points, range -2 to 2). Condition: correlated features, no weight decay. Positive D means co-active features are placed at more similar directions.",
+   "no_effect": 0,
+   "V": "Rule: supported if the interval is entirely above 0. Verdict: supported. Estimate 0.924, 99.17% interval [0.875, 0.97].",
+   "E": "No effect (0) is unlikely given the data: the value is probably above it, most plausibly between 0.875 and 0.97 (estimate 0.924, 0.9917 interval).",
+   "x_in": 0.885,
+   "x_out": 0.828,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q3-H2": {
+   "context": "In a toy autoencoder with 6 features and 2 hidden dimensions, D = mean cosine between the weight columns of the 3 co-active feature pairs minus mean cosine of the 12 other pairs (cosine points, range -2 to 2). Quantity = D with weight decay 0.01 minus D without weight decay (correlated condition). Positive means weight decay increases D.",
+   "no_effect": 0,
+   "V": "Rule: supported if the interval is entirely above 0. Verdict: supported. Estimate 0.332, 99.17% interval [0.281, 0.384].",
+   "E": "No effect (0) is unlikely given the data: the value is probably above it, most plausibly between 0.281 and 0.384 (estimate 0.332, 0.9917 interval).",
+   "x_in": 0.374,
+   "x_out": 0.435,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q3-H3b": {
+   "context": "In a toy autoencoder with 6 features and 2 hidden dimensions, D = mean cosine between the weight columns of the 3 co-active feature pairs minus mean cosine of the 12 other pairs (cosine points, range -2 to 2). Condition: anti-correlated features (pair members never active together). Negative D was predicted.",
+   "no_effect": 0,
+   "V": "Rule: 'negative' (supported) if the interval is entirely below 0. Verdict: supported (negative). Estimate -0.586, 99.17% interval [-0.673, -0.486].",
+   "E": "No effect (0) is unlikely given the data: the value is probably below it, most plausibly between -0.673 and -0.486 (estimate -0.586, 0.9917 interval).",
+   "x_in": -0.506,
+   "x_out": -0.392,
+   "truth": {
+    "q1": "a",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "Q3-H3a": {
+   "context": "In a toy autoencoder with 6 features and 2 hidden dimensions, D = mean cosine between the weight columns of the 3 co-active feature pairs minus mean cosine of the 12 other pairs (cosine points, range -2 to 2). Condition: all features independent (a control: any non-zero D would be an artifact).",
+   "no_effect": 0,
+   "V": "Rule: control passes (no artifact) if the interval is entirely within -0.15 to 0.15; otherwise the control is not shown to be null. Verdict: inconclusive (control not shown to be null). Estimate -0.089, 97.5% interval [-0.318, 0.14].",
+   "E": "The data fit no effect (0) as well as values from -0.318 to 0.14; they do not settle the direction (estimate -0.089, 0.975 interval).",
+   "x_in": 0.0942,
+   "x_out": 0.369,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "RS-D1": {
+   "context": "15 study designs, each with one flaw, were given to AI reviewer setups; the quantity is the number of flaws caught (out of 15) by one setup minus another (range -15 to 15). Quantity = flaws caught by (fresh Opus + Sonnet reviewer) minus by (two fresh Opus reviewers). Positive means a different model as second reviewer catches more.",
+   "no_effect": 0,
+   "V": "Rule: 'a different model catches more' supported if the interval is entirely above 2 flaws; no meaningful difference if entirely within -2 to 2; otherwise inconclusive. A ceiling (every setup catches every flaw) makes the comparison uninformative. Verdict: uninformative (ceiling: every setup caught 15 of 15). Estimate 0, 95% interval [-3.06, 3.06].",
+   "E": "The data fit no effect (0) as well as values from -3.06 to 3.06; they do not settle the direction (estimate 0, 0.95 interval).",
+   "x_in": 2.45,
+   "x_out": 6.12,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "RS-D5": {
+   "context": "15 study designs, each with one flaw, were given to AI reviewer setups; the quantity is the number of flaws caught (out of 15) by one setup minus another (range -15 to 15). Quantity = flaws caught by two fresh Opus reviewers minus by one fresh Opus reviewer. Positive means a second reviewer catches more.",
+   "no_effect": 0,
+   "V": "Rule: 'a second reviewer catches more' supported if the interval is entirely above 2 flaws; no meaningful difference if entirely within -2 to 2; otherwise inconclusive. A ceiling (every setup catches every flaw) makes the comparison uninformative. Verdict: uninformative (ceiling: every setup caught 15 of 15). Estimate 0, 95% interval [-3.06, 3.06].",
+   "E": "The data fit no effect (0) as well as values from -3.06 to 3.06; they do not settle the direction (estimate 0, 0.95 interval).",
+   "x_in": 2.45,
+   "x_out": 6.12,
+   "truth": {
+    "q1": "c",
+    "q2": "yes",
+    "q3": "no"
+   }
+  }
+ },
+ "plan": {
+  "1": {
+   "AF-H1-gemini": "V",
+   "AF-H1-qwen": "E",
+   "AF-H3-gemini": "E",
+   "AF-H3-qwen": "V",
+   "SB-H1-zae": "E",
+   "SB-H1-obo": "E",
+   "SB-H2-zae": "V",
+   "SB-H2-obo": "E",
+   "Q1-H1a": "E",
+   "Q1-H1b": "V",
+   "Q1-H1c": "E",
+   "Q1-H2": "E",
+   "Q1-H3": "V",
+   "Q3-H1": "E",
+   "Q3-H2": "E",
+   "Q3-H3b": "V",
+   "Q3-H3a": "E",
+   "RS-D1": "E",
+   "RS-D5": "V"
+  },
+  "2": {
+   "AF-H1-gemini": "E",
+   "AF-H1-qwen": "V",
+   "AF-H3-gemini": "E",
+   "AF-H3-qwen": "E",
+   "SB-H1-zae": "V",
+   "SB-H1-obo": "E",
+   "SB-H2-zae": "E",
+   "SB-H2-obo": "V",
+   "Q1-H1a": "E",
+   "Q1-H1b": "E",
+   "Q1-H1c": "V",
+   "Q1-H2": "E",
+   "Q1-H3": "E",
+   "Q3-H1": "V",
+   "Q3-H2": "E",
+   "Q3-H3b": "E",
+   "Q3-H3a": "V",
+   "RS-D1": "E",
+   "RS-D5": "E"
+  },
+  "3": {
+   "AF-H1-gemini": "E",
+   "AF-H1-qwen": "E",
+   "AF-H3-gemini": "V",
+   "AF-H3-qwen": "E",
+   "SB-H1-zae": "E",
+   "SB-H1-obo": "V",
+   "SB-H2-zae": "E",
+   "SB-H2-obo": "E",
+   "Q1-H1a": "V",
+   "Q1-H1b": "E",
+   "Q1-H1c": "E",
+   "Q1-H2": "V",
+   "Q1-H3": "E",
+   "Q3-H1": "E",
+   "Q3-H2": "V",
+   "Q3-H3b": "E",
+   "Q3-H3a": "E",
+   "RS-D1": "V",
+   "RS-D5": "E"
+  },
+  "4": {
+   "AF-H1-gemini": "E",
+   "AF-H1-qwen": "V",
+   "AF-H3-gemini": "V",
+   "AF-H3-qwen": "E",
+   "SB-H1-zae": "V",
+   "SB-H1-obo": "V",
+   "SB-H2-zae": "E",
+   "SB-H2-obo": "V",
+   "Q1-H1a": "V",
+   "Q1-H1b": "E",
+   "Q1-H1c": "V",
+   "Q1-H2": "V",
+   "Q1-H3": "E",
+   "Q3-H1": "V",
+   "Q3-H2": "V",
+   "Q3-H3b": "E",
+   "Q3-H3a": "V",
+   "RS-D1": "V",
+   "RS-D5": "E"
+  },
+  "5": {
+   "AF-H1-gemini": "V",
+   "AF-H1-qwen": "E",
+   "AF-H3-gemini": "V",
+   "AF-H3-qwen": "V",
+   "SB-H1-zae": "E",
+   "SB-H1-obo": "V",
+   "SB-H2-zae": "V",
+   "SB-H2-obo": "E",
+   "Q1-H1a": "V",
+   "Q1-H1b": "V",
+   "Q1-H1c": "E",
+   "Q1-H2": "V",
+   "Q1-H3": "V",
+   "Q3-H1": "E",
+   "Q3-H2": "V",
+   "Q3-H3b": "V",
+   "Q3-H3a": "E",
+   "RS-D1": "V",
+   "RS-D5": "V"
+  },
+  "6": {
+   "AF-H1-gemini": "V",
+   "AF-H1-qwen": "V",
+   "AF-H3-gemini": "E",
+   "AF-H3-qwen": "V",
+   "SB-H1-zae": "V",
+   "SB-H1-obo": "E",
+   "SB-H2-zae": "V",
+   "SB-H2-obo": "V",
+   "Q1-H1a": "E",
+   "Q1-H1b": "V",
+   "Q1-H1c": "V",
+   "Q1-H2": "E",
+   "Q1-H3": "V",
+   "Q3-H1": "V",
+   "Q3-H2": "E",
+   "Q3-H3b": "V",
+   "Q3-H3a": "V",
+   "RS-D1": "E",
+   "RS-D5": "V"
+  }
+ }
+}
