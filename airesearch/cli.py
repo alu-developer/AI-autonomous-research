@@ -1,7 +1,7 @@
 """Command line: python -m airesearch <command>.
 
 Typical flow for one run (full list of steps: docs/rules.md):
-  new-run <id>   -> edit runs/<id>/spec.json (claims: published value + tolerance, or hypothesis rule)
+  new-run <id>   -> edit runs/<id>/spec.json (claims: estimate with interval (default for new questions), published value + tolerance, or hypothesis rule)
   freeze <id>    -> lock the spec (no post-hoc changes); then the blind design review
   log <id> ...   -> record every attempt and failure
   (agent writes runs/<id>/outputs/results.json = {claim_id: value})

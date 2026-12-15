@@ -10,7 +10,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
-from airesearch import discrimination  # noqa: E402
+import importlib.util as _ilu  # noqa: E402  the gate was removed from airesearch on 2026-12-15; archived copy:
+_gs = _ilu.spec_from_file_location("removed_gate", os.path.join(os.path.join(HERE, "..", ".."), "studies", "pre-run-gate-retest", "removed_gate.py"))
+discrimination = _ilu.module_from_spec(_gs); _gs.loader.exec_module(discrimination)
 
 S = 20000
 BASE = np.array([0.95] * 6 + [0.85] * 4 + [0.6, 0.85, 0.8, 0.4, 0.85])   # oc.py: F1-F6, N1-N4, others

@@ -240,76 +240,50 @@ def test_discrimination_flags_unreachable_bound():
     assert not any(p.startswith("H1") for p in problems)  # a large effect is detected
 
 
-def test_gate_blocks_underpowered_primary_and_passes_powered_one():
-    import statistics as st
-
-    def sim(world, rng):
-        n, mu = {"small_n": (20, 0.2), "big_n": (400, 0.2)}[world]
-        return [rng.gauss(mu, 1.0) for _ in range(n)]
-
-    def ana(x):
-        m, h = st.mean(x), 1.96 * st.stdev(x) / len(x) ** 0.5
-        v = "supported" if m - h > 0 else "not_supported" if m + h < 0 else "inconclusive"
-        return {"H1": v}
-
-    t = discrimination.run(sim, ana, ["small_n", "big_n"], n=300)
-    assert discrimination.gate(t, ["H1"], world="small_n")       # d = 0.2, n = 20: power about 0.14
-    assert not discrimination.gate(t, ["H1"], world="big_n")     # n = 400: power about 0.98
-    assert "not simulated" in discrimination.gate(t, ["H1"], world="expected")[0]
-    assert discrimination.decisive_rate({"H": {"w": {"inconclusive": 0.3, "supported": 0.7}}}, "H", "w") == 0.7
-
-
-def test_safeguard_is_below_point_estimate_for_small_pilot():
-    import random as r
-    rng = r.Random(1)
-    pilot = [rng.gauss(0.5, 1.0) for _ in range(15)]
-    sg = discrimination.safeguard(pilot)
-    assert sg < sum(pilot) / len(pilot)
-    assert discrimination.safeguard(pilot, side="upper") > sum(pilot) / len(pilot)
-
-
-# --- gate fixes P1-P4 (2026-12-14), replaying the cases of studies/gate-rerun/ ---------------------------------
-
-def test_p3_gate_fails_review_setups_d1_coin_flip():
-    """Review-setups D1 after calibration (recall 0.6, 15 instances): decisive 98%, but 'add Sonnet' in 32% of the
-    no-difference world (studies/gate-rerun/review-setups/gate_results.json)."""
-    import json, os
-    here = os.path.dirname(os.path.abspath(__file__))
-    d = json.load(open(os.path.join(here, "..", "studies", "gate-rerun", "review-setups", "gate_results.json")))
-    t = d["15"]["table"]
-    assert not discrimination.gate(t, ["D1"], world="calibrated_0.6")            # old gate: passes
-    p = discrimination.gate(t, ["D1"], world="calibrated_0.6", null_world="calibrated_0.6",
-                            wrong={"D1": ["recommend Opus + Sonnet"]})
-    assert any("false verdict" in x for x in p)
-    # with a real Sonnet benefit the same rule is a hit, not a false verdict: power 70%
-    assert t["D1"]["calibrated_0.6_sonnet+0.15"]["recommend Opus + Sonnet"] > 0.6
+def test_estimate_claims_report_interval_and_reading(root):
+    """Estimation first (2026-12-15): no verdict, no guessed threshold; the report gives the interval and what it makes likely."""
+    cli.main(["new-run", "e1"], root=root)
+    d = root / "runs" / "e1"
+    s = json.loads((d / "spec.json").read_text())
+    s["claims"] = [
+        {"id": "diff", "description": "difference", "report": "estimate", "interval_level": 0.95, "no_effect": 0},
+        {"id": "unclear", "description": "difference", "report": "estimate", "interval_level": 0.95, "no_effect": 0},
+        {"id": "auroc", "description": "AUROC", "report": "estimate", "interval_level": 0.95, "no_effect": 0.5},
+        {"id": "rate", "description": "a rate", "report": "estimate", "interval_level": 0.95},
+        {"id": "gone", "description": "not reported", "report": "estimate", "interval_level": 0.95},
+    ]
+    write_json(d / "spec.json", s)
+    cli.main(["freeze", "e1"], root=root)
+    write_json(d / "outputs" / "results.json", {
+        "diff": {"estimate": 0.08, "lo": 0.02, "hi": 0.15, "level": 0.95},
+        "unclear": {"estimate": 0.04, "lo": -0.03, "hi": 0.11, "level": 0.95},
+        "auroc": {"estimate": 0.41, "lo": 0.33, "hi": 0.48, "level": 0.95},
+        "rate": {"estimate": 0.3, "lo": 0.2, "hi": 0.4, "level": 0.9}})  # wrong level
+    v = {c["id"]: c for c in verify.verify(d)["claims"]}
+    assert [v[k]["status"] for k in ("diff", "unclear", "auroc", "rate", "gone")] == \
+        ["estimated", "estimated", "estimated", "invalid", "missing"]
+    assert "No effect (0) is unlikely" in v["diff"]["reading"] and "above" in v["diff"]["reading"]
+    assert "fit no effect (0)" in v["unclear"]["reading"]
+    assert "probably below" in v["auroc"]["reading"]
+    add_reviews(d)
+    text = gate.report(d)
+    assert "what the data make likely" in text and "No effect (0) is unlikely" in text
+    assert "supported" not in text  # no verdict words for estimate claims
 
 
-def test_p4_gate_flags_outcome_fixed_in_advance():
-    """Q2 v1 (proof plus ceiling) and Q3 H3a (symmetry): the same verdict in every world, the null included."""
-    t = {"H3": {"expected": {"not supported": 1.0}, "null": {"not supported": 1.0}},
-         "H1": {"expected": {"supported": 0.97, "inconclusive": 0.03}, "null": {"inconclusive": 0.95, "supported": 0.05}}}
-    p = discrimination.gate(t, ["H3", "H1"], world="expected", null_world="null")
-    assert any(x.startswith("H3: outcome fixed in advance") for x in p)
-    assert not any(x.startswith("H1") for x in p)
-    assert discrimination.fixed_verdict(t, "H1") is None
+def test_estimate_claim_validation(root):
+    cli.main(["new-run", "e2"], root=root)
+    d = root / "runs" / "e2"
+    s = json.loads((d / "spec.json").read_text())
+    for bad in ({"id": "x", "description": "x", "report": "estimate"},  # no interval level
+                {"id": "x", "description": "x", "report": "estimate", "interval_level": 0.95,
+                 "rule": {"type": "above", "threshold": 0}}):  # estimate and verdict at once
+        s["claims"] = [bad]
+        write_json(d / "spec.json", s)
+        with pytest.raises(spec.SpecError):
+            spec.freeze(d)
 
 
-def test_p1_band_curve_on_q3_h3a():
-    """Q3 H3a (band +-0.15, per-seed sd 0.57): at the theory value 0, 600 seeds are decisive; at the band edge no n is.
-    The old safeguard world (mean -0.178) had asked for 6,000 seeds."""
-    import statistics as st
-
-    def analyse(x):
-        m, h = st.fmean(x), 2.64 * st.stdev(x) / len(x) ** 0.5    # 99.17% normal interval
-        lo, hi = m - h, m + h
-        v = "null" if (lo > -0.15 and hi < 0.15) else "artifact" if (lo > 0.15 or hi < -0.15) else "inconclusive"
-        return {"H3a": v}
-
-    curve = discrimination.band_curve(lambda mu, rng: [rng.gauss(mu, 0.57) for _ in range(600)], analyse, "H3a",
-                                      [0.0, -0.15], n=200)
-    assert curve[0.0] > 0.95 and curve[-0.15] < 0.2
-
-
-def test_safeguard_docstring_warns_against_band_use():
-    assert "band" in discrimination.safeguard.__doc__
+def test_gate_removed_from_framework():
+    """The pre-run go/no-go gate was removed on 2026-12-15; only run/check remain in the framework."""
+    assert not hasattr(discrimination, "gate") and not hasattr(discrimination, "safeguard")

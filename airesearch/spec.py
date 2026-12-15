@@ -1,9 +1,15 @@
 """Preregistration. A spec names every claim and how it will be judged BEFORE any run.
 
-Two kinds of claim:
+Three kinds of claim:
+- estimate (the default for a first-of-its-kind question, rules step 2):
+                {"id", "description", "report": "estimate", "interval_level": 0.95, "no_effect": 0 (optional)}
+  No verdict and no threshold: the result is {"estimate", "lo", "hi", "level"} and the report states it with
+  its interval and a plain reading. `no_effect` is the value that means "no effect" by definition (0 for a
+  difference, 0.5 for an AUROC), never a guessed smallest effect;
 - reproduction: {"id", "description", "published": number, "tolerance_abs" and/or "tolerance_rel"}
   (also used for expected counts, e.g. "published": 0 flags expected in an audit);
-- hypothesis:   {"id", "description", "rule": {...}, "interval_level": 0.975}
+- hypothesis:   {"id", "description", "rule": {...}, "interval_level": 0.975}, only where a concrete decision
+  needs a yes/no answer (rules step 2)
   with rule {"type": "above", "threshold": t}, {"type": "below", "threshold": t} or
   {"type": "inside", "bounds": [a, b]} (equivalence). The result for such a claim is
   {"estimate": x, "lo": l, "hi": h, "level": L}; see verify.py for the verdicts.
@@ -36,11 +42,13 @@ def validate(spec: dict) -> None:
         if c["id"] in seen:
             raise SpecError(f"duplicate claim id {c['id']}")
         seen.add(c["id"])
-        if "rule" in c:
+        if c.get("report") == "estimate":
+            _validate_estimate(c)
+        elif "rule" in c:
             _validate_rule(c)
         else:
             if "published" not in c:
-                raise SpecError(f"claim {c['id']} needs 'published' (reproduction) or 'rule' (hypothesis)")
+                raise SpecError(f"claim {c['id']} needs 'report': 'estimate', 'published' (reproduction) or 'rule' (hypothesis)")
             if "tolerance_abs" not in c and "tolerance_rel" not in c:
                 raise SpecError(f"claim {c['id']} needs tolerance_abs or tolerance_rel (decide before running)")
 
@@ -58,9 +66,22 @@ def _validate_rule(c: dict) -> None:
         b = r.get("bounds")
         if not (isinstance(b, list) and len(b) == 2 and b[0] < b[1]):
             raise SpecError(f"claim {c['id']}: rule 'inside' needs bounds [a, b] with a < b")
+    _validate_level(c)
+
+
+def _validate_estimate(c: dict) -> None:
+    if "rule" in c:
+        raise SpecError(f"claim {c['id']}: an estimate claim has no verdict rule (use one or the other)")
+    _validate_level(c)
+    ne = c.get("no_effect")
+    if ne is not None and (not isinstance(ne, (int, float)) or isinstance(ne, bool)):
+        raise SpecError(f"claim {c['id']}: no_effect must be a number")
+
+
+def _validate_level(c: dict) -> None:
     lvl = c.get("interval_level")
     if not isinstance(lvl, (int, float)) or not 0 < lvl < 1:
-        raise SpecError(f"claim {c['id']}: hypothesis claims need interval_level in (0, 1), fixed before running")
+        raise SpecError(f"claim {c['id']}: estimate and hypothesis claims need interval_level in (0, 1), fixed before running")
 
 
 def spec_hash(spec: dict) -> str:

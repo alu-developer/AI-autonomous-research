@@ -9,7 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SB = os.path.join(HERE, "..", "sandbagging-c3-paraphrase")
 sys.path.insert(0, SB)
 import analysis as A  # noqa: E402  (puts the repo root on sys.path)
-from airesearch import discrimination  # noqa: E402
+import importlib.util as _ilu  # noqa: E402  the gate was removed from airesearch on 2026-12-15; archived copy:
+_gs = _ilu.spec_from_file_location("removed_gate", os.path.join(os.path.join(HERE, "..", ".."), "studies", "pre-run-gate-retest", "removed_gate.py"))
+discrimination = _ilu.module_from_spec(_gs); _gs.loader.exec_module(discrimination)
 
 PROMPTS = ["off_by_one", "zero_accuracy_explicit"]
 FAMILIES = ["cue", "neutral"]
