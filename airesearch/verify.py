@@ -4,6 +4,8 @@ Counters: overstated success (the agent's own summary is never read), implementa
 The agent writes outputs/results.json as {claim_id: value}:
 - reproduction claims: a number, compared with the published value and the frozen tolerance;
   status reproduced / discrepancy;
+- estimate claims (report: estimate): {"estimate", "lo", "hi", "level"}; status 'estimated' and a plain
+  reading of what the interval makes likely, relative to the spec's no-effect value if it names one;
 - hypothesis claims: {"estimate", "lo", "hi", "level"}; status supported (interval entirely on the
   claimed side, or inside the bounds), not_supported (entirely on the other side / outside), or
   inconclusive. A result whose interval level differs from the frozen one is 'invalid' (this is the
@@ -30,15 +32,42 @@ def _within(published: float, value: float, claim: dict) -> bool:
     return False
 
 
-def _judge_rule(claim: dict, value) -> tuple:
+def _check_interval(claim: dict, value):
+    """Problem with an {estimate, lo, hi, level} result, or None."""
     if not isinstance(value, dict) or not all(isinstance(value.get(k), (int, float)) and not isinstance(value.get(k), bool)
                                               for k in ("estimate", "lo", "hi", "level")):
-        return "invalid", "result must be {estimate, lo, hi, level}"
-    lo, hi = value["lo"], value["hi"]
-    if lo > hi:
-        return "invalid", "lo > hi"
+        return "result must be {estimate, lo, hi, level}"
+    if value["lo"] > value["hi"]:
+        return "lo > hi"
     if abs(value["level"] - claim["interval_level"]) > 1e-9:
-        return "invalid", f"interval level {value['level']} differs from the frozen {claim['interval_level']}"
+        return f"interval level {value['level']} differs from the frozen {claim['interval_level']}"
+    return None
+
+
+def _g(x) -> str:
+    return f"{x:.3g}"
+
+
+def reading(claim: dict, value: dict) -> str:
+    """Plain-words reading of an estimate. States what the data make likely; no verdict, no guessed threshold."""
+    est, lo, hi = _g(value["estimate"]), _g(value["lo"]), _g(value["hi"])
+    span = f"most plausibly between {lo} and {hi} (estimate {est}, {value['level']:.4g} interval)"
+    ne = claim.get("no_effect")
+    if ne is None:
+        return f"The value is {span}."
+    if value["lo"] > ne:
+        return f"No effect ({_g(ne)}) is unlikely given the data: the value is probably above it, {span}."
+    if value["hi"] < ne:
+        return f"No effect ({_g(ne)}) is unlikely given the data: the value is probably below it, {span}."
+    return (f"The data fit no effect ({_g(ne)}) as well as values from {lo} to {hi}; they do not settle the direction "
+            f"(estimate {est}, {value['level']:.4g} interval).")
+
+
+def _judge_rule(claim: dict, value) -> tuple:
+    problem = _check_interval(claim, value)
+    if problem:
+        return "invalid", problem
+    lo, hi = value["lo"], value["hi"]
     r = claim["rule"]
     if r["type"] == "above":
         t = r["threshold"]
@@ -62,8 +91,18 @@ def verify(run_dir: Path) -> dict:
     claims_out = []
     for c in spec["claims"]:
         cid = c["id"]
+        if cid not in results and c.get("report") == "estimate":
+            claims_out.append({"id": cid, "report": "estimate", "result": None, "status": "missing", "note": "", "reading": ""})
+            continue
         if cid not in results:
             status, value, diff = "missing", None, None
+        elif c.get("report") == "estimate":
+            value = results[cid]
+            problem = _check_interval(c, value)
+            claims_out.append({"id": cid, "report": "estimate", "result": value,
+                               "status": "invalid" if problem else "estimated",
+                               "note": problem or "", "reading": "" if problem else reading(c, value)})
+            continue
         elif "rule" in c:
             value, diff = results[cid], None
             status, note = _judge_rule(c, value)

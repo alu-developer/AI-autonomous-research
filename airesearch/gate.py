@@ -105,8 +105,16 @@ def report(run_dir: Path) -> str:
     review_path = run_dir / "review.json"
     if review_path.exists() and read_json(review_path).get("note"):
         lines += [f"Reviewer note: {read_json(review_path)['note']}", ""]
-    repro = [c for c in verdict["claims"] if "rule" not in c]
+    est = [c for c in verdict["claims"] if c.get("report") == "estimate"]
+    repro = [c for c in verdict["claims"] if "rule" not in c and c.get("report") != "estimate"]
     hyp = [c for c in verdict["claims"] if "rule" in c]
+    if est:
+        lines += ["| claim | estimate [interval] | what the data make likely |", "|---|---|---|"]
+        for c in est:
+            r = c.get("result") or {}
+            iv = f"{r.get('estimate')} [{r.get('lo')}, {r.get('hi')}] at {r.get('level')}" if isinstance(r, dict) and r else "missing"
+            lines.append(f"| {c['id']} | {iv} | {c.get('reading') or c['status'] + ' ' + c.get('note', '')} |")
+        lines.append("")
     if repro:
         lines += ["| claim | published | reproduced | difference | status |", "|---|---|---|---|---|"]
         for c in repro:

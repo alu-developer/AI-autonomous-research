@@ -13,7 +13,7 @@ Do at least these:
 2. **Code vs spec**: interval level, number of resamples, sample sizes, exclusions, seeds, loss and metric definitions, thresholds. Quote the spec line and the code line for each mismatch.
 3. **Silent no-ops**: does each method actually differ from its baseline on the same draws? Do searches, clamps or brackets stop at their bounds (count how often)? Is any score zero, constant or tied by construction?
 4. **Raw data sanity**: impossible values, values at limits, NaN handling, duplicated or missing keys, ground truth precise enough for the comparison it supports.
-5. **Verdict logic**: can the stated verdict follow from these numbers under the frozen rule? Is anything reported as a finding that the spec did not preregister?
+5. **Verdict logic**: can the stated verdict follow from these numbers under the frozen rule? For estimate claims (no verdict), is the interval computed as the spec says, and does it support the script's plain reading (verdict.json `reading`)? Is anything reported as a finding that the spec did not preregister?
 6. **Alternative explanations** for the main result that the design cannot rule out, if they are not already listed as limits.
 
 Output format (Markdown):

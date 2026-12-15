@@ -7,8 +7,8 @@ The steps are in `docs/rules.md`; this table maps them to code.
 
 | Rule | Counters (from the research notes and our own errors) | Code |
 |---|---|---|
-| Preregistered claims, frozen by hash: reproduction claims (published value + tolerance) or hypothesis claims (verdict rule + interval level) | post-hoc selection, metric misuse | `airesearch/spec.py` |
-| Discrimination check before freezing: every verdict must be reachable | ceilings, unreachable bounds, pre-settled hypotheses | `airesearch/discrimination.py` |
+| Preregistered claims, frozen by hash: estimate claims (estimate + interval + plain reading; the default for new questions), reproduction claims (published value + tolerance) or hypothesis claims (verdict rule + interval level, only where a decision needs one) | post-hoc selection, metric misuse | `airesearch/spec.py` |
+| Discrimination check before freezing: every verdict must be reachable, every estimate recovered | ceilings, unreachable bounds, pre-settled hypotheses | `airesearch/discrimination.py` |
 | Tests on the real code path with generic sanity assertions | method equals baseline, search stuck at bound, score zero by symmetry, interval level or resample count differs from spec | `airesearch/sanity.py` |
 | Blind design review by a fresh AI instance before the main run | designs that cannot discriminate, unchecked premises | `docs/design-review.md`, `agents/design-reviewer.md` |
 | Hash-chained, append-only log of every attempt | losing context, hiding failures | `airesearch/runlog.py` |
