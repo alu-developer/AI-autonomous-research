@@ -1,5 +1,10 @@
 # Decision log (newest first)
 
+## 2026-12-15 (blind SESOI rule tested on finished studies; not applied)
+- Author approved the study-design proposal ("Make this the standard") on the condition of its own pre-set test: two blind agents set a smallest effect that matters (SESOI) per primary hypothesis; pass if they agree within 2x on >= 80%, >= 1 inconclusive verdict becomes decisive, and planted 1.5 x SESOI effects read as "no meaningful effect" <= 5%.
+- `studies/sesoi-retest/` (spec and packet frozen in 865fb72 before the agents ran; 19 hypotheses from AF, SB, Q1, Q3, RS; 0 EUR). Agreement 19/19 and safety (worst 0.8%) pass; usefulness fails: 0 of 8 inconclusive became decisive, 1 decisive became inconclusive (SB off_by_one H1). Cause: most specs already had pre-set bands, the agents chose the same ones, and the inconclusive results are too wide (half-width 1-4.6x the band) or at a ceiling.
+- Decision by the frozen rule: `docs/rules.md` unchanged; PR 12 gate with P1-P4 stays. Effect scale: neither the gate nor the SESOI rule changed the conclusive share measurably (11/19 originally; gate 0 gained; SESOI -1). Two untested proposals in the results file.
+
 ## 2026-12-14 (gate fixes P1-P4, author's choice on the decision card)
 - Author chose "Apply gate fixes P1-P4 first" (decision card, 2026-12-14) instead of running the large review-setups rerun or stopping.
 - `airesearch/discrimination.py`: `gate` takes `null_world`, `wrong`, `max_false` (P3: fail above 10% false verdicts in a null world) and flags outcomes fixed in advance (P4, `fixed_verdict`); new `band_curve` for band/equivalence hypotheses (P1); `safeguard` docstring warns against band use. `docs/rules.md` step 3: P1-P4 text, including P2 (harder material needs a committed validity check); known limits updated; CLAUDE.md short version updated.
