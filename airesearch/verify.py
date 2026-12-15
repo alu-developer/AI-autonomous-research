@@ -51,6 +51,12 @@ def _g(x) -> str:
 def reading(claim: dict, value: dict) -> str:
     """Plain-words reading of an estimate. States what the data make likely; no verdict, no guessed threshold."""
     est, lo, hi = _g(value["estimate"]), _g(value["lo"]), _g(value["hi"])
+    if value["hi"] - value["lo"] <= 1e-12 * max(1.0, abs(value["estimate"])):
+        # A zero-width interval is not precision: it comes from a ceiling or floor (all or none), or from too few
+        # distinct outcomes for the resampling (estimate-first test, 2026-12-15).
+        return (f"The interval has zero width (estimate {est}, {value['level']:.4g} interval [{lo}, {hi}]). This does "
+                f"not show precision: it usually means a ceiling or floor (all or none) or too few distinct outcomes for "
+                f"the resampling. Check for that, use an exact interval, and do not read this as a settled value.")
     span = f"most plausibly between {lo} and {hi} (estimate {est}, {value['level']:.4g} interval)"
     ne = claim.get("no_effect")
     if ne is None:
@@ -59,7 +65,7 @@ def reading(claim: dict, value: dict) -> str:
         return f"No effect ({_g(ne)}) is unlikely given the data: the value is probably above it, {span}."
     if value["hi"] < ne:
         return f"No effect ({_g(ne)}) is unlikely given the data: the value is probably below it, {span}."
-    return (f"The data fit no effect ({_g(ne)}) as well as values from {lo} to {hi}; they do not settle the direction "
+    return (f"The data are compatible with no effect ({_g(ne)}) and with values from {lo} to {hi}; they do not settle the direction "
             f"(estimate {est}, {value['level']:.4g} interval).")
 
 

@@ -1,0 +1,298 @@
+{
+ "missing_answers": [],
+ "per_question": {
+  "q1": {
+   "V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E_minus_V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "counts": {
+    "V": "0/57",
+    "E": "0/57"
+   }
+  },
+  "q2": {
+   "V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E_minus_V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "counts": {
+    "V": "0/57",
+    "E": "0/57"
+   }
+  },
+  "q3": {
+   "V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E_minus_V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "counts": {
+    "V": "0/57",
+    "E": "0/57"
+   }
+  },
+  "forced": {
+   "V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "E_minus_V": {
+    "estimate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "level": 0.95
+   },
+   "counts": {
+    "V": "0/57",
+    "E": "0/57"
+   }
+  }
+ },
+ "same_misread_E": [],
+ "reading_audit": [
+  {
+   "id": "AF-H1-gemini",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "AF-H1-qwen",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "AF-H3-gemini",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "AF-H3-qwen",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "SB-H1-zae",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "SB-H1-obo",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "SB-H2-zae",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "SB-H2-obo",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q1-H1a",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q1-H1b",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q1-H1c",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q1-H2",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q1-H3",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q3-H1",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q3-H2",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q3-H3b",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "Q3-H3a",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": false
+  },
+  {
+   "id": "RS-D1",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": true
+  },
+  {
+   "id": "RS-D5",
+   "has_estimate_and_bounds": true,
+   "no_verdict_words": true,
+   "no_effect_claim_consistent": true,
+   "never_claims_no_effect": true,
+   "has_units": false,
+   "mentions_ceiling": false,
+   "ceiling_item": true
+  }
+ ],
+ "reading_defect": {
+  "rule_i": false,
+  "rule_ii": false
+ }
+}

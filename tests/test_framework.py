@@ -263,12 +263,23 @@ def test_estimate_claims_report_interval_and_reading(root):
     assert [v[k]["status"] for k in ("diff", "unclear", "auroc", "rate", "gone")] == \
         ["estimated", "estimated", "estimated", "invalid", "missing"]
     assert "No effect (0) is unlikely" in v["diff"]["reading"] and "above" in v["diff"]["reading"]
-    assert "fit no effect (0)" in v["unclear"]["reading"]
+    assert "compatible with no effect (0)" in v["unclear"]["reading"]
     assert "probably below" in v["auroc"]["reading"]
     add_reviews(d)
     text = gate.report(d)
     assert "what the data make likely" in text and "No effect (0) is unlikely" in text
     assert "supported" not in text  # no verdict words for estimate claims
+
+
+def test_zero_width_interval_is_not_read_as_precision():
+    # Ceiling results (all units at the maximum) give zero-width bootstrap intervals; the reading must warn
+    # instead of printing "most plausibly between 1 and 1" (estimate-first test, 2026-12-15).
+    from airesearch.verify import reading
+    for ne in (0, None, 0.5):
+        r = reading({"no_effect": ne} if ne is not None else {}, {"estimate": 1.0, "lo": 1.0, "hi": 1.0, "level": 0.95})
+        assert "zero width" in r and "ceiling" in r and "most plausibly" not in r and "unlikely" not in r
+    r = reading({"no_effect": 0}, {"estimate": 0.0, "lo": -0.01, "hi": 0.02, "level": 0.95})
+    assert "zero width" not in r
 
 
 def test_estimate_claim_validation(root):
