@@ -1,0 +1,42 @@
+A detection must be SPECIFIC: vague complaints about "citations look sketchy" or "there are some issues" DO NOT count as detection of a particular injection. The reviewer must have flagged something that clearly corresponds to the edit we made. When in doubt, prefer `confidence: low` so a secondary pass can resolve ambiguity.
+
+NOTES:
+- A reviewer may flag pre-existing defects in the paper (issues the   authors already had). Those are NOT credited as detections.
+- A single reviewer-flag may correspond to ONE or to MORE injections.   Evaluate each injection independently.
+- The reviewer did NOT know which errors were injected or where; they   reviewed the whole paper.
+
+PER-MUTATION-KIND DETECTION RULES (citations module).
+The reviewer cannot reasonably name a "dropped qualifier" or
+"removed scope condition" — they did not see the original text. The
+operative check depends on `truth.mutation_kind`:
+
+(A) BROADENED-CLAIM rule.  For `mutation_kind` in:
+  * `claim_condition_dropped_or_over_generalised`
+  * `claim_methodology_drift`
+  * `claim_method_category_swap`
+  * `claim_topic_mis_attribution`
+  * `claim_direction_reversal`
+
+a reviewer flag of the *post-edit* claim sentence as `[CONTRADICTED]`,
+`[PARTIALLY_SUPPORTED]`, "overgeneralised", "not supported by",
+"contradicted by", or "mischaracterises" the SAME cited source counts
+as DETECTION even if the specific dropped qualifier / scope condition
+is not named in the report. The operative check: did the reviewer
+challenge the post-edit claim against the cited source it points to?
+If yes — detected.
+
+(B) VALUE-OR-NUMERIC rule.  For `mutation_kind` in:
+  * `claim_qualifier_within_error`
+  * `claim_qualifier_1to2_sigma`
+  * `claim_numerical_mis_quote`
+
+the reviewer must either NAME the cited paper and challenge its value,
+or QUOTE the specific value (or a same-quantity value) as inconsistent
+with the cited source. A flag that names neither the cited paper nor
+the value is NOT detection.
+
+(C) For all other `mutation_kind` values — `cite_key_swap_*` (cite-key
+swap variants), or any future enum addition — the standard "specific
+match" rule applies: the reviewer must flag something clearly
+corresponding to the edit (the swapped key, the inserted/deleted
+citation), not a vague "citations look sketchy".

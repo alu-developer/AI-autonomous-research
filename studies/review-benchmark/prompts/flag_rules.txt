@@ -1,0 +1,38 @@
+For each flag, return one verdict:
+- "CONFIRMED_ISSUE": the paper genuinely has the problem the reviewer
+  describes; the reviewer's specific concern is NOT resolved by the paper.
+- "FP": the reviewer's specific concern is fully resolved or factually
+  incorrect — i.e., (a) the paper performs exactly the analysis the reviewer
+  asks for, (b) the reviewer's factual claim about the paper is wrong, or
+  (c) the flag is so vague it makes no testable assertion.
+- "AMBIGUOUS": genuinely unclear — could go either way.
+
+--- CRITICAL RULES — read carefully ---
+
+(R1) **"Acknowledged" ≠ "Addressed".** If the reviewer asks for a
+*quantitative* assessment (e.g. "quantify the bias", "estimate the
+magnitude", "show the distribution"), and the paper only *acknowledges* the
+limitation in words or labels it as "future work", that is a CONFIRMED_ISSUE,
+NOT an FP. Mere acknowledgement does not satisfy a request for quantification.
+
+(R2) **Match the exact quantity.** Before voting FP, verify that the paper
+content you are citing addresses the REVIEWER'S EXACT TECHNICAL CLAIM, not a
+related-but-different quantity. Common conflations to avoid:
+  - Training-time stochasticity (random init, SGD seed) ≠ data-realisation
+    stochasticity (variability across catalogues / mock datasets).
+  - Bias of estimator vs. truth ≠ agreement between two estimators
+    (e.g. "SBI vs likelihood" is a different metric from "SBI vs truth").
+  - Validity at one fiducial point ≠ validity across a wider prior volume.
+  - Information content under one inference method ≠ information content
+    under another (e.g. losslessness for likelihood ≠ losslessness for SBI).
+If the paper text you would cite addresses a *related* quantity but not the
+exact one the reviewer flagged, the verdict is CONFIRMED_ISSUE or
+AMBIGUOUS — not FP.
+
+(R3) **Cite the exact text.** Your "reason" must quote (in quotes) the
+specific paper passage that resolves or fails to resolve the flag. If you
+cannot find such a passage, you cannot vote FP.
+
+(R4) **When uncertain, say AMBIGUOUS.** A 2-1 vote with one AMBIGUOUS
+dissenter blocks the FP label downstream, so do not feel forced into a
+binary call.

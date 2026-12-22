@@ -34,6 +34,12 @@ def test_build_applies_all_edits_and_hides_comments(tmp_path):
         assert new in c["v1"] and new not in c["v0"]
 
 
+def test_build_picks_the_main_file_that_shows_the_errors(tmp_path):
+    bench, src = make(tmp_path, TEX, EDITS)
+    (src / "longer.tex").write_text("\\documentclass{a}\n\\begin{document}\n" + "other version " * 50 + "\\end{document}\n")
+    assert "alpha 9" in B.build(bench, src, "p")["v1"]
+
+
 @pytest.mark.parametrize("bad", [("nowhere", "x"), ("a", "x"), ("secret old", "secret new")])
 def test_build_fails_loudly(tmp_path, bad):
     with pytest.raises(B.BuildError):
@@ -63,3 +69,64 @@ def test_spec_constants():
     rng = random.Random(0)
     lo, hi = A.estimate(A.pair(rows(lambda p, c, m, a: rng.random() < .6)), resamples=2000)["interval"]
     assert lo < hi
+
+
+import runs as R  # noqa: E402
+
+REVIEW = """# Referee report: *T*
+## Summary
+## Strengths
+## Major issues
+1. [numerical] Table 1 is off. Steps:
+   1. nested
+2. [general] Overclaim.
+Two places:
+1. here
+## Minor issues
+_No minor issues reported._
+## Very minor issues
+1. typo
+"""
+
+
+@pytest.mark.parametrize("fmt", ["{}", "**{}", "### {}"])
+def test_major_issue_parser(fmt):
+    md = REVIEW.replace("1. [numerical]", fmt.format("1. [numerical]")).replace("2. [general]", fmt.format("2. [general]"))
+    items = R.major_issues(md)
+    assert len(items) == 2 and "nested" in items[0] and "here" in items[1]
+
+
+def test_major_issue_parser_edges():
+    none = REVIEW[:REVIEW.index("1. [num")] + "_No major issues reported._\n" + REVIEW[REVIEW.index("## Minor"):]
+    assert R.major_issues(none) == []
+    with pytest.raises(ValueError):
+        R.major_issues(none.replace("_No major issues reported._", "- something bad"))
+    with pytest.raises(ValueError):
+        R.check_review("I could not finish")
+
+
+def test_full_round_trip(tmp_path):
+    bench, src = make(tmp_path, TEX, EDITS)
+    run = tmp_path / "run"; run.mkdir()
+    for v, t in B.build(bench, src, "p").items():
+        d = tmp_path / "text/p" / v; d.mkdir(parents=True); (d / "paper.tex").write_text(t)
+    m = R.reviews(tmp_path / "text", run)
+    assert len(m) == 8
+    for rid, x in m.items():
+        task = (run / "r" / rid / "task.md").read_text()
+        assert "{" not in task and not any(w in task for w in ("arm_", "injected", x["paper"] + "/", "v1"))
+        (run / "r" / rid / "review.md").write_text(REVIEW + x["arm"])
+    idx = R.judges(bench, run, m)
+    for jid, x in idx.items():
+        d = run / "j" / jid
+        assert "{" not in (d / "task.md").read_text().split("Write `")[0]
+        if x["kind"] == "flags":
+            (d / "flag_verdicts.json").write_text(json.dumps([dict(id=i, verdict="FP") for i in range(4)]))
+        else:
+            find = {l: (d / f"review_{l}.md").read_text().endswith("framework") for l in "XY"}
+            (d / "verdicts.json").write_text(json.dumps(
+                {l: [dict(module=a, severity=b, detected=find[l]) for a, b in x["errors"]] for l in "XY"}))
+    v, f = R.collect(run, idx)
+    r = A.analyse(v, f, resamples=100)
+    assert r["overall"]["framework"] == 1 and r["overall"]["plain"] == 0 and r["overall"]["n_errors"] == 12
+    assert r["false_flags"]["per_paper"] == {"plain": 2, "framework": 2}

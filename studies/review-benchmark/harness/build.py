@@ -38,13 +38,12 @@ def read_tree(src):
     return files
 
 
-def main_file(files):
+def main_files(files):
     c = [f for f, t in files.items() if f.endswith(".tex") and re.search(r"^[^%\n]*\\documentclass", t, re.M)
          and "\\begin{document}" in t]
     if not c:
         raise BuildError("no main tex file")
-    # several candidates: the one that pulls in the most text
-    return max(c, key=lambda f: len(flatten(files, f)))
+    return sorted(c, key=lambda f: -len(flatten(files, f)))  # several candidates: most text first
 
 
 def flatten(files, main):
@@ -91,18 +90,21 @@ def apply(files, injections):
 
 def build(bench, src, pid):
     files = read_tree(src)
-    main = main_file(files)
-    copies = {"v0": flatten(files, main)}
-    for v in ("v1", "v2", "v3"):
-        inj = json.loads((bench / "data" / pid / v / "injections.json").read_text())
-        if len(inj) != 4:
-            raise BuildError(f"{v}: {len(inj)} injections")
-        copies[v] = flatten(apply(files, inj), main)
-        for x in inj:  # each error must be visible in what the reviewer reads
-            alone = flatten(apply(files, [x]), main)
-            if alone == copies["v0"]:
-                raise BuildError(f"{v} {x['module']}-{x['severity']}: not visible in the flattened text")
-    return copies
+    injections = {v: json.loads((bench / "data" / pid / v / "injections.json").read_text()) for v in ("v1", "v2", "v3")}
+    problems = []
+    for main in main_files(files):  # the file the benchmark used is the one in which every error shows
+        clean = flatten(files, main)
+        copies, bad = {"v0": clean}, []
+        for v, inj in injections.items():
+            if len(inj) != 4:
+                raise BuildError(f"{v}: {len(inj)} injections")
+            copies[v] = flatten(apply(files, inj), main)
+            bad += [f"{main} {v} {x['module']}-{x['severity']}: not visible in the flattened text"
+                    for x in inj if flatten(apply(files, [x]), main) == clean]
+        if not bad:
+            return copies
+        problems += bad
+    raise BuildError("; ".join(problems))
 
 
 def main(argv):

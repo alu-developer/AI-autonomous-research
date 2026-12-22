@@ -1,0 +1,26 @@
+{
+ "-0.2": {
+  "true": -0.2,
+  "coverage": 0.92,
+  "mean_width": 0.158,
+  "excludes_zero": 0.9966666666666667
+ },
+ "-0.1": {
+  "true": -0.1,
+  "coverage": 0.9366666666666666,
+  "mean_width": 0.154,
+  "excludes_zero": 0.6733333333333333
+ },
+ "0.0": {
+  "true": -0.002,
+  "coverage": 0.9033333333333333,
+  "mean_width": 0.147,
+  "excludes_zero": 0.08666666666666667
+ },
+ "0.1": {
+  "true": 0.087,
+  "coverage": 0.9166666666666666,
+  "mean_width": 0.144,
+  "excludes_zero": 0.6
+ }
+}
