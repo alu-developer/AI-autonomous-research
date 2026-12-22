@@ -1,0 +1,7 @@
+You score one peer-review experiment. Your folder is `{folder}`; open only the files in it. `errors.json` lists 4 errors that were deliberately put into a paper. `review_X.md` and `review_Y.md` are two reports by different reviewers of that same altered paper. Read all three files completely.
+
+For EACH report and EACH of the 4 errors, decide whether the report contains a flag that corresponds to that specific error. Judge each report on its own, never by comparison with the other one.
+
+{rules}
+
+Write `{folder}/verdicts.json`, strict JSON: {{"X": [4 entries in the order of errors.json], "Y": [4 entries]}}, each entry {{"module": ..., "severity": ..., "detected": true|false, "matching_evidence": "<verbatim quote from the report, empty if not detected>", "confidence": "high"|"medium"|"low", "reasoning": "<1-2 sentences>"}}. Answer only "done".
