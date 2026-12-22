@@ -1,8 +1,11 @@
 """Folders for blind reviewers and judges, and collection of what they wrote.
 
-    runs.py reviews <text_dir> <run_dir>    one folder per review, opaque names; writes <run_dir>/map.json
-    runs.py judges  <bench> <run_dir>       judge folders for every copy with both reviews present
-    runs.py collect <run_dir> <results_dir> verdicts.json and flags.json for analysis.py
+    runs.py reviews <text_dir> <run_dir> <private_dir> <wave 0-3>   opaque folders, one copy per paper and wave
+    runs.py check   <run_dir>                                       format and opened-files check of a wave
+    runs.py judges  <bench> <run_dir> <private_dir>                 main, second, control and flag judges
+    runs.py collect <run_dir> <private_dir> <results_dir>           scored.json for analysis.py
+
+private_dir (map, finished reviews in done/, excluded.json) is packed away while reviewers run.
 """
 import hashlib
 import json
@@ -23,114 +26,158 @@ def opaque(*parts):
     return hashlib.sha256(("rb20261222|" + "|".join(parts)).encode()).hexdigest()[:10]
 
 
-def reviews(text, run):
+def reviews(text, run, wave):
+    """Folders for one wave: both arms of ONE copy per paper, so no reviewer can find another copy of its paper."""
+    if (run / "r").exists() and any((run / "r").iterdir()):
+        raise RuntimeError("archive the previous wave first")
     out = {}
-    for paper in sorted(p.name for p in text.iterdir()):
-        for copy in ("v0", "v1", "v2", "v3"):
-            for arm in ARMS:
-                rid = opaque(paper, copy, arm)
-                d = run / "r" / rid
-                d.mkdir(parents=True, exist_ok=True)
-                shutil.copy(text / paper / copy / "paper.tex", d / "paper.tex")
-                head = (PROMPTS / "scaffold.txt").read_text().format(
-                    paper=d / "paper.tex", folder=d, fetch=run / "arxiv_fetch.py", out=d / "review.md")
-                (d / "task.md").write_text(head + (PROMPTS / f"arm_{arm}.txt").read_text())
-                out[rid] = dict(paper=paper, copy=copy, arm=arm)
+    for i, paper in enumerate(sorted(p.name for p in text.iterdir())):
+        copy = ("v0", "v1", "v2", "v3")[(i + wave) % 4]
+        for arm in ARMS:
+            rid = opaque(paper, copy, arm)
+            d = run / "r" / rid
+            d.mkdir(parents=True)
+            shutil.copy(text / paper / copy / "paper.tex", d / "paper.tex")
+            head = (PROMPTS / "scaffold.txt").read_text().format(
+                paper=d / "paper.tex", folder=d, fetch=run / "arxiv_fetch.py", out=d / "review.md")
+            (d / "task.md").write_text(head + (PROMPTS / f"arm_{arm}.txt").read_text())
+            out[rid] = dict(paper=paper, copy=copy, arm=arm)
     shutil.copy(HERE / "arxiv_fetch.py", run / "arxiv_fetch.py")
     return out
 
 
-def check_review(md):
-    """The headings both prompts demand, in order; raises otherwise (counts as a failed run)."""
+def issues(md):
+    """[(severity, tag, text)] from the three issue sections; raises if the demanded format is not met."""
     pos = [m.start() if (m := re.search("^" + re.escape(h) + r"\s*$", md, re.M | re.I)) else -1 for h in HEADINGS]
     if -1 in pos or pos != sorted(pos):
         raise ValueError(f"headings missing or out of order: {pos}")
-    return pos
+    out = []
+    for sev, a, b in zip(("major", "minor", "very minor"), pos, pos[1:] + [len(md)]):
+        body = md[a:b].split("\n", 1)[1] if "\n" in md[a:b] else ""
+        parts = re.split(r"^###\s*(\d+)\.\s*", body, flags=re.M)
+        if parts[0].strip() and not (len(parts) == 1 and re.fullmatch(r"[_*\s]*No\b[^\n]*", parts[0].strip())):
+            raise ValueError(f"{sev}: text outside numbered issues: {parts[0].strip()[:60]!r}")
+        nums = [int(n) for n in parts[1::2]]
+        if nums != list(range(1, len(nums) + 1)):
+            raise ValueError(f"{sev}: numbering {nums}")
+        for t in parts[2::2]:
+            tag = re.match(r"\[(citation|numerical|mathematical|general)", t, re.I)
+            out.append((sev, tag.group(1).lower() if tag else "untagged", t.strip()))
+    return out
 
 
-def major_issues(md):
-    """Numbered items of the Major section. Sub-lists stay inside their item."""
-    a, b, _ = check_review(md)
-    body = md[a:b].split("\n", 1)[1]
-    parts = re.split(r"^(?:#{3,4}\s*|\*\*)?(\d+)[.)]\s*", body, flags=re.M)
-    items, want = [], 1
-    for num, text in zip(parts[1::2], parts[2::2]):
-        if int(num) == want:
-            items.append(text.strip()); want += 1
-        elif items:
-            items[-1] += f"\n{num}. {text.strip()}"
-    if not items and not re.search(r"_?No\b.*reported", body, re.I):
-        raise ValueError("major section has text but no numbered items")
-    return items
+def outside(folder, opened):
+    """Paths a reviewer reports having opened outside its folder (a wrong copy or shared data voids the review)."""
+    return [p for p in (l.strip().strip("`- ") for l in opened.splitlines()) if p.startswith("/") and not p.startswith(str(folder))
+            and not p.startswith(("/tmp/", "/usr/")) and not p.endswith("arxiv_fetch.py")]
 
 
-def judges(bench, run, mapping):
+def judges(bench, run, done, mapping, excluded=(), already=()):
+    """done/<rid>/ holds finished reviews. excluded: ids that failed for good; their copy is dropped for both arms.
+    already: judge ids from earlier waves, not built again."""
     by = {}
     for rid, m in mapping.items():
-        by.setdefault((m["paper"], m["copy"]), {})[m["arm"]] = (run / "r" / rid / "review.md").read_text()
+        by.setdefault((m["paper"], m["copy"]), {})[m["arm"]] = None if rid in excluded else (done / rid / "review.md").read_text()
     index = {}
-    for (paper, copy), rev in sorted(by.items()):
-        jid = opaque("judge", paper, copy)
+
+    def folder(jid, task, rules):
         d = run / "j" / jid
-        d.mkdir(parents=True, exist_ok=True)
-        rng = random.Random(jid)
-        if copy == "v0":
-            flags = [dict(arm=a, text=t) for a in ARMS for t in major_issues(rev[a])]
-            rng.shuffle(flags)
-            shutil.copy(run / "r" / opaque(paper, copy, "plain") / "paper.tex", d / "paper.tex")
-            (d / "flags.json").write_text(json.dumps([dict(id=i, issue=f["text"]) for i, f in enumerate(flags)], indent=1))
-            index[jid] = dict(kind="flags", paper=paper, arms=[f["arm"] for f in flags])
-            task, rules = "flag_judge.txt", "flag_rules.txt"
-        else:
-            order = list(ARMS)
-            rng.shuffle(order)
-            for label, arm in zip("XY", order):
-                check_review(rev[arm])
-                (d / f"review_{label}.md").write_text(rev[arm])
-            inj = json.loads((bench / "data" / paper / copy / "injections.json").read_text())
-            keep = ("module", "severity", "file_path", "original_text", "injected_text", "rationale",
-                    "ground_truth_description", "truth")
-            (d / "errors.json").write_text(json.dumps([{k: x[k] for k in keep if k in x} for x in inj], indent=1))
-            index[jid] = dict(kind="errors", paper=paper, copy=copy, X=order[0], Y=order[1],
-                              errors=[[x["module"], x["severity"]] for x in inj])
-            task, rules = "judge.txt", "judge_rules.txt"
+        d.mkdir(parents=True)
         (d / "task.md").write_text((PROMPTS / task).read_text().format(folder=d, rules=(PROMPTS / rules).read_text()))
+        return d
+
+    def error_judge(kind, paper, copy, rev):
+        jid = opaque(kind, paper, copy)
+        if jid in already:
+            return
+        d = folder(jid, "judge.txt", "judge_rules.txt")
+        order = list(ARMS)
+        random.Random(jid).shuffle(order)
+        for label, arm in zip("XY", order):
+            (d / f"review_{label}.md").write_text(rev[arm])
+        inj = json.loads((bench / "data" / paper / copy / "injections.json").read_text())
+        keep = ("module", "severity", "file_path", "original_text", "injected_text", "rationale",
+                "ground_truth_description", "truth")
+        (d / "errors.json").write_text(json.dumps([{k: x[k] for k in keep if k in x} for x in inj], indent=1))
+        index[jid] = dict(kind=kind, paper=paper, copy=copy, X=order[0], Y=order[1],
+                          errors=[[x["module"], x["severity"]] for x in inj])
+
+    pairs = {k: r for k, r in sorted(by.items()) if set(r) == set(ARMS) and None not in r.values()}
+    papers = sorted({p for p, _ in by})
+    # 20% judged twice, fixed in advance over all altered copies, whatever wave they are in
+    altered = sorted(((p, c) for p in papers for c in ("v1", "v2", "v3")), key=lambda k: opaque("rank", *k))
+    second = set(altered[:max(1, round(.2 * len(altered)))])
+    for (paper, copy), rev in pairs.items():
+        parsed = {a: issues(rev[a]) for a in ARMS}
+        if copy != "v0":
+            error_judge("errors", paper, copy, rev)
+            if (paper, copy) in second:  # agreement between two independent judges
+                error_judge("second", paper, copy, rev)
+            continue
+        # chance matches: reports on the CLEAN copy, scored against errors that were never in it
+        error_judge("control", paper, ("v1", "v2", "v3")[papers.index(paper) % 3], rev)
+        jid = opaque("flags", paper)
+        if jid in already:
+            continue
+        d = folder(jid, "flag_judge.txt", "flag_rules.txt")
+        flags = [dict(arm=a, severity=s, tag=t) | {"text": x} for a in ARMS for s, t, x in parsed[a] if s != "very minor"]
+        random.Random(jid).shuffle(flags)
+        shutil.copy(done / opaque(paper, copy, "plain") / "paper.tex", d / "paper.tex")
+        (d / "flags.json").write_text(json.dumps([dict(id=i, issue=f["text"]) for i, f in enumerate(flags)], indent=1))
+        index[jid] = dict(kind="flags", paper=paper, flags=[{k: f[k] for k in ("arm", "severity", "tag")} for f in flags])
     return index
 
 
 def collect(run, index):
-    verdicts, flags = [], []
+    out = {"errors": [], "second": [], "control": [], "flags": [], "clean_papers": []}
     for jid, m in sorted(index.items()):
         d = run / "j" / jid
-        if m["kind"] == "errors":
-            got = json.loads((d / "verdicts.json").read_text())
-            for label in "XY":
-                if [[e["module"], e["severity"]] for e in got[label]] != m["errors"]:
-                    raise ValueError(f"{jid} {label}: errors missing or reordered")
-                for e in got[label]:
-                    if not isinstance(e["detected"], bool):
-                        raise ValueError(f"{jid} {label}: detected is not true/false")
-                    verdicts.append(dict(paper=m["paper"], copy=m["copy"], arm=m[label], **e))
-        else:
+        if m["kind"] == "flags":
             got = {int(e["id"]): e for e in json.loads((d / "flag_verdicts.json").read_text())}
-            if sorted(got) != list(range(len(m["arms"]))):
+            if sorted(got) != list(range(len(m["flags"]))):
                 raise ValueError(f"{jid}: flag ids do not match")
-            for i, arm in enumerate(m["arms"]):
+            out["clean_papers"].append(m["paper"])
+            for i, f in enumerate(m["flags"]):
                 if got[i]["verdict"] not in VERDICTS:
                     raise ValueError(f"{jid}: bad verdict {got[i]['verdict']}")
-                flags.append(dict(got[i], paper=m["paper"], arm=arm))
-    return verdicts, flags
+                out["flags"].append(dict(got[i], paper=m["paper"], **f))
+            continue
+        got = json.loads((d / "verdicts.json").read_text())
+        for label in "XY":
+            if [[e["module"], e["severity"]] for e in got[label]] != m["errors"]:
+                raise ValueError(f"{jid} {label}: errors missing or reordered")
+            for e in got[label]:
+                if not isinstance(e["detected"], bool):
+                    raise ValueError(f"{jid} {label}: detected is not true/false")
+                out[m["kind"]].append(dict(paper=m["paper"], copy=m["copy"], arm=m[label], **e))
+    return out
 
 
 if __name__ == "__main__":
-    cmd, a, b = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
+    cmd, args = sys.argv[1], [Path(x) for x in sys.argv[2:]]
     dump = lambda p, x: p.write_text(json.dumps(x, indent=1))
-    if cmd == "reviews":
-        dump(b / "map.json", reviews(a, b))
-    elif cmd == "judges":
-        dump(b / "judges.json", judges(a, b, json.loads((b / "map.json").read_text())))
-    elif cmd == "collect":
-        v, f = collect(a, json.loads((a / "judges.json").read_text()))
-        dump(b / "verdicts.json", v); dump(b / "flags.json", f)
+    if cmd == "reviews":  # <text_dir> <run_dir> <private_dir> <wave>
+        text, run, priv, wave = *args[:3], int(sys.argv[5])
+        mp = priv / "map.json"
+        dump(mp, (json.loads(mp.read_text()) if mp.exists() else {}) | reviews(text, run, wave))
+    elif cmd == "check":  # <run_dir>: which finished reviews break the format or left their folder
+        for d in sorted((args[0] / "r").iterdir()):
+            try:
+                n = len(issues((d / "review.md").read_text()))
+                o = outside(d, (d / "opened.txt").read_text())
+                print(d.name, n, "issues", ("OUTSIDE " + str(o)) if o else "")
+            except (OSError, ValueError) as e:
+                print(d.name, "FAILED", e)
+    elif cmd == "judges":  # <bench> <run_dir> <private_dir>
+        bench, run, priv = args
+        ex = json.loads((priv / "excluded.json").read_text())
+        jp = priv / "judges.json"
+        old = json.loads(jp.read_text()) if jp.exists() else {}
+        new = judges(bench, run, priv / "done", json.loads((priv / "map.json").read_text()), ex, old)
+        dump(jp, old | new)
+        print("\n".join(f"{j} {m['kind']}" for j, m in new.items()))
+    elif cmd == "collect":  # <run_dir> <private_dir> <results_dir>
+        run, priv, res = args
+        dump(res / "scored.json", collect(run, json.loads((priv / "judges.json").read_text())))
     else:
         sys.exit(__doc__)

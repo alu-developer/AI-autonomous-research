@@ -1,26 +1,80 @@
 {
- "-0.2": {
-  "true": -0.2,
-  "coverage": 0.92,
-  "mean_width": 0.158,
-  "excludes_zero": 0.9966666666666667
+ "no difference": {
+  "true_overall": -0.004,
+  "coverage": 0.91,
+  "mean_width": 0.168,
+  "overall_excludes_0": 0.075,
+  "listed": {
+   "citations": 0.025,
+   "mathematics": 0.065,
+   "numerics": 0.055,
+   "general": 0.045
+  },
+  "any_listed": 0.155
  },
- "-0.1": {
-  "true": -0.1,
-  "coverage": 0.9366666666666666,
-  "mean_width": 0.154,
-  "excludes_zero": 0.6733333333333333
+ "all -10": {
+  "true_overall": -0.099,
+  "coverage": 0.925,
+  "mean_width": 0.172,
+  "overall_excludes_0": 0.605,
+  "listed": {
+   "citations": 0.23,
+   "mathematics": 0.29,
+   "numerics": 0.285,
+   "general": 0.245
+  },
+  "any_listed": 0.635
  },
- "0.0": {
-  "true": -0.002,
-  "coverage": 0.9033333333333333,
-  "mean_width": 0.147,
-  "excludes_zero": 0.08666666666666667
+ "all -20": {
+  "true_overall": -0.195,
+  "coverage": 0.915,
+  "mean_width": 0.176,
+  "overall_excludes_0": 0.97,
+  "listed": {
+   "citations": 0.645,
+   "mathematics": 0.67,
+   "numerics": 0.675,
+   "general": 0.61
+  },
+  "any_listed": 0.975
  },
- "0.1": {
-  "true": 0.087,
-  "coverage": 0.9166666666666666,
-  "mean_width": 0.144,
-  "excludes_zero": 0.6
+ "all -30": {
+  "true_overall": -0.288,
+  "coverage": 0.915,
+  "mean_width": 0.178,
+  "overall_excludes_0": 1.0,
+  "listed": {
+   "citations": 0.905,
+   "mathematics": 0.955,
+   "numerics": 0.92,
+   "general": 0.925
+  },
+  "any_listed": 1.0
+ },
+ "all +10": {
+  "true_overall": 0.082,
+  "coverage": 0.93,
+  "mean_width": 0.161,
+  "overall_excludes_0": 0.5,
+  "listed": {
+   "citations": 0.005,
+   "mathematics": 0.0,
+   "numerics": 0.005,
+   "general": 0.0
+  },
+  "any_listed": 0.01
+ },
+ "forecast": {
+  "true_overall": -0.071,
+  "coverage": 0.94,
+  "mean_width": 0.165,
+  "overall_excludes_0": 0.405,
+  "listed": {
+   "citations": 0.79,
+   "mathematics": 0.065,
+   "numerics": 0.13,
+   "general": 0.045
+  },
+  "any_listed": 0.825
  }
 }

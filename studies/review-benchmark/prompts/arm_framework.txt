@@ -20,8 +20,6 @@ Part 2, results. Do at least these:
 
 Part 3, verify before you report. Check every problem you would call major, by a script or computation, or by re-reading the exact passages it rests on. Keep it as major only if it holds; otherwise downgrade it, or drop it if it is wrong. A problem you checked is worth more than one you suspect. If you are unsure, say how sure you are.
 
-Severity: major (a conclusion or headline number is wrong, or a claim cannot be answered as designed), minor (misleading or off, but the conclusions stand), very minor (cosmetic).
-
 For each problem: say specifically what is wrong, cite where it occurs (section, equation, table), give the evidence (quoted text, or your numbers), and a concrete fix.
 
 Return plain markdown under exactly these headings, in this order:

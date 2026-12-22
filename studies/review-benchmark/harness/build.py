@@ -20,7 +20,7 @@ class BuildError(RuntimeError):
 def strip_comments(tex):
     out = []
     for line in tex.split("\n"):
-        m = re.search(r"(?<!\\)(?:\\\\)*%", line)
+        m = re.search(r"(?<!\\)(?:\\\\)*%", re.sub(r"\\(?:url|href)\{[^}]*\}", lambda u: "u" * len(u.group(0)), line))
         if m:
             kept = line[: m.end() - 1]
             if not kept.strip():
