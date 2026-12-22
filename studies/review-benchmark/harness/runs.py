@@ -9,6 +9,7 @@ private_dir (map, finished reviews in done/, excluded.json) is packed away while
 """
 import hashlib
 import json
+import os
 import random
 import re
 import shutil
@@ -61,15 +62,22 @@ def issues(md):
         if nums != list(range(1, len(nums) + 1)):
             raise ValueError(f"{sev}: numbering {nums}")
         for t in parts[2::2]:
-            tag = re.match(r"\[(citation|numerical|mathematical|general)", t, re.I)
+            tag = re.match(r"[*_\s]*\[(citation|numerical|mathematical|general)", t, re.I)
             out.append((sev, tag.group(1).lower() if tag else "untagged", t.strip()))
     return out
 
 
-def outside(folder, opened):
-    """Paths a reviewer reports having opened outside its folder (a wrong copy or shared data voids the review)."""
-    return [p for p in (l.strip().strip("`- ") for l in opened.splitlines()) if p.startswith("/") and not p.startswith(str(folder))
-            and not p.startswith(("/tmp/", "/usr/")) and not p.endswith("arxiv_fetch.py")]
+def outside(folder, opened, fetchlog=""):
+    """Paths a reviewer reports having opened outside its folder, and refused fetches (either voids the review)."""
+    bad = [l for l in fetchlog.splitlines() if "REFUSED" in l]
+    for l in opened.splitlines():
+        l = re.sub(r"^\s*(?:[-*]|\d+[.)])?\s*", "", l).strip().strip("`")
+        if not l or not re.search(r"[/.~]", l.split()[0]):
+            continue
+        p = os.path.normpath(os.path.join(folder, os.path.expanduser(l.split()[0].strip("`,;"))))
+        if not (p + "/").startswith(str(folder) + "/") and not p.startswith("/usr/") and Path(p).name != "arxiv_fetch.py":
+            bad.append(p)
+    return bad
 
 
 def judges(bench, run, done, mapping, excluded=(), already=()):
@@ -164,7 +172,8 @@ if __name__ == "__main__":
         for d in sorted((args[0] / "r").iterdir()):
             try:
                 n = len(issues((d / "review.md").read_text()))
-                o = outside(d, (d / "opened.txt").read_text())
+                log = d / "fetch.log"
+                o = outside(d, (d / "opened.txt").read_text(), log.read_text() if log.exists() else "")
                 print(d.name, n, "issues", ("OUTSIDE " + str(o)) if o else "")
             except (OSError, ValueError) as e:
                 print(d.name, "FAILED", e)
@@ -178,6 +187,12 @@ if __name__ == "__main__":
         print("\n".join(f"{j} {m['kind']}" for j, m in new.items()))
     elif cmd == "collect":  # <run_dir> <private_dir> <results_dir>
         run, priv, res = args
-        dump(res / "scored.json", collect(run, json.loads((priv / "judges.json").read_text())))
+        out = collect(run, json.loads((priv / "judges.json").read_text()))
+        per = {a: [] for a in ARMS}
+        for rid, m in json.loads((priv / "map.json").read_text()).items():
+            if (priv / "done" / rid / "review.md").exists():
+                per[m["arm"]].append(len(issues((priv / "done" / rid / "review.md").read_text())))
+        out["issues_per_review"] = {a: sum(n) / len(n) for a, n in per.items()}
+        dump(res / "scored.json", out)
     else:
         sys.exit(__doc__)

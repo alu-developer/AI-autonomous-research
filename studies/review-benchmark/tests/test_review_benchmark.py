@@ -61,7 +61,7 @@ def scored(f, **kw):
 
 def test_analysis_exact_values_and_failure_mode():
     r = A.analyse(scored(lambda p, c, m, a: a == "plain" or m != "citations", clean_papers=[0, 1],
-                         flags=[dict(paper=0, arm="framework", verdict="FP", severity="minor", tag="general")]), resamples=500)
+                         flags=[dict(paper=0, arm="framework", verdict="FP", severity="minor", tag="general")]))
     assert r["primary_overall"]["difference"] == -.25 and r["primary_overall"]["n_errors"] == 180
     assert r["overall_without_citations"]["difference"] == 0 and r["overall_without_citations"]["n_errors"] == 135
     assert r["failure_modes"] == ["citations"] and "zero-width" in r["citations"]["reading"]
@@ -69,7 +69,7 @@ def test_analysis_exact_values_and_failure_mode():
 
 
 def test_low_in_both_arms_is_not_a_failure_mode():
-    r = A.analyse(scored(lambda p, c, m, a: m != "citations"), resamples=200)
+    r = A.analyse(scored(lambda p, c, m, a: m != "citations"))
     assert r["failure_modes"] == [] and r["hard_for_both"] == ["citations"]
 
 
@@ -81,10 +81,16 @@ def test_analysis_rejects_bad_input():
 
 
 def test_spec_constants_and_readings():
-    assert (A.LEVEL, A.RESAMPLES, A.SIZE) == (.95, 10_000, .10)
+    assert (A.LEVEL, A.SIZE) == (.95, .10)
     rng = random.Random(0)
-    lo, hi = A.estimate(A.pair(rows(lambda p, c, m, a: rng.random() < .6)), resamples=2000)["interval"]
+    lo, hi = A.estimate(A.pair(rows(lambda p, c, m, a: rng.random() < .6)))["interval"]
     assert lo < hi
+    st = pytest.importorskip("scipy.stats")
+    assert all(abs(st.t.ppf(.975, k) - q) < 1e-3 for k, q in A.T975.items())
+    rs = [[rng.randrange(12), rng.randrange(12), 12] for _ in range(15)]
+    d = [(b - a) / 12 for a, b, _ in rs]
+    want = st.t.interval(.95, 14, sum(d) / 15, st.sem(d))
+    assert A.interval(rs, sum(d) / 15) == pytest.approx(list(want), abs=1e-4)
     assert "fewer" in A.reading(-.2, -.01) and "not settled" in A.reading(-.2, .01) and "unlikely" in A.reading(-.09, .05)
 
 
@@ -111,6 +117,7 @@ def test_issue_parser():
     got = R.issues(REVIEW)
     assert [(s, t) for s, t, _ in got] == [("major", "numerical"), ("major", "general"), ("very minor", "general")]
     assert "third" in got[0][2]
+    assert R.issues(REVIEW.replace("[numerical]", "**[numerical]**"))[0][1] == "numerical"
 
 
 @pytest.mark.parametrize("old,new", [
@@ -121,8 +128,15 @@ def test_issue_parser_rejects(old, new):
         R.issues(REVIEW.replace(old, new))
 
 
-def test_outside():
-    assert R.outside("/a/r/x", "- `/a/r/x/paper.tex`\n/a/r/y/paper.tex\n/a/arxiv_fetch.py\n/usr/bin/python3") == ["/a/r/y/paper.tex"]
+@pytest.mark.parametrize("line,bad", [
+    ("- `/a/r/x/paper.tex`", 0), ("paper.tex", 0), ("1. /a/arxiv_fetch.py", 0), ("/usr/bin/python3", 0), ("none", 0),
+    ("/a/r/y/paper.tex", 1), ("../y/paper.tex", 1), ("~/notes.md", 1), ("2. /tmp/other.txt", 1), ("/a/r/xy/paper.tex", 1)])
+def test_outside(line, bad):
+    assert len(R.outside("/a/r/x", line)) == bad
+
+
+def test_refused_fetch_is_flagged():
+    assert R.outside("/a/r/x", "", "1706.03762\n2607.1 REFUSED") == ["2607.1 REFUSED"]
 
 
 def test_full_round_trip(tmp_path):
@@ -156,7 +170,7 @@ def test_full_round_trip(tmp_path):
             (d / "verdicts.json").write_text(json.dumps(
                 {l: [dict(module=a, severity=b, detected=find[l]) for a, b in x["errors"]] for l in "XY"}))
     assert R.judges(bench, run, done, m, already=idx) == {}
-    r = A.analyse(R.collect(run, idx), resamples=100)
+    r = A.analyse(R.collect(run, idx))
     p = r["primary_overall"]
     assert p["framework"] == 1 and p["plain"] == 0 and p["n_errors"] == 12
     assert r["flags_on_clean_copies"]["plain"]["fp_per_paper"] == 2 and r["judge_agreement"] == {"n": 8, "agree": 1}
