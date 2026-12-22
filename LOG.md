@@ -1,5 +1,12 @@
 # Decision log (newest first)
 
+## 2026-12-22 (paper-review benchmark: framework-derived prompt against plain prompt)
+- Author: "I like this benchmark... it is not conclusive, but it could detect large failmodes of the framework"; testing only the review and audit steps is a "big caveat, but still worth doing". `studies/review-benchmark/`, 0 EUR (subagents only).
+- Result: 153 vs 156 of 180 planted errors found, -1.7 points [-6.0, +2.7]; without citations +2.2 [-1.2, +5.7]. Near the ceiling. Citations met the failure-mode rule (-13.3 [-25.0, -1.7]) but not after a post hoc clean-copy check (-8.9 [-21.9, +4.1]).
+- Decided: no change to rules or role prompts. A citation check stays a candidate, to be tested on a planted study packet first.
+- Lesson for later injected-error tests: score each error against the clean copy too, and fix that before the run. One scorer crediting a concern that existed before the edit was enough to create a listed failure mode.
+- The repository is public, so reviews and scorer notes about named papers are kept in the project files, not committed.
+
 ## 2026-12-15 (estimate-first reporting tested at 0 EUR)
 - Author: "testing this is a good idea ... but no money". `studies/estimate-first-test/`, spec and reader packets frozen in 1af5db7 before any reader ran; 0 EUR (subagents only, no API calls).
 - Frozen part: 19 finished results (AF, SB, Q1, Q3, RS), each read 3x in the old verdict format and 3x as the new `verify` reading by 6 blind Sonnet readers. 0 errors in 171 answers per format, no "no effect" misreads: a ceiling, so no reading defect by the frozen rule and no difference measurable.

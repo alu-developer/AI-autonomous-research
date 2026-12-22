@@ -1,0 +1,108 @@
+{
+ "clean_copy_detections": {
+  "plain": 2,
+  "framework": 0
+ },
+ "removed_detections": {
+  "plain": [
+   [
+    "2607.13511",
+    "v1",
+    "citations",
+    "S2"
+   ],
+   [
+    "2607.14293",
+    "v2",
+    "citations",
+    "S2"
+   ]
+  ],
+  "framework": []
+ },
+ "primary_overall": {
+  "n_errors": 180,
+  "n_papers": 15,
+  "plain": 0.8555555555555555,
+  "framework": 0.85,
+  "found_plain": 154,
+  "found_framework": 153,
+  "difference": -0.005555555555555556,
+  "interval": [
+   -0.053222222222222226,
+   0.04211111111111111
+  ],
+  "reading": "compatible with no difference; a difference of 10 points or more is unlikely"
+ },
+ "overall_without_citations": {
+  "n_errors": 135,
+  "n_papers": 15,
+  "plain": 0.8888888888888888,
+  "framework": 0.9111111111111111,
+  "found_plain": 120,
+  "found_framework": 123,
+  "difference": 0.022222222222222223,
+  "interval": [
+   -0.012276378316834997,
+   0.056720822761279446
+  ],
+  "reading": "compatible with no difference; a difference of 10 points or more is unlikely"
+ },
+ "citations": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.7555555555555555,
+  "framework": 0.6666666666666666,
+  "found_plain": 34,
+  "found_framework": 30,
+  "difference": -0.08888888888888889,
+  "interval": [
+   -0.21880632298662528,
+   0.04102854520884751
+  ],
+  "reading": "compatible with no difference and with differences of 10 points or more; not settled"
+ },
+ "mathematics": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.9777777777777777,
+  "framework": 0.9777777777777777,
+  "found_plain": 44,
+  "found_framework": 44,
+  "difference": 0.0,
+  "interval": [
+   0.0,
+   0.0
+  ],
+  "reading": "zero-width interval: ceiling, floor or identical arms; not precision"
+ },
+ "numerics": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.9555555555555556,
+  "framework": 0.9777777777777777,
+  "found_plain": 43,
+  "found_framework": 44,
+  "difference": 0.022222222222222223,
+  "interval": [
+   -0.025444444444444447,
+   0.06988888888888889
+  ],
+  "reading": "compatible with no difference; a difference of 10 points or more is unlikely"
+ },
+ "general": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.7333333333333333,
+  "framework": 0.7777777777777778,
+  "found_plain": 33,
+  "found_framework": 35,
+  "difference": 0.044444444444444446,
+  "interval": [
+   -0.05088888888888889,
+   0.13977777777777778
+  ],
+  "reading": "compatible with no difference and with differences of 10 points or more; not settled"
+ },
+ "failure_modes": []
+}
