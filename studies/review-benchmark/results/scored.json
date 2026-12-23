@@ -1,0 +1,10003 @@
+{
+ "errors": [
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "low"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  }
+ ],
+ "second": [
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": true,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": true,
+   "confidence": "high"
+  }
+ ],
+ "control": [
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13475",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.20554",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13618",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14008",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14293",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14315",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13749",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13511",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "medium"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14176",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14024",
+   "copy": "v3",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14375",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13613",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14004",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.14287",
+   "copy": "v2",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "plain",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "citations",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "numerics",
+   "severity": "S2",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "mathematics",
+   "severity": "S3",
+   "detected": false,
+   "confidence": "high"
+  },
+  {
+   "paper": "2607.13468",
+   "copy": "v1",
+   "arm": "framework",
+   "module": "general",
+   "severity": "S1",
+   "detected": false,
+   "confidence": "high"
+  }
+ ],
+ "flags": [
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 39,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 40,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 41,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 42,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14024",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 43,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14024",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 9,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 12,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "citation"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 23,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13749",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "citation"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "AMBIGUOUS",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 39,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "citation"
+  },
+  {
+   "id": 40,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14287",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 8,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 13,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "citation"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 24,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "citation"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 33,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13468",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 39,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13468",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 6,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 39,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 40,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14315",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 41,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14315",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 18,
+   "verdict": "AMBIGUOUS",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 22,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 34,
+   "verdict": "AMBIGUOUS",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13511",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13511",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 22,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14176",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14176",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "low",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14375",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14375",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 7,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 39,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 40,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.20554",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 3,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 9,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 14,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 34,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 39,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 40,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "citation"
+  },
+  {
+   "id": 41,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 42,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 43,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 44,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 45,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14293",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 10,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "AMBIGUOUS",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14004",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14004",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.14008",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "low",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 6,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 26,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 30,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "low",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 31,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 32,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 33,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 34,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 35,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 36,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 37,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 38,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 39,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 40,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13618",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 5,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 12,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 13,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "mathematical"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "numerical"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "AMBIGUOUS",
+   "confidence": "low",
+   "paper": "2607.13613",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13613",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 0,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 1,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 2,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 3,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 4,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 5,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 6,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 7,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 8,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 9,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 10,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 11,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 12,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 13,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 14,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 15,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "medium",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "citation"
+  },
+  {
+   "id": 16,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 17,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 18,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 19,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 20,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "mathematical"
+  },
+  {
+   "id": 21,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 22,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 23,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 24,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 25,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 26,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "major",
+   "tag": "general"
+  },
+  {
+   "id": 27,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "framework",
+   "severity": "major",
+   "tag": "numerical"
+  },
+  {
+   "id": 28,
+   "verdict": "CONFIRMED_ISSUE",
+   "confidence": "high",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "general"
+  },
+  {
+   "id": 29,
+   "verdict": "AMBIGUOUS",
+   "confidence": "medium",
+   "paper": "2607.13475",
+   "arm": "plain",
+   "severity": "minor",
+   "tag": "citation"
+  }
+ ],
+ "clean_papers": [
+  "2607.14024",
+  "2607.13749",
+  "2607.14287",
+  "2607.13468",
+  "2607.14315",
+  "2607.13511",
+  "2607.14176",
+  "2607.14375",
+  "2607.20554",
+  "2607.14293",
+  "2607.14004",
+  "2607.14008",
+  "2607.13618",
+  "2607.13613",
+  "2607.13475"
+ ],
+ "issues_per_review": {
+  "plain": 25.7,
+  "framework": 21.766666666666666
+ }
+}

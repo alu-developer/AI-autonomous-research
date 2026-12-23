@@ -1,0 +1,128 @@
+{
+ "no difference": {
+  "true_overall": -0.004,
+  "coverage": 0.946,
+  "mean_width": 0.19,
+  "overall_excludes_0": 0.057,
+  "inside_10_points": 0.185,
+  "listed": {
+   "citations": 0.024,
+   "mathematics": 0.027,
+   "numerics": 0.025,
+   "general": 0.035
+  },
+  "any_listed": 0.101
+ },
+ "all -10": {
+  "true_overall": -0.099,
+  "coverage": 0.947,
+  "mean_width": 0.196,
+  "overall_excludes_0": 0.501,
+  "inside_10_points": 0.025,
+  "listed": {
+   "citations": 0.188,
+   "mathematics": 0.203,
+   "numerics": 0.218,
+   "general": 0.197
+  },
+  "any_listed": 0.563
+ },
+ "all -20": {
+  "true_overall": -0.195,
+  "coverage": 0.948,
+  "mean_width": 0.201,
+  "overall_excludes_0": 0.959,
+  "inside_10_points": 0.0,
+  "listed": {
+   "citations": 0.617,
+   "mathematics": 0.596,
+   "numerics": 0.635,
+   "general": 0.57
+  },
+  "any_listed": 0.956
+ },
+ "all -30": {
+  "true_overall": -0.288,
+  "coverage": 0.946,
+  "mean_width": 0.204,
+  "overall_excludes_0": 1.0,
+  "inside_10_points": 0.0,
+  "listed": {
+   "citations": 0.901,
+   "mathematics": 0.909,
+   "numerics": 0.924,
+   "general": 0.885
+  },
+  "any_listed": 1.0
+ },
+ "all +10": {
+  "true_overall": 0.082,
+  "coverage": 0.958,
+  "mean_width": 0.183,
+  "overall_excludes_0": 0.425,
+  "inside_10_points": 0.036,
+  "listed": {
+   "citations": 0.002,
+   "mathematics": 0.001,
+   "numerics": 0.0,
+   "general": 0.001
+  },
+  "any_listed": 0.004
+ },
+ "forecast": {
+  "true_overall": -0.071,
+  "coverage": 0.954,
+  "mean_width": 0.189,
+  "overall_excludes_0": 0.323,
+  "inside_10_points": 0.066,
+  "listed": {
+   "citations": 0.781,
+   "mathematics": 0.027,
+   "numerics": 0.098,
+   "general": 0.035
+  },
+  "any_listed": 0.814
+ },
+ "all -10, judge": {
+  "true_overall": -0.083,
+  "coverage": 0.953,
+  "mean_width": 0.207,
+  "overall_excludes_0": 0.329,
+  "inside_10_points": 0.033,
+  "listed": {
+   "citations": 0.125,
+   "mathematics": 0.137,
+   "numerics": 0.13,
+   "general": 0.142
+  },
+  "any_listed": 0.428
+ },
+ "all -20, judge": {
+  "true_overall": -0.162,
+  "coverage": 0.943,
+  "mean_width": 0.209,
+  "overall_excludes_0": 0.85,
+  "inside_10_points": 0.001,
+  "listed": {
+   "citations": 0.411,
+   "mathematics": 0.392,
+   "numerics": 0.379,
+   "general": 0.392
+  },
+  "any_listed": 0.839
+ },
+ "forecast, judge": {
+  "true_overall": -0.06,
+  "coverage": 0.947,
+  "mean_width": 0.2,
+  "overall_excludes_0": 0.208,
+  "inside_10_points": 0.073,
+  "listed": {
+   "citations": 0.591,
+   "mathematics": 0.024,
+   "numerics": 0.072,
+   "general": 0.029
+  },
+  "any_listed": 0.632
+ }
+}

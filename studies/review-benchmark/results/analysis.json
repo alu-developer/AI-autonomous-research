@@ -1,0 +1,145 @@
+{
+ "primary_overall": {
+  "n_errors": 180,
+  "n_papers": 15,
+  "plain": 0.8666666666666667,
+  "framework": 0.85,
+  "found_plain": 156,
+  "found_framework": 153,
+  "difference": -0.016666666666666666,
+  "interval": [
+   -0.060102408751684516,
+   0.02676907541835118
+  ],
+  "reading": "compatible with no difference; a difference of 10 points or more is unlikely"
+ },
+ "overall_without_citations": {
+  "n_errors": 135,
+  "n_papers": 15,
+  "plain": 0.8888888888888888,
+  "framework": 0.9111111111111111,
+  "found_plain": 120,
+  "found_framework": 123,
+  "difference": 0.022222222222222223,
+  "interval": [
+   -0.012276378316834997,
+   0.056720822761279446
+  ],
+  "reading": "compatible with no difference; a difference of 10 points or more is unlikely"
+ },
+ "citations": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.8,
+  "framework": 0.6666666666666666,
+  "found_plain": 36,
+  "found_framework": 30,
+  "difference": -0.13333333333333333,
+  "interval": [
+   -0.25009234440599815,
+   -0.016574322260668517
+  ],
+  "reading": "framework prompt finds fewer"
+ },
+ "mathematics": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.9777777777777777,
+  "framework": 0.9777777777777777,
+  "found_plain": 44,
+  "found_framework": 44,
+  "difference": 0.0,
+  "interval": [
+   0.0,
+   0.0
+  ],
+  "reading": "zero-width interval: ceiling, floor or identical arms; not precision"
+ },
+ "numerics": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.9555555555555556,
+  "framework": 0.9777777777777777,
+  "found_plain": 43,
+  "found_framework": 44,
+  "difference": 0.022222222222222223,
+  "interval": [
+   -0.025444444444444447,
+   0.06988888888888889
+  ],
+  "reading": "compatible with no difference; a difference of 10 points or more is unlikely"
+ },
+ "general": {
+  "n_errors": 45,
+  "n_papers": 15,
+  "plain": 0.7333333333333333,
+  "framework": 0.7777777777777778,
+  "found_plain": 33,
+  "found_framework": 35,
+  "difference": 0.044444444444444446,
+  "interval": [
+   -0.05088888888888889,
+   0.13977777777777778
+  ],
+  "reading": "compatible with no difference and with differences of 10 points or more; not settled"
+ },
+ "failure_modes": [
+  "citations"
+ ],
+ "hard_for_both": [],
+ "flags_on_clean_copies": {
+  "clean_papers": 15,
+  "plain": {
+   "flags": 295,
+   "fp_per_paper": 0.0,
+   "major": {
+    "CONFIRMED_ISSUE": 97,
+    "AMBIGUOUS": 5
+   },
+   "minor": {
+    "CONFIRMED_ISSUE": 155,
+    "AMBIGUOUS": 38
+   },
+   "citation": {
+    "AMBIGUOUS": 36,
+    "CONFIRMED_ISSUE": 12
+   },
+   "all": {
+    "CONFIRMED_ISSUE": 252,
+    "AMBIGUOUS": 43
+   }
+  },
+  "framework": {
+   "flags": 261,
+   "fp_per_paper": 0.0,
+   "major": {
+    "CONFIRMED_ISSUE": 108,
+    "AMBIGUOUS": 2
+   },
+   "minor": {
+    "CONFIRMED_ISSUE": 138,
+    "AMBIGUOUS": 13
+   },
+   "citation": {
+    "CONFIRMED_ISSUE": 10,
+    "AMBIGUOUS": 11
+   },
+   "all": {
+    "CONFIRMED_ISSUE": 246,
+    "AMBIGUOUS": 15
+   }
+  }
+ },
+ "chance_match_rate": {
+  "plain": 0.0,
+  "framework": 0.0
+ },
+ "issues_per_review": {
+  "plain": 25.7,
+  "framework": 21.766666666666666
+ },
+ "judge_agreement": {
+  "n": 72,
+  "agree": 1.0
+ }
+}

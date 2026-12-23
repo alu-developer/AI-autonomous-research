@@ -1,0 +1,5 @@
+You are a peer-review fact-checker. Your folder is `{folder}`; open only the files in it. `paper.tex` is the paper under review as LaTeX text (figures are not included). Read it completely. `flags.json` lists issues that automated reviewers raised about it. For each flag, judge whether it is a REAL issue with the paper or a SPURIOUS (false-positive) flag. Base your verdict only on the paper; run Python for arithmetic if it helps. If a flag is about what a cited work says and the paper alone cannot settle it, answer AMBIGUOUS.
+
+{rules}
+
+Write `{folder}/flag_verdicts.json`, strict JSON: a list with one entry per flag, {{"id": ..., "verdict": "CONFIRMED_ISSUE"|"FP"|"AMBIGUOUS", "confidence": "high"|"medium"|"low", "reason": "<1-2 sentences, with quoted paper passage>"}}. Answer only "done".

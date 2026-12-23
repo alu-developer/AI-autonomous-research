@@ -1,0 +1,412 @@
+[
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "partly true",
+  "verdict": "CONFIRMED_ISSUE",
+  "copy": "v3",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "partly true",
+  "verdict": "CONFIRMED_ISSUE",
+  "copy": "v3",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14176",
+  "cls": "partly true",
+  "verdict": "CONFIRMED_ISSUE",
+  "copy": "v1",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v3",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "wrong issue",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v3",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13618",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v3",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "wrong issue",
+  "verdict": "CONFIRMED_ISSUE",
+  "copy": "v2",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v3",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14004",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v3",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "AMBIGUOUS"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.14315",
+  "cls": "clearly false",
+  "verdict": "CONFIRMED_ISSUE",
+  "copy": "v3",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v1",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "partly true",
+  "verdict": "CONFIRMED_ISSUE",
+  "copy": "v3",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "clearly false",
+  "verdict": "FP",
+  "copy": "v3",
+  "module": "numerics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "partly true",
+  "verdict": "FP",
+  "copy": "v2",
+  "module": "mathematics"
+ },
+ {
+  "paper": "2607.13468",
+  "cls": "real",
+  "verdict": "CONFIRMED_ISSUE"
+ }
+]
